@@ -2,6 +2,24 @@ const contract = {
   name: 'Power Patent Agent API',
   version: 'v1',
   purpose: '电力发明专利分析与智能体协同处置接口规则',
+  corpus: {
+    domestic_patent_documents: 19,
+    pct_and_international_documents: 3,
+    themes: [
+      '数字化电力系统与智能体',
+      '新能源预测与控制',
+      '电网调度、出清与协同控制',
+      '煤电、煤质与能耗建模',
+      'PCT 与国际申请材料',
+    ],
+  },
+  agent_links: [
+    { name: '专利挖掘智能体', href: '#patent-library' },
+    { name: '数字电力系统智能体', href: '#digital-system' },
+    { name: '调度控制智能体', href: '#dispatch-control' },
+    { name: '新能源预测智能体', href: '#renewable' },
+    { name: '煤电参数智能体', href: '#thermal-coal' },
+  ],
   authentication: {
     header: 'Authorization',
     scheme: 'Bearer <PATENT_AGENT_TOKEN>',
@@ -24,8 +42,13 @@ const contract = {
     },
     {
       method: 'POST',
-      path: '/v1/agent/plans',
-      description: '生成多智能体协同计划、校验门槛和人工确认节点。',
+      path: '/v1/agent/dispatch',
+      description: '按资料主题调用专利挖掘、调度、新能源、煤电等智能体。',
+    },
+    {
+      method: 'POST',
+      path: '/v1/grid/control-plan',
+      description: '生成电网、电厂侧协同控制和安全校验建议。',
     },
     {
       method: 'GET',
