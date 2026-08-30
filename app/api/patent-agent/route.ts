@@ -19,7 +19,14 @@ const contract = {
     { name: '调度控制智能体', href: '#dispatch-control' },
     { name: '新能源预测智能体', href: '#renewable' },
     { name: '煤电参数智能体', href: '#thermal-coal' },
+    { name: '申请访问入口', href: '#access-request' },
   ],
+  access_request: {
+    status: 'manual_review_required',
+    wechat: '18813191846',
+    required_fields: ['姓名', '单位', '邮箱', '访问用途', '专利编号或智能体模块'],
+    pdf_access: '专利 PDF 原文不公开裸链展示；管理员同意后加入访问白名单或发送授权访问链接。',
+  },
   authentication: {
     header: 'Authorization',
     scheme: 'Bearer <PATENT_AGENT_TOKEN>',
@@ -60,6 +67,7 @@ const contract = {
     '接口仅返回建议、风险和校验结果，不直接执行电力一次设备动作。',
     '涉及调度、保护定值、负荷转供的结果必须保留人工复核。',
     '所有请求应记录 trace_id、模型版本、规则版本和调用主体。',
+    '专利 PDF 原文访问需要管理员人工审批。',
   ],
 };
 

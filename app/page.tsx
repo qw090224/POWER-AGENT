@@ -1,20 +1,24 @@
+'use client';
+
 import {
-  Activity,
   ArrowRight,
-  BadgeCheck,
   Bot,
   BrainCircuit,
   CircuitBoard,
   DatabaseZap,
+  FileSearch,
   FileText,
   Gauge,
   KeyRound,
+  Link as LinkIcon,
   Network,
-  SearchCheck,
+  Search,
+  Send,
   ShieldCheck,
   Sparkles,
   Zap,
 } from 'lucide-react';
+import { useMemo, useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import {
@@ -25,149 +29,389 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 
-const patentGroups = [
+type Patent = {
+  id: string;
+  title: string;
+  group: string;
+  layer: string;
+  href: string;
+  essence: string;
+  agent: string;
+  tags: string[];
+};
+
+const patents: Patent[] = [
   {
-    name: '数字化电力系统与智能体',
-    tone: '核心底座',
-    items: [
-      ['01', '基于多功能智能体的数字化电力系统的构建方法及装置', '以多功能智能体为核心，支撑数字化电力系统构建、状态感知、任务协同与闭环控制。'],
-      ['02', '一种数字化电力系统的构建方法及相关装置', '面向电力系统数字化建模、数据融合、对象关联和系统构建流程。'],
-      ['03', '协同多生产要素', '围绕源、网、荷、储、煤、机组等多生产要素进行协同优化与调度支撑。'],
-    ],
+    id: '01',
+    title: '基于多功能智能体的数字化电力系统的构建方法及装置',
+    group: '数字化电力系统与智能体',
+    layer: 'L2/L3',
+    href: '/patents/patent-01.pdf',
+    essence:
+      '构建由多功能智能体驱动的数字化电力系统，把数据采集、特征提取、算子封装、场景智能体生成和协同验证串成闭环。',
+    agent: '多功能智能体编排智能体',
+    tags: ['智能体', '数字化电力系统', '算子库', '场景构建'],
   },
   {
-    name: '新能源预测与控制',
-    tone: '风光协同',
-    items: [
-      ['04', '风电风机点位', '覆盖风电机组点位选择、资源条件、运行约束与发电效率评估。'],
-      ['05', '光伏有功无功', '面向光伏电站有功/无功协同控制、电压稳定和并网友好运行。'],
-      ['15', '一种发电功率的预测方法和装置', '用于发电功率预测、运行安全性评估与调度计划辅助。'],
-      ['16', '一种光伏发电功率的短期预测方法和装置', '聚焦光伏短期功率预测，服务日前、日内和实时调度。'],
-      ['18', '一种发电功率的预测方法和装置', '补充发电功率预测模型、数据处理和预测结果修正机制。'],
-    ],
+    id: '02',
+    title: '一种数字化电力系统的构建方法及相关装置',
+    group: '数字化电力系统与智能体',
+    layer: 'L1/L2',
+    href: '/patents/patent-02.pdf',
+    essence:
+      '面向电力系统对象、业务流程和运行数据建立数字化映射，为后续预测、调度、控制和智能体调用提供统一底座。',
+    agent: '数字电力系统建模智能体',
+    tags: ['数据底座', '系统建模', '对象关联'],
   },
   {
-    name: '电网调度、出清与协同控制',
-    tone: '调度决策',
-    items: [
-      ['07', '电网网格', '面向电网网格结构划分、区域建模和运行状态分析。'],
-      ['08', '电网出清', '支撑电力市场出清、约束校验和优化计算流程。'],
-      ['09', '大机小网', '关注大容量机组接入弱电网、小电网稳定性与调度控制风险。'],
-      ['11', '基于节能减排及稳定安全性的电网电厂侧调度控制方法', '兼顾节能减排、稳定安全和电厂侧调度控制策略。'],
-      ['13', '一种电网及关联电厂的协同控制方法及相关装置', '实现电网与关联电厂之间的协同控制、状态联动和约束响应。'],
-      ['14', '一种发电调度的方法及相关装置', '覆盖发电调度策略生成、计划修正和控制指令校验。'],
-    ],
+    id: '03',
+    title: '协同多生产要素',
+    group: '协同优化与综合建模',
+    layer: 'L2/L4',
+    href: '/patents/patent-03.pdf',
+    essence:
+      '围绕大机小网、源网荷储、机组、煤耗和市场要素建立协同控制关系，提升跨主体运行优化能力。',
+    agent: '多生产要素协同智能体',
+    tags: ['协同优化', '源网荷储', '多要素'],
   },
   {
-    name: '煤电、煤质与能耗建模',
-    tone: '火电优化',
-    items: [
-      ['06', '火电高频次调峰', '面向高频次调峰场景下的火电机组运行、寿命、安全和经济性评估。'],
-      ['10', '一种煤电联动采用技术参数设计的方法', '围绕煤电联动场景下的技术参数设计和运行策略匹配。'],
-      ['12', '一种电站热耗煤耗建模评估方法', '建立热耗、煤耗建模评估体系，支撑机组效率诊断与节能优化。'],
-      ['17', '一种基于煤质参数确定煤质量的方法和装置', '根据煤质参数识别煤质量，为燃烧优化和采购验收提供依据。'],
-      ['19', '煤炉煤参数的确定方法、装置及设备', '面向锅炉、燃煤参数确定和设备运行优化。'],
-    ],
+    id: '04',
+    title: '风电风机点位',
+    group: '新能源预测与控制',
+    layer: 'L1/L2',
+    href: '/patents/patent-04.pdf',
+    essence:
+      '结合风机点位、风速风向、出力状态和历史运行数据，支撑风电场选址、点位评估和发电效率优化。',
+    agent: '风电点位评估智能体',
+    tags: ['风电', '点位', '资源评估'],
   },
   {
-    name: 'PCT 与国际申请材料',
-    tone: '国际布局',
-    items: [
-      ['20', 'OP2524-EP-1525 specification', 'PCT/欧洲阶段说明书材料，关联数字化电力系统和智能体构建主题。'],
-      ['21', 'WO_2026129999_A1', '国际公布文本，用于展示海外专利族、公开版本和国际化保护路径。'],
-      ['22', 'OP2525-EP-1789 specification as filed with the EPO', 'EPO 提交版本说明书，用于支撑国际申请状态和技术方案对外展示。'],
-    ],
+    id: '05',
+    title: '光伏有功无功',
+    group: '新能源预测与控制',
+    layer: 'L1/L2',
+    href: '/patents/patent-05.pdf',
+    essence:
+      '围绕光伏照射、天气、有功/无功、温度气象等数据形成控制与评估方法，提高并网友好性和电压支撑能力。',
+    agent: '光伏有功无功控制智能体',
+    tags: ['光伏', '有功', '无功', '并网控制'],
+  },
+  {
+    id: '06',
+    title: '火电高频次调峰',
+    group: '煤电、煤质与能耗建模',
+    layer: 'L2/L3',
+    href: '/patents/patent-06.pdf',
+    essence:
+      '面向火电机组高频调峰建立运行状态、寿命消耗、安全约束和经济性评估模型，支撑灵活性调度。',
+    agent: '火电调峰评估智能体',
+    tags: ['火电', '调峰', '寿命', '安全'],
+  },
+  {
+    id: '07',
+    title: '电网网格',
+    group: '电网调度、出清与协同控制',
+    layer: 'L1/L2',
+    href: '/patents/patent-07.pdf',
+    essence:
+      '基于电网拓扑、线路参数、负荷与运行状态进行网格结构构建和分区分析，为调度控制提供空间化结构基础。',
+    agent: '电网网格建模智能体',
+    tags: ['电网拓扑', '网格结构', '运行状态'],
+  },
+  {
+    id: '08',
+    title: '电网出清',
+    group: '电网调度、出清与协同控制',
+    layer: 'L2',
+    href: '/patents/patent-08.pdf',
+    essence:
+      '以市场电价、交易数据、出清结果和规则数据为输入，形成电网出清方案、约束校验与风险提示。',
+    agent: '交易出清智能体',
+    tags: ['市场交易', '出清', '约束校验'],
+  },
+  {
+    id: '09',
+    title: '大机小网',
+    group: '协同优化与综合建模',
+    layer: 'L2/L3',
+    href: '/patents/patent-09.pdf',
+    essence:
+      '针对大容量机组接入弱网或小网场景，识别稳定性、调频、潮流和运行协调风险，生成多维协同优化建议。',
+    agent: '大机小网协同智能体',
+    tags: ['大机小网', '稳定性', '协同控制'],
+  },
+  {
+    id: '10',
+    title: '一种煤电联动采用技术参数设计的方法',
+    group: '煤电、煤质与能耗建模',
+    layer: 'L1/L2',
+    href: '/patents/patent-10.pdf',
+    essence:
+      '将煤质、锅炉、机组、环保和经济参数联动建模，形成煤电耦合运行的技术参数设计方法。',
+    agent: '煤电联动参数智能体',
+    tags: ['煤电联动', '技术参数', '机组优化'],
+  },
+  {
+    id: '11',
+    title: '基于节能减排及稳定安全性的电网电厂侧调度控制方法',
+    group: '电网调度、出清与协同控制',
+    layer: 'L2/L4',
+    href: '/patents/patent-11.pdf',
+    essence:
+      '兼顾节能减排、稳定安全和电厂侧响应能力，生成调度控制策略并进行安全性与低碳目标校验。',
+    agent: '节能安全调度智能体',
+    tags: ['节能减排', '稳定安全', '调度控制'],
+  },
+  {
+    id: '12',
+    title: '一种电站热耗煤耗建模评估方法',
+    group: '煤电、煤质与能耗建模',
+    layer: 'L2',
+    href: '/patents/patent-12.pdf',
+    essence:
+      '建立热耗、煤耗与运行工况之间的评估模型，输出能效诊断、异常识别和优化运行建议。',
+    agent: '热耗煤耗评估智能体',
+    tags: ['热耗', '煤耗', '能效评估'],
+  },
+  {
+    id: '13',
+    title: '一种电网及关联电厂的协同控制方法及相关装置',
+    group: '电网调度、出清与协同控制',
+    layer: 'L2/L4',
+    href: '/patents/patent-13.pdf',
+    essence:
+      '把电网运行约束与关联电厂响应能力统一考虑，形成网厂协同控制、计划修正和安全校验机制。',
+    agent: '网厂协同控制智能体',
+    tags: ['网厂协同', '控制策略', '安全校验'],
+  },
+  {
+    id: '14',
+    title: '一种发电调度的方法及相关装置',
+    group: '电网调度、出清与协同控制',
+    layer: 'L2',
+    href: '/patents/patent-14.pdf',
+    essence:
+      '根据负荷、机组、约束和预测信息生成发电调度方案，并支持计划修正、控制校验和调度执行建议。',
+    agent: '发电调度智能体',
+    tags: ['发电调度', '计划修正', '负荷预测'],
+  },
+  {
+    id: '15',
+    title: '一种发电功率的预测方法和装置',
+    group: '新能源预测与控制',
+    layer: 'L2',
+    href: '/patents/patent-15.pdf',
+    essence:
+      '利用历史功率、气象、设备状态等数据预测发电功率，为调度计划、出力评估和风险预警提供输入。',
+    agent: '发电功率预测智能体',
+    tags: ['功率预测', '气象数据', '调度输入'],
+  },
+  {
+    id: '16',
+    title: '一种光伏发电功率的短期预测方法和装置',
+    group: '新能源预测与控制',
+    layer: 'L2',
+    href: '/patents/patent-16.pdf',
+    essence:
+      '聚焦短期光伏功率预测，融合天气、辐照、组件状态和历史出力，服务日前、日内和实时调度。',
+    agent: '光伏短期预测智能体',
+    tags: ['光伏预测', '短期预测', '辐照'],
+  },
+  {
+    id: '17',
+    title: '一种基于煤质参数确定煤质量的方法和装置',
+    group: '煤电、煤质与能耗建模',
+    layer: 'L1/L2',
+    href: '/patents/patent-17.pdf',
+    essence:
+      '根据煤质参数识别煤质量等级和燃用适配性，为入厂验收、掺烧策略和燃烧优化提供量化依据。',
+    agent: '煤质参数识别智能体',
+    tags: ['煤质参数', '煤质量', '掺烧优化'],
+  },
+  {
+    id: '18',
+    title: '一种发电功率的预测方法和装置',
+    group: '新能源预测与控制',
+    layer: 'L2',
+    href: '/patents/patent-18.pdf',
+    essence:
+      '补充发电功率预测的数据清洗、特征构造、模型修正和预测结果评估机制。',
+    agent: '功率预测校正智能体',
+    tags: ['功率预测', '模型修正', '数据清洗'],
+  },
+  {
+    id: '19',
+    title: '煤炉煤参数的确定方法、装置及设备',
+    group: '煤电、煤质与能耗建模',
+    layer: 'L1/L2',
+    href: '/patents/patent-19.pdf',
+    essence:
+      '确定煤炉运行相关煤参数，关联锅炉状态、煤质、燃烧效率和污染排放，支撑设备运行优化。',
+    agent: '锅炉煤参优化智能体',
+    tags: ['锅炉', '煤参数', '燃烧优化'],
+  },
+  {
+    id: '20',
+    title: 'OP2524-EP-1525 specification',
+    group: 'PCT 与国际申请材料',
+    layer: 'L4',
+    href: '/patents/patent-20.pdf',
+    essence:
+      'PCT/欧洲阶段说明书材料，承接数字化电力系统、智能体构建和国际专利族布局。',
+    agent: '国际专利族映射智能体',
+    tags: ['PCT', 'EPO', '国际申请'],
+  },
+  {
+    id: '21',
+    title: 'WO_2026129999_A1',
+    group: 'PCT 与国际申请材料',
+    layer: 'L4',
+    href: '/patents/patent-21.pdf',
+    essence:
+      '国际公布文本，用于展示海外公开版本、专利族关系和国际保护路径。',
+    agent: '国际公开文本解析智能体',
+    tags: ['WO', '国际公布', '专利族'],
+  },
+  {
+    id: '22',
+    title: 'OP2525-EP-1789 specification as filed with the EPO',
+    group: 'PCT 与国际申请材料',
+    layer: 'L4',
+    href: '/patents/patent-22.pdf',
+    essence:
+      'EPO 提交版本说明书，用于支撑海外申请状态、技术方案映射和权利要求对比。',
+    agent: 'EPO 文本对比智能体',
+    tags: ['EPO', '说明书', '权利要求对比'],
   },
 ];
 
-const agentLinks = [
+const groups = ['全部', ...Array.from(new Set(patents.map((item) => item.group)))];
+
+const agentModules = [
   {
     title: '专利挖掘智能体',
+    icon: FileSearch,
     href: '#patent-library',
-    text: '从 22 份专利与 PCT 材料中抽取技术问题、创新点、权利要求线索和保护边界。',
+    scope: '对 22 份 PDF 进行检索、归纳、权利要求线索抽取和保护范围映射。',
+    patents: ['01', '02', '20', '21', '22'],
   },
   {
-    title: '数字电力系统智能体',
-    href: '#digital-system',
-    text: '围绕多功能智能体、数字化电力系统、多生产要素协同形成系统级方案。',
-  },
-  {
-    title: '调度控制智能体',
-    href: '#dispatch-control',
-    text: '连接电网出清、发电调度、网厂协同、节能减排与稳定安全校验。',
+    title: '算子封装智能体',
+    icon: BrainCircuit,
+    href: '#architecture-map',
+    scope: '把预测、调度、出清、热耗煤耗、协同控制等方法封装为可调用能力算子。',
+    patents: ['01', '11', '13', '14', '15', '16', '18'],
   },
   {
     title: '新能源预测智能体',
+    icon: Gauge,
     href: '#renewable',
-    text: '服务风电点位、光伏有功无功、短期功率预测和结果修正。',
+    scope: '关联风电点位、光伏有功无功、短期功率预测和发电功率修正。',
+    patents: ['04', '05', '15', '16', '18'],
+  },
+  {
+    title: '调度出清智能体',
+    icon: CircuitBoard,
+    href: '#dispatch',
+    scope: '支撑市场出清、发电调度、网厂协同、大机小网和稳定安全校验。',
+    patents: ['07', '08', '09', '11', '13', '14'],
   },
   {
     title: '煤电参数智能体',
-    href: '#thermal-coal',
-    text: '处理火电调峰、煤质参数、锅炉燃煤参数、热耗煤耗建模评估。',
+    icon: DatabaseZap,
+    href: '#thermal',
+    scope: '面向火电调峰、煤质参数、锅炉煤参、热耗煤耗和煤电联动。',
+    patents: ['06', '10', '12', '17', '19'],
   },
   {
-    title: 'API 元数据接口',
-    href: '/api/patent-agent',
-    text: '以 JSON 形式返回站点的智能体接口规则、端点说明和安全边界。',
+    title: '生态集成智能体',
+    icon: Network,
+    href: '#api-rules',
+    scope: '管理 API 规则、智能体注册、能力共享、审计日志和国际标准输出。',
+    patents: ['03', '20', '21', '22'],
   },
+];
+
+const mapHotspots = [
+  { label: 'L1 数据基座', href: '#data-layer', className: 'left-[1%] top-[7%] h-[20%] w-[98%]' },
+  { label: 'L2 算子库', href: '#operator-layer', className: 'left-[1%] top-[29%] h-[21%] w-[98%]' },
+  { label: 'L3 场景智能体', href: '#agent-modules', className: 'left-[1%] top-[52%] h-[20%] w-[98%]' },
+  { label: 'L4 生态拓展', href: '#ecosystem', className: 'left-[1%] top-[75%] h-[16%] w-[98%]' },
+  { label: '专利能力来源', href: '#patent-library', className: 'left-[1%] top-[92%] h-[7%] w-[98%]' },
 ];
 
 const apiRules = [
-  ['Base URL', 'https://power-patent-agent.sherrikiwuckertizn78.chatgpt.site/api/patent-agent'],
-  ['认证', 'Authorization: Bearer <PATENT_AGENT_TOKEN>'],
-  ['内容类型', 'Content-Type: application/json; charset=utf-8'],
-  ['幂等键', 'Idempotency-Key: <uuid>，用于分析任务、派单和策略生成。'],
-  ['调用边界', '仅返回建议、依据、风险和校验状态，不直接执行一次设备动作。'],
-  ['审计字段', '每次请求记录 trace_id、来源文件、智能体版本、规则版本和人工复核状态。'],
+  ['元数据接口', 'GET https://power-patent-agent.sherrikiwuckertizn78.chatgpt.site/api/patent-agent'],
+  ['PDF 原文规则', '原文不公开裸链展示；访客申请通过后，由管理员将其邮箱加入访问白名单或单独发送授权链接。'],
+  ['查询参数', '首页支持按标题、核心要义、标签、智能体名称搜索。'],
+  ['智能体边界', '站内智能体为专利知识组织和应用规划入口，不直接执行电力设备动作。'],
 ];
 
-const flow = [
-  ['资料接入', '专利 PDF、PCT 文本、技术交底、图纸与电力运行数据'],
-  ['主题归并', '数字化系统、源网荷储协同、新能源预测、煤电能耗、调度控制'],
-  ['智能体协作', '检索、抽取、比对、撰写、校验、审计六类智能体联动'],
-  ['输出交付', '专利族地图、应用方案、接口规则、风险清单和复核记录'],
-];
-
-function PatentGroup({
-  group,
-}: {
-  group: (typeof patentGroups)[number];
-}) {
+function PatentCard({ patent }: { patent: Patent }) {
   return (
-    <Card className="rounded-lg" id={group.name.includes('新能源') ? 'renewable' : undefined}>
-      <CardHeader>
-        <Badge variant="outline" className="mb-2 w-fit border-emerald-700 text-emerald-800">
-          {group.tone}
-        </Badge>
-        <CardTitle>{group.name}</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        {group.items.map(([no, title, text]) => (
-          <div className="rounded-md border border-border bg-white p-3" key={no}>
-            <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-slate-950 font-mono text-xs text-white">
-                {no}
-              </span>
-              <div>
-                <h3 className="text-sm font-semibold leading-6 text-slate-950">
-                  {title}
-                </h3>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">{text}</p>
-              </div>
-            </div>
+    <article className="rounded-lg border border-border bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-slate-950 font-mono text-xs text-white">
+            {patent.id}
+          </span>
+          <div>
+            <h3 className="text-sm font-semibold leading-6 text-slate-950">
+              {patent.title}
+            </h3>
+            <p className="mt-1 text-xs text-emerald-800">
+              {patent.group} · {patent.layer}
+            </p>
           </div>
+        </div>
+        <a
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-xs font-medium text-slate-900 transition-colors hover:bg-slate-100"
+          href="#access-request"
+        >
+          申请原文
+          <KeyRound className="size-3.5" />
+        </a>
+      </div>
+      <p className="mt-3 text-sm leading-6 text-slate-700">{patent.essence}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Badge className="bg-emerald-800 text-white">{patent.agent}</Badge>
+        {patent.tags.map((tag) => (
+          <Badge variant="outline" key={tag}>
+            {tag}
+          </Badge>
         ))}
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   );
 }
 
 export default function Home() {
+  const [query, setQuery] = useState('');
+  const [group, setGroup] = useState('全部');
+
+  const filteredPatents = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    return patents.filter((patent) => {
+      const matchesGroup = group === '全部' || patent.group === group;
+      const haystack = [
+        patent.id,
+        patent.title,
+        patent.group,
+        patent.layer,
+        patent.essence,
+        patent.agent,
+        ...patent.tags,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return matchesGroup && (!term || haystack.includes(term));
+    });
+  }, [group, query]);
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <section className="border-b border-border bg-[radial-gradient(circle_at_22%_18%,rgba(10,132,120,0.18),transparent_28%),linear-gradient(135deg,#f8fbfa_0%,#edf5f0_48%,#fbfaf4_100%)]">
-        <div className="mx-auto grid min-h-[88vh] w-full max-w-7xl gap-10 px-5 py-6 sm:px-8 lg:grid-cols-[1.04fr_0.96fr] lg:px-10">
+        <div className="mx-auto grid min-h-[88vh] w-full max-w-7xl gap-8 px-5 py-6 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">
           <nav className="col-span-full flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <span className="flex size-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
@@ -176,69 +420,70 @@ export default function Home() {
               <div>
                 <p className="text-sm font-semibold">华电电力专利智能体库</p>
                 <p className="text-xs text-muted-foreground">
-                  22 patent documents and agent links
+                  Patent corpus, query and agent mapping
                 </p>
               </div>
             </div>
             <a
               className="hidden h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-colors hover:bg-muted sm:inline-flex"
-              href="#agent-links"
+              href="#agent-modules"
             >
-              智能体链接
+              智能体模块
               <ArrowRight className="size-4" />
             </a>
           </nav>
 
           <div className="flex flex-col justify-center pb-4">
             <Badge className="mb-5 w-fit bg-emerald-800 text-white">
-              已纳入 19 项国内专利 + 3 项 PCT/国际申请材料
+              22 份专利/PCT 文件已上传并可链接查询
             </Badge>
             <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-normal text-slate-950 sm:text-5xl lg:text-6xl">
               电力发明专利及智能体应用门户
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-8 text-slate-700 sm:text-lg">
-              网站已按你提供的专利全文和申请文件建立内容框架，覆盖数字化电力系统、多功能智能体、
-              电网出清、源网厂协同、新能源预测、火电调峰、煤质参数和国际专利布局。
+              首页已归纳每份专利的核心要义，并将专利能力映射到 L1 数据基座、L2 算子库、
+              L3 场景智能体和 L4 生态拓展。可直接搜索专利、查看核心要义、进入相关智能体模块；
+              原文 PDF 通过申请访问流程获取。
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
                 href="#patent-library"
               >
-                查看专利库
-                <FileText className="size-4" />
+                查询专利
+                <Search className="size-4" />
               </a>
               <a
                 className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-secondary px-2.5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/80"
-                href="#api-rules"
+                href="#architecture-map"
               >
-                API 调用规则
-                <KeyRound className="size-4" />
+                查看架构图
+                <LinkIcon className="size-4" />
               </a>
             </div>
           </div>
 
           <div className="flex items-center lg:justify-end">
-            <div className="w-full max-w-xl rounded-lg border border-emerald-900/15 bg-white/86 p-5 shadow-2xl shadow-emerald-900/10 backdrop-blur">
+            <div className="w-full rounded-lg border border-emerald-900/15 bg-white/86 p-5 shadow-2xl shadow-emerald-900/10 backdrop-blur">
               <div className="mb-4 flex items-center justify-between border-b border-border pb-4">
                 <div>
                   <p className="text-sm font-semibold text-slate-950">
-                    专利智能体总览
+                    首页核心归纳
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Patent corpus, agent orchestration and API contract
+                    资料 - 能力 - 智能体 - 链接
                   </p>
                 </div>
                 <Badge variant="outline" className="border-emerald-700 text-emerald-800">
-                  资料已归并
+                  可查询
                 </Badge>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
-                  ['国内专利材料', '19 份', FileText],
-                  ['国际申请材料', '3 份', Network],
-                  ['主题智能体', '5 类', Bot],
-                  ['API 规则', '已发布', ShieldCheck],
+                  ['专利与申请文件', '22 份', FileText],
+                  ['主题归纳', '5 组', FileSearch],
+                  ['智能体模块', '6 个', Bot],
+                  ['图上映射链接', '5 处', Network],
                 ].map(([label, value, Icon]) => (
                   <div className="rounded-md border border-border bg-slate-50 p-4" key={label as string}>
                     <Icon className="mb-5 size-5 text-emerald-700" />
@@ -250,36 +495,206 @@ export default function Home() {
                 ))}
               </div>
               <div className="mt-4 rounded-md bg-slate-950 p-4 font-mono text-xs leading-6 text-emerald-100">
-                <p>corpus: domestic_patents[1..19] + pct_family[20..22]</p>
-                <p>agents: mining + digital_grid + dispatch + renewable + coal</p>
-                <p>guardrail: human_review_required = true</p>
+                <p>query: title | essence | tag | agent</p>
+                <p>links: /patents/patent-01.pdf ... /patent-22.pdf</p>
+                <p>agents: mining + operator + dispatch + renewable + coal + ecosystem</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="digital-system" className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
-        <div className="mb-8 grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
+      <section id="architecture-map" className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold text-emerald-800">System Method</p>
+            <p className="text-sm font-semibold text-emerald-800">Architecture Map</p>
             <h2 className="mt-2 text-3xl font-semibold tracking-normal">
-              基于资料的智能体应用框架
+              专利能力映射架构图
             </h2>
           </div>
-          <p className="text-sm leading-7 text-muted-foreground">
-            框架把专利文本、PCT 申请、运行数据和业务场景汇聚到统一知识底座，由不同智能体负责检索、
-            归纳、权利要求映射、工程应用建议和安全复核。
+          <p className="max-w-xl text-sm leading-6 text-muted-foreground">
+            图中 L1-L4 和底部“专利能力来源映射”区域已加链接，点击可跳转到对应内容区。
           </p>
         </div>
-        <div className="grid gap-4 md:grid-cols-4">
-          {flow.map(([title, text], index) => {
-            const icons = [DatabaseZap, SearchCheck, BrainCircuit, BadgeCheck];
-            const Icon = icons[index];
+        <div className="relative overflow-hidden rounded-lg border border-border bg-white shadow-sm">
+          <img
+            alt="基于多要素数字化与 AI 算子驱动的电力系统智能体技术架构图"
+            className="block w-full"
+            src="/architecture-map.png"
+          />
+          {mapHotspots.map((spot) => (
+            <a
+              aria-label={spot.label}
+              className={`absolute rounded-md border border-transparent transition-colors hover:border-emerald-400 hover:bg-emerald-400/10 ${spot.className}`}
+              href={spot.href}
+              key={spot.label}
+            >
+              <span className="sr-only">{spot.label}</span>
+            </a>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {mapHotspots.map((spot) => (
+            <a
+              className="rounded-md border border-border bg-white p-3 text-sm font-medium text-slate-900 transition-colors hover:bg-emerald-50"
+              href={spot.href}
+              key={spot.label}
+            >
+              {spot.label}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="agent-modules" className="border-y border-border bg-slate-950 text-white">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
+          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-emerald-300">Agent Modules</p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-normal">
+                由专利生成的相关智能体模块
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm leading-6 text-slate-300">
+              每个智能体都绑定相关专利编号，作为网站内的能力入口和查询锚点。
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {agentModules.map((agent) => {
+              const Icon = agent.icon;
+              return (
+                <a
+                  className="rounded-lg border border-white/12 bg-white/7 p-5 transition-colors hover:bg-white/12"
+                  href={agent.href}
+                  key={agent.title}
+                >
+                  <Icon className="mb-5 size-6 text-emerald-300" />
+                  <h3 className="font-semibold">{agent.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">{agent.scope}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {agent.patents.map((id) => (
+                      <span className="rounded-md bg-white/10 px-2 py-1 font-mono text-xs" key={id}>
+                        {id}
+                      </span>
+                    ))}
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="access-request" className="border-b border-border bg-white">
+        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-12 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">
+          <div>
+            <p className="text-sm font-semibold text-emerald-800">Access Request</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-normal">
+              申请访问专利原文与智能体能力
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+              访客可先在首页查询核心要义。需要查看 22 份发明专利/PCT 原文或进入完整智能体能力时，
+              请提交访问申请，由管理员确认后加入访问白名单。
+            </p>
+          </div>
+          <Card className="rounded-lg">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Send className="size-5 text-emerald-700" />
+                微信审批方式
+              </CardTitle>
+              <CardDescription>
+                请访客添加微信并发送申请信息，管理员同意后再开放对应访问权限。
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-md border border-border bg-slate-50 p-4">
+                <p className="text-xs font-semibold text-slate-500">管理员微信号</p>
+                <p className="mt-2 font-mono text-2xl font-semibold text-slate-950">
+                  18813191846
+                </p>
+              </div>
+              <div className="rounded-md border border-border bg-slate-50 p-4">
+                <p className="text-xs font-semibold text-slate-500">申请需包含</p>
+                <p className="mt-2 text-sm leading-6 text-slate-800">
+                  姓名、单位、邮箱、访问用途、需要查看的专利编号或智能体模块。
+                </p>
+              </div>
+              <div className="rounded-md border border-border bg-slate-50 p-4 md:col-span-2">
+                <p className="text-xs font-semibold text-slate-500">审核后开放</p>
+                <p className="mt-2 text-sm leading-6 text-slate-800">
+                  管理员确认后，将申请人的邮箱加入站点访问白名单，或发送指定专利原文的授权访问链接。
+                  网站不自动代替管理员批准访问。
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section id="patent-library" className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
+        <div className="mb-7 grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="text-sm font-semibold text-emerald-800">Patent Query</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-normal">
+              首页专利查询与核心要义
+            </h2>
+          </div>
+          <div className="rounded-lg border border-border bg-white p-4">
+            <label className="text-xs font-semibold text-slate-500" htmlFor="patent-search">
+              输入关键词查询
+            </label>
+            <div className="mt-2 flex items-center gap-2 rounded-md border border-border bg-slate-50 px-3">
+              <Search className="size-4 text-slate-500" />
+              <input
+                className="h-10 w-full bg-transparent text-sm outline-none"
+                id="patent-search"
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="例如：智能体、光伏、出清、煤耗、PCT、调度"
+                value={query}
+              />
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {groups.map((item) => (
+                <button
+                  className={`h-8 rounded-md border px-2.5 text-xs font-medium transition-colors ${
+                    item === group
+                      ? 'border-emerald-800 bg-emerald-800 text-white'
+                      : 'border-border bg-white text-slate-800 hover:bg-emerald-50'
+                  }`}
+                  key={item}
+                  onClick={() => setGroup(item)}
+                  type="button"
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="mb-4 text-sm text-muted-foreground">
+          当前显示 {filteredPatents.length} / {patents.length} 份材料
+        </div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          {filteredPatents.map((patent) => (
+            <PatentCard patent={patent} key={patent.id} />
+          ))}
+        </div>
+      </section>
+
+      <section id="data-layer" className="border-t border-border bg-white">
+        <div className="mx-auto grid max-w-7xl gap-5 px-5 py-12 sm:px-8 lg:grid-cols-4 lg:px-10">
+          {[
+            ['L1 数据基座', '风电、光伏、火电、电网、市场交易等多源异构数据集。'],
+            ['L2 算子库', '预测、调度、出清、火电优化、多要素协同等专利能力算子。'],
+            ['L3 场景智能体', '算子组合、场景封装、单场景验证、多智能体协同测试。'],
+            ['L4 生态拓展', '管理平台、跨境系统集成、国际标准输出和战略目标承接。'],
+          ].map(([title, text], index) => {
+            const ids = ['data-layer', 'operator-layer', 'agent-modules', 'ecosystem'];
             return (
-              <Card className="rounded-lg" key={title}>
+              <Card className="rounded-lg" id={ids[index]} key={title}>
                 <CardHeader>
-                  <Icon className="mb-4 size-6 text-emerald-700" />
                   <CardTitle>{title}</CardTitle>
                   <CardDescription className="leading-6">{text}</CardDescription>
                 </CardHeader>
@@ -289,56 +704,38 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="agent-links" className="border-y border-border bg-slate-950 text-white">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
-          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-sm font-semibold text-emerald-300">Agent Links</p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-normal">
-                相关智能体链接
-              </h2>
+      <section id="renewable" className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-10">
+        <Card className="rounded-lg">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sparkles className="size-5 text-emerald-700" />
+              重点主题归纳
+            </CardTitle>
+            <CardDescription>
+              新能源、调度、煤电和国际申请共同构成“数据 - 算子 - 智能体 - 生态”的专利能力链。
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-3 md:grid-cols-3">
+            <div className="rounded-md border border-border p-4" id="dispatch">
+              <h3 className="font-semibold">调度控制核心</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                电网出清、发电调度、网厂协同与稳定安全校验为系统级智能体提供决策约束。
+              </p>
             </div>
-            <p className="max-w-xl text-sm leading-6 text-slate-300">
-              每个入口对应一个专利主题智能体，点击即可跳转到站内主题区或 API 元数据接口。
-            </p>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {agentLinks.map((agent) => (
-              <a
-                className="rounded-lg border border-white/12 bg-white/7 p-5 transition-colors hover:bg-white/12"
-                href={agent.href}
-                key={agent.title}
-              >
-                <Bot className="mb-5 size-6 text-emerald-300" />
-                <h3 className="font-semibold">{agent.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-300">{agent.text}</p>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="patent-library" className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
-        <div className="mb-8">
-          <p className="text-sm font-semibold text-emerald-800">Patent Library</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-normal">
-            专利与申请材料清单
-          </h2>
-        </div>
-        <div className="grid gap-5 lg:grid-cols-2">
-          {patentGroups.map((group) => (
-            <div
-              id={
-                group.name.includes('调度') ? 'dispatch-control' :
-                group.name.includes('煤电') ? 'thermal-coal' :
-                undefined
-              }
-              key={group.name}
-            >
-              <PatentGroup group={group} />
+            <div className="rounded-md border border-border p-4">
+              <h3 className="font-semibold">新能源预测核心</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                风电点位、光伏控制和功率预测形成可复用预测算子，支撑日内和实时优化。
+              </p>
             </div>
-          ))}
-        </div>
+            <div className="rounded-md border border-border p-4" id="thermal">
+              <h3 className="font-semibold">煤电能耗核心</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                火电调峰、煤质识别、锅炉煤参和热耗煤耗建模支撑灵活性与节能运行。
+              </p>
+            </div>
+          </CardContent>
+        </Card>
       </section>
 
       <section id="api-rules" className="border-t border-border bg-white">
@@ -346,65 +743,22 @@ export default function Home() {
           <div className="mb-8">
             <p className="text-sm font-semibold text-emerald-800">API Contract</p>
             <h2 className="mt-2 text-3xl font-semibold tracking-normal">
-              API 调用规则
+              网站链接与 API 查询规则
             </h2>
           </div>
-          <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-            <Card className="rounded-lg">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <KeyRound className="size-5 text-emerald-700" />
-                  接入约定
-                </CardTitle>
-                <CardDescription>
-                  外部系统可先访问元数据接口读取规则，再按业务端点对接智能体服务。
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {apiRules.map(([name, value]) => (
-                  <div className="rounded-md border border-border p-3" key={name}>
-                    <p className="text-xs font-semibold text-slate-500">{name}</p>
-                    <p className="mt-1 break-words text-sm leading-6 text-slate-900">
-                      {value}
-                    </p>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-
-            <Card className="rounded-lg">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <CircuitBoard className="size-5 text-emerald-700" />
-                  推荐业务端点
-                </CardTitle>
-                <CardDescription>
-                  当前站点提供 API 规则说明；真实业务调用可在后端智能体服务中实现。
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {[
-                  ['POST', '/v1/patent/analyze', '专利交底、权利要求、技术效果和规避风险分析。'],
-                  ['POST', '/v1/agent/dispatch', '按资料主题调用专利挖掘、调度、新能源、煤电等智能体。'],
-                  ['POST', '/v1/grid/control-plan', '生成电网、电厂侧协同控制和安全校验建议。'],
-                  ['GET', '/v1/jobs/{job_id}', '查询异步任务状态、阶段结果和最终报告。'],
-                ].map(([method, path, text]) => (
-                  <div className="grid gap-3 rounded-md border border-border p-3 sm:grid-cols-[86px_1fr]" key={path}>
-                    <Badge className="h-6 w-fit bg-slate-950 text-white">{method}</Badge>
-                    <div>
-                      <p className="font-mono text-sm text-slate-950">{path}</p>
-                      <p className="mt-1 text-sm leading-6 text-muted-foreground">{text}</p>
-                    </div>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
+          <div className="grid gap-5 lg:grid-cols-2">
+            {apiRules.map(([name, value]) => (
+              <div className="rounded-lg border border-border bg-slate-50 p-4" key={name}>
+                <p className="text-xs font-semibold text-slate-500">{name}</p>
+                <p className="mt-2 break-words text-sm leading-6 text-slate-900">{value}</p>
+              </div>
+            ))}
           </div>
           <div className="mt-5 rounded-lg border border-emerald-900/15 bg-emerald-50 p-5">
             <div className="flex items-start gap-3">
-              <Sparkles className="mt-1 size-5 shrink-0 text-emerald-700" />
+              <ShieldCheck className="mt-1 size-5 shrink-0 text-emerald-700" />
               <p className="text-sm leading-7 text-slate-800">
-                重要边界：网站中的智能体链接是面向专利材料组织、方案检索、规则说明和应用规划的入口。
+                安全边界：本网站用于专利能力展示、资料链接、核心要义查询和智能体应用规划。
                 涉及电网调度、保护定值、负荷转供或设备动作时，输出必须作为建议进入人工复核流程。
               </p>
             </div>
