@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -123,12 +122,13 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <Button asChild variant="outline" className="hidden sm:inline-flex">
-              <a href="#api-rules">
-                API 规则
-                <ArrowRight className="size-4" />
-              </a>
-            </Button>
+            <a
+              className="hidden h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-colors hover:bg-muted sm:inline-flex"
+              href="#api-rules"
+            >
+              API 规则
+              <ArrowRight className="size-4" />
+            </a>
           </nav>
 
           <div className="flex flex-col justify-center pb-4">
@@ -143,18 +143,20 @@ export default function Home() {
               权利要求构建、故障研判、负荷转供到审计闭环的一体化应用框架。
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <a href="#patent">
-                  查看专利框架
-                  <FileText className="size-4" />
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="secondary">
-                <a href="#agent">
-                  智能体应用
-                  <Bot className="size-4" />
-                </a>
-              </Button>
+              <a
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
+                href="#patent"
+              >
+                查看专利框架
+                <FileText className="size-4" />
+              </a>
+              <a
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-secondary px-2.5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/80"
+                href="#agent"
+              >
+                智能体应用
+                <Bot className="size-4" />
+              </a>
             </div>
           </div>
 
