@@ -33,8 +33,8 @@ const contract = {
       '通过后对应专利卡片显示授权状态',
     ],
     production_note:
-      '当前版本为站内可运行审批演示。若要自动推送到个人微信并跨设备持久授权，需要接入企业微信/公众号/小程序 webhook 与持久化后端。',
-    pdf_access: '专利原文不作为公开静态文件部署；管理员通过后由微信或白名单方式发送授权链接。',
+      '当前版本为受限站点内的审批与下载演示。若要自动推送到个人微信并跨设备持久授权，需要接入企业微信/公众号/小程序 webhook 与持久化后端。',
+    pdf_access: 'PDF 原文包含在受限站点中；管理员通过后，前端显示下载原文按钮并触发浏览器保存。',
   },
   authentication: {
     header: 'Authorization',
@@ -58,8 +58,8 @@ const contract = {
     },
     {
       method: 'GET',
-      path: '/v1/patents/{patent_id}/authorization',
-      description: '审批通过后返回授权交付说明或受保护文件访问凭证。',
+      path: '/patents/patent-{patent_id}.pdf',
+      description: '审批通过后，前端下载按钮指向对应 PDF 原文并触发保存。',
     },
     {
       method: 'POST',

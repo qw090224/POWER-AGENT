@@ -39,6 +39,7 @@ type Patent = {
   title: string;
   group: string;
   layer: string;
+  href: string;
   essence: string;
   agent: string;
   tags: string[];
@@ -62,6 +63,7 @@ const patents: Patent[] = [
     title: '基于多功能智能体的数字化电力系统的构建方法及装置',
     group: '数字化电力系统与智能体',
     layer: 'L2/L3',
+    href: '/patents/patent-01.pdf',
     essence:
       '构建由多功能智能体驱动的数字化电力系统，把数据采集、特征提取、算子封装、场景智能体生成和协同验证串成闭环。',
     agent: '多功能智能体编排智能体',
@@ -72,6 +74,7 @@ const patents: Patent[] = [
     title: '一种数字化电力系统的构建方法及相关装置',
     group: '数字化电力系统与智能体',
     layer: 'L1/L2',
+    href: '/patents/patent-02.pdf',
     essence:
       '面向电力系统对象、业务流程和运行数据建立数字化映射，为后续预测、调度、控制和智能体调用提供统一底座。',
     agent: '数字电力系统建模智能体',
@@ -82,6 +85,7 @@ const patents: Patent[] = [
     title: '协同多生产要素',
     group: '协同优化与综合建模',
     layer: 'L2/L4',
+    href: '/patents/patent-03.pdf',
     essence:
       '围绕大机小网、源网荷储、机组、煤耗和市场要素建立协同控制关系，提升跨主体运行优化能力。',
     agent: '多生产要素协同智能体',
@@ -92,6 +96,7 @@ const patents: Patent[] = [
     title: '风电风机点位',
     group: '新能源预测与控制',
     layer: 'L1/L2',
+    href: '/patents/patent-04.pdf',
     essence:
       '结合风机点位、风速风向、出力状态和历史运行数据，支撑风电场选址、点位评估和发电效率优化。',
     agent: '风电点位评估智能体',
@@ -102,6 +107,7 @@ const patents: Patent[] = [
     title: '光伏有功无功',
     group: '新能源预测与控制',
     layer: 'L1/L2',
+    href: '/patents/patent-05.pdf',
     essence:
       '围绕光伏照射、天气、有功/无功、温度气象等数据形成控制与评估方法，提高并网友好性和电压支撑能力。',
     agent: '光伏有功无功控制智能体',
@@ -112,6 +118,7 @@ const patents: Patent[] = [
     title: '火电高频次调峰',
     group: '煤电、煤质与能耗建模',
     layer: 'L2/L3',
+    href: '/patents/patent-06.pdf',
     essence:
       '面向火电机组高频调峰建立运行状态、寿命消耗、安全约束和经济性评估模型，支撑灵活性调度。',
     agent: '火电调峰评估智能体',
@@ -122,6 +129,7 @@ const patents: Patent[] = [
     title: '电网网格',
     group: '电网调度、出清与协同控制',
     layer: 'L1/L2',
+    href: '/patents/patent-07.pdf',
     essence:
       '基于电网拓扑、线路参数、负荷与运行状态进行网格结构构建和分区分析，为调度控制提供空间化结构基础。',
     agent: '电网网格建模智能体',
@@ -132,6 +140,7 @@ const patents: Patent[] = [
     title: '电网出清',
     group: '电网调度、出清与协同控制',
     layer: 'L2',
+    href: '/patents/patent-08.pdf',
     essence:
       '以市场电价、交易数据、出清结果和规则数据为输入，形成电网出清方案、约束校验与风险提示。',
     agent: '交易出清智能体',
@@ -142,6 +151,7 @@ const patents: Patent[] = [
     title: '大机小网',
     group: '协同优化与综合建模',
     layer: 'L2/L3',
+    href: '/patents/patent-09.pdf',
     essence:
       '针对大容量机组接入弱网或小网场景，识别稳定性、调频、潮流和运行协调风险，生成多维协同优化建议。',
     agent: '大机小网协同智能体',
@@ -152,6 +162,7 @@ const patents: Patent[] = [
     title: '一种煤电联动采用技术参数设计的方法',
     group: '煤电、煤质与能耗建模',
     layer: 'L1/L2',
+    href: '/patents/patent-10.pdf',
     essence:
       '将煤质、锅炉、机组、环保和经济参数联动建模，形成煤电耦合运行的技术参数设计方法。',
     agent: '煤电联动参数智能体',
@@ -162,6 +173,7 @@ const patents: Patent[] = [
     title: '基于节能减排及稳定安全性的电网电厂侧调度控制方法',
     group: '电网调度、出清与协同控制',
     layer: 'L2/L4',
+    href: '/patents/patent-11.pdf',
     essence:
       '兼顾节能减排、稳定安全和电厂侧响应能力，生成调度控制策略并进行安全性与低碳目标校验。',
     agent: '节能安全调度智能体',
@@ -172,6 +184,7 @@ const patents: Patent[] = [
     title: '一种电站热耗煤耗建模评估方法',
     group: '煤电、煤质与能耗建模',
     layer: 'L2',
+    href: '/patents/patent-12.pdf',
     essence:
       '建立热耗、煤耗与运行工况之间的评估模型，输出能效诊断、异常识别和优化运行建议。',
     agent: '热耗煤耗评估智能体',
@@ -182,6 +195,7 @@ const patents: Patent[] = [
     title: '一种电网及关联电厂的协同控制方法及相关装置',
     group: '电网调度、出清与协同控制',
     layer: 'L2/L4',
+    href: '/patents/patent-13.pdf',
     essence:
       '把电网运行约束与关联电厂响应能力统一考虑，形成网厂协同控制、计划修正和安全校验机制。',
     agent: '网厂协同控制智能体',
@@ -192,6 +206,7 @@ const patents: Patent[] = [
     title: '一种发电调度的方法及相关装置',
     group: '电网调度、出清与协同控制',
     layer: 'L2',
+    href: '/patents/patent-14.pdf',
     essence:
       '根据负荷、机组、约束和预测信息生成发电调度方案，并支持计划修正、控制校验和调度执行建议。',
     agent: '发电调度智能体',
@@ -202,6 +217,7 @@ const patents: Patent[] = [
     title: '一种发电功率的预测方法和装置',
     group: '新能源预测与控制',
     layer: 'L2',
+    href: '/patents/patent-15.pdf',
     essence:
       '利用历史功率、气象、设备状态等数据预测发电功率，为调度计划、出力评估和风险预警提供输入。',
     agent: '发电功率预测智能体',
@@ -212,6 +228,7 @@ const patents: Patent[] = [
     title: '一种光伏发电功率的短期预测方法和装置',
     group: '新能源预测与控制',
     layer: 'L2',
+    href: '/patents/patent-16.pdf',
     essence:
       '聚焦短期光伏功率预测，融合天气、辐照、组件状态和历史出力，服务日前、日内和实时调度。',
     agent: '光伏短期预测智能体',
@@ -222,6 +239,7 @@ const patents: Patent[] = [
     title: '一种基于煤质参数确定煤质量的方法和装置',
     group: '煤电、煤质与能耗建模',
     layer: 'L1/L2',
+    href: '/patents/patent-17.pdf',
     essence:
       '根据煤质参数识别煤质量等级和燃用适配性，为入厂验收、掺烧策略和燃烧优化提供量化依据。',
     agent: '煤质参数识别智能体',
@@ -232,6 +250,7 @@ const patents: Patent[] = [
     title: '一种发电功率的预测方法和装置',
     group: '新能源预测与控制',
     layer: 'L2',
+    href: '/patents/patent-18.pdf',
     essence:
       '补充发电功率预测的数据清洗、特征构造、模型修正和预测结果评估机制。',
     agent: '功率预测校正智能体',
@@ -242,6 +261,7 @@ const patents: Patent[] = [
     title: '煤炉煤参数的确定方法、装置及设备',
     group: '煤电、煤质与能耗建模',
     layer: 'L1/L2',
+    href: '/patents/patent-19.pdf',
     essence:
       '确定煤炉运行相关煤参数，关联锅炉状态、煤质、燃烧效率和污染排放，支撑设备运行优化。',
     agent: '锅炉煤参优化智能体',
@@ -252,6 +272,7 @@ const patents: Patent[] = [
     title: 'OP2524-EP-1525 specification',
     group: 'PCT 与国际申请材料',
     layer: 'L4',
+    href: '/patents/patent-20.pdf',
     essence:
       'PCT/欧洲阶段说明书材料，承接数字化电力系统、智能体构建和国际专利族布局。',
     agent: '国际专利族映射智能体',
@@ -262,6 +283,7 @@ const patents: Patent[] = [
     title: 'WO_2026129999_A1',
     group: 'PCT 与国际申请材料',
     layer: 'L4',
+    href: '/patents/patent-21.pdf',
     essence:
       '国际公布文本，用于展示海外公开版本、专利族关系和国际保护路径。',
     agent: '国际公开文本解析智能体',
@@ -272,6 +294,7 @@ const patents: Patent[] = [
     title: 'OP2525-EP-1789 specification as filed with the EPO',
     group: 'PCT 与国际申请材料',
     layer: 'L4',
+    href: '/patents/patent-22.pdf',
     essence:
       'EPO 提交版本说明书，用于支撑海外申请状态、技术方案映射和权利要求对比。',
     agent: 'EPO 文本对比智能体',
@@ -336,7 +359,7 @@ const mapHotspots = [
 
 const apiRules = [
   ['元数据接口', 'GET https://power-patent-agent.sherrikiwuckertizn78.chatgpt.site/api/patent-agent'],
-  ['PDF 原文规则', '第二界面每个专利均有下载/申请按钮；未授权先申请，通过后显示下载状态。'],
+  ['PDF 原文规则', '第二界面每个专利均有下载/申请按钮；管理员通过后，按钮会变为下载原文并保存 PDF 到下载者硬盘。'],
   ['查询参数', '首页支持按标题、核心要义、标签、智能体名称搜索。'],
   ['微信审批规则', '申请提交后生成微信审批消息，复制发送给管理员微信 18813191846；自动微信回调需企业微信/公众号接口。'],
 ];
@@ -373,7 +396,8 @@ function PatentCard({
         {approved ? (
           <a
             className="inline-flex h-8 items-center gap-1.5 rounded-md bg-emerald-800 px-2.5 text-xs font-medium text-white transition-colors hover:bg-emerald-900"
-            href="#access-request"
+            download={`patent-${patent.id}.pdf`}
+            href={patent.href}
           >
             下载原文
             <Download className="size-3.5" />
@@ -868,7 +892,7 @@ export default function Home() {
                       </p>
                       {request.status === 'approved' ? (
                         <p className="mt-1 text-sm font-medium text-emerald-800">
-                          已通过：请由管理员通过微信或白名单方式发送该专利原文授权链接。
+                          已通过：申请人可回到专利列表，点击对应条目的“下载原文”保存 PDF。
                         </p>
                       ) : null}
                     </div>
