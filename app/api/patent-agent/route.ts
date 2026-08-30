@@ -22,10 +22,19 @@ const contract = {
     { name: '申请访问入口', href: '#access-request' },
   ],
   access_request: {
-    status: 'manual_review_required',
+    status: 'client_side_review_demo',
     wechat: '18813191846',
     required_fields: ['姓名', '单位', '邮箱', '访问用途', '专利编号或智能体模块'],
-    pdf_access: '专利 PDF 原文不公开裸链展示；管理员同意后加入访问白名单或发送授权访问链接。',
+    workflow: [
+      '申请人在专利卡片点击申请访问',
+      '填写姓名、单位、邮箱、用途',
+      '复制生成的微信审批消息并发送给管理员',
+      '管理员在站内审批面板点击通过或不通过',
+      '通过后对应专利卡片显示授权状态',
+    ],
+    production_note:
+      '当前版本为站内可运行审批演示。若要自动推送到个人微信并跨设备持久授权，需要接入企业微信/公众号/小程序 webhook 与持久化后端。',
+    pdf_access: '专利原文不作为公开静态文件部署；管理员通过后由微信或白名单方式发送授权链接。',
   },
   authentication: {
     header: 'Authorization',
@@ -39,8 +48,18 @@ const contract = {
   endpoints: [
     {
       method: 'POST',
-      path: '/v1/patent/analyze',
-      description: '抽取技术问题、创新点、权利要求和可规避风险。',
+      path: '/v1/access-requests',
+      description: '创建专利原文访问申请，生成管理员审批消息。',
+    },
+    {
+      method: 'POST',
+      path: '/v1/access-requests/{request_id}/review',
+      description: '管理员审批通过或不通过，并更新专利访问授权状态。',
+    },
+    {
+      method: 'GET',
+      path: '/v1/patents/{patent_id}/authorization',
+      description: '审批通过后返回授权交付说明或受保护文件访问凭证。',
     },
     {
       method: 'POST',

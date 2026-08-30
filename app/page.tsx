@@ -4,7 +4,9 @@ import {
   ArrowRight,
   Bot,
   BrainCircuit,
+  CheckCircle2,
   CircuitBoard,
+  Clipboard,
   DatabaseZap,
   FileSearch,
   FileText,
@@ -16,9 +18,10 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
+  XCircle,
   Zap,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import {
@@ -34,10 +37,21 @@ type Patent = {
   title: string;
   group: string;
   layer: string;
-  href: string;
   essence: string;
   agent: string;
   tags: string[];
+};
+
+type AccessRequest = {
+  id: string;
+  patentId: string;
+  patentTitle: string;
+  name: string;
+  organization: string;
+  email: string;
+  purpose: string;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt: string;
 };
 
 const patents: Patent[] = [
@@ -46,7 +60,6 @@ const patents: Patent[] = [
     title: '基于多功能智能体的数字化电力系统的构建方法及装置',
     group: '数字化电力系统与智能体',
     layer: 'L2/L3',
-    href: '/patents/patent-01.pdf',
     essence:
       '构建由多功能智能体驱动的数字化电力系统，把数据采集、特征提取、算子封装、场景智能体生成和协同验证串成闭环。',
     agent: '多功能智能体编排智能体',
@@ -57,7 +70,6 @@ const patents: Patent[] = [
     title: '一种数字化电力系统的构建方法及相关装置',
     group: '数字化电力系统与智能体',
     layer: 'L1/L2',
-    href: '/patents/patent-02.pdf',
     essence:
       '面向电力系统对象、业务流程和运行数据建立数字化映射，为后续预测、调度、控制和智能体调用提供统一底座。',
     agent: '数字电力系统建模智能体',
@@ -68,7 +80,6 @@ const patents: Patent[] = [
     title: '协同多生产要素',
     group: '协同优化与综合建模',
     layer: 'L2/L4',
-    href: '/patents/patent-03.pdf',
     essence:
       '围绕大机小网、源网荷储、机组、煤耗和市场要素建立协同控制关系，提升跨主体运行优化能力。',
     agent: '多生产要素协同智能体',
@@ -79,7 +90,6 @@ const patents: Patent[] = [
     title: '风电风机点位',
     group: '新能源预测与控制',
     layer: 'L1/L2',
-    href: '/patents/patent-04.pdf',
     essence:
       '结合风机点位、风速风向、出力状态和历史运行数据，支撑风电场选址、点位评估和发电效率优化。',
     agent: '风电点位评估智能体',
@@ -90,7 +100,6 @@ const patents: Patent[] = [
     title: '光伏有功无功',
     group: '新能源预测与控制',
     layer: 'L1/L2',
-    href: '/patents/patent-05.pdf',
     essence:
       '围绕光伏照射、天气、有功/无功、温度气象等数据形成控制与评估方法，提高并网友好性和电压支撑能力。',
     agent: '光伏有功无功控制智能体',
@@ -101,7 +110,6 @@ const patents: Patent[] = [
     title: '火电高频次调峰',
     group: '煤电、煤质与能耗建模',
     layer: 'L2/L3',
-    href: '/patents/patent-06.pdf',
     essence:
       '面向火电机组高频调峰建立运行状态、寿命消耗、安全约束和经济性评估模型，支撑灵活性调度。',
     agent: '火电调峰评估智能体',
@@ -112,7 +120,6 @@ const patents: Patent[] = [
     title: '电网网格',
     group: '电网调度、出清与协同控制',
     layer: 'L1/L2',
-    href: '/patents/patent-07.pdf',
     essence:
       '基于电网拓扑、线路参数、负荷与运行状态进行网格结构构建和分区分析，为调度控制提供空间化结构基础。',
     agent: '电网网格建模智能体',
@@ -123,7 +130,6 @@ const patents: Patent[] = [
     title: '电网出清',
     group: '电网调度、出清与协同控制',
     layer: 'L2',
-    href: '/patents/patent-08.pdf',
     essence:
       '以市场电价、交易数据、出清结果和规则数据为输入，形成电网出清方案、约束校验与风险提示。',
     agent: '交易出清智能体',
@@ -134,7 +140,6 @@ const patents: Patent[] = [
     title: '大机小网',
     group: '协同优化与综合建模',
     layer: 'L2/L3',
-    href: '/patents/patent-09.pdf',
     essence:
       '针对大容量机组接入弱网或小网场景，识别稳定性、调频、潮流和运行协调风险，生成多维协同优化建议。',
     agent: '大机小网协同智能体',
@@ -145,7 +150,6 @@ const patents: Patent[] = [
     title: '一种煤电联动采用技术参数设计的方法',
     group: '煤电、煤质与能耗建模',
     layer: 'L1/L2',
-    href: '/patents/patent-10.pdf',
     essence:
       '将煤质、锅炉、机组、环保和经济参数联动建模，形成煤电耦合运行的技术参数设计方法。',
     agent: '煤电联动参数智能体',
@@ -156,7 +160,6 @@ const patents: Patent[] = [
     title: '基于节能减排及稳定安全性的电网电厂侧调度控制方法',
     group: '电网调度、出清与协同控制',
     layer: 'L2/L4',
-    href: '/patents/patent-11.pdf',
     essence:
       '兼顾节能减排、稳定安全和电厂侧响应能力，生成调度控制策略并进行安全性与低碳目标校验。',
     agent: '节能安全调度智能体',
@@ -167,7 +170,6 @@ const patents: Patent[] = [
     title: '一种电站热耗煤耗建模评估方法',
     group: '煤电、煤质与能耗建模',
     layer: 'L2',
-    href: '/patents/patent-12.pdf',
     essence:
       '建立热耗、煤耗与运行工况之间的评估模型，输出能效诊断、异常识别和优化运行建议。',
     agent: '热耗煤耗评估智能体',
@@ -178,7 +180,6 @@ const patents: Patent[] = [
     title: '一种电网及关联电厂的协同控制方法及相关装置',
     group: '电网调度、出清与协同控制',
     layer: 'L2/L4',
-    href: '/patents/patent-13.pdf',
     essence:
       '把电网运行约束与关联电厂响应能力统一考虑，形成网厂协同控制、计划修正和安全校验机制。',
     agent: '网厂协同控制智能体',
@@ -189,7 +190,6 @@ const patents: Patent[] = [
     title: '一种发电调度的方法及相关装置',
     group: '电网调度、出清与协同控制',
     layer: 'L2',
-    href: '/patents/patent-14.pdf',
     essence:
       '根据负荷、机组、约束和预测信息生成发电调度方案，并支持计划修正、控制校验和调度执行建议。',
     agent: '发电调度智能体',
@@ -200,7 +200,6 @@ const patents: Patent[] = [
     title: '一种发电功率的预测方法和装置',
     group: '新能源预测与控制',
     layer: 'L2',
-    href: '/patents/patent-15.pdf',
     essence:
       '利用历史功率、气象、设备状态等数据预测发电功率，为调度计划、出力评估和风险预警提供输入。',
     agent: '发电功率预测智能体',
@@ -211,7 +210,6 @@ const patents: Patent[] = [
     title: '一种光伏发电功率的短期预测方法和装置',
     group: '新能源预测与控制',
     layer: 'L2',
-    href: '/patents/patent-16.pdf',
     essence:
       '聚焦短期光伏功率预测，融合天气、辐照、组件状态和历史出力，服务日前、日内和实时调度。',
     agent: '光伏短期预测智能体',
@@ -222,7 +220,6 @@ const patents: Patent[] = [
     title: '一种基于煤质参数确定煤质量的方法和装置',
     group: '煤电、煤质与能耗建模',
     layer: 'L1/L2',
-    href: '/patents/patent-17.pdf',
     essence:
       '根据煤质参数识别煤质量等级和燃用适配性，为入厂验收、掺烧策略和燃烧优化提供量化依据。',
     agent: '煤质参数识别智能体',
@@ -233,7 +230,6 @@ const patents: Patent[] = [
     title: '一种发电功率的预测方法和装置',
     group: '新能源预测与控制',
     layer: 'L2',
-    href: '/patents/patent-18.pdf',
     essence:
       '补充发电功率预测的数据清洗、特征构造、模型修正和预测结果评估机制。',
     agent: '功率预测校正智能体',
@@ -244,7 +240,6 @@ const patents: Patent[] = [
     title: '煤炉煤参数的确定方法、装置及设备',
     group: '煤电、煤质与能耗建模',
     layer: 'L1/L2',
-    href: '/patents/patent-19.pdf',
     essence:
       '确定煤炉运行相关煤参数，关联锅炉状态、煤质、燃烧效率和污染排放，支撑设备运行优化。',
     agent: '锅炉煤参优化智能体',
@@ -255,7 +250,6 @@ const patents: Patent[] = [
     title: 'OP2524-EP-1525 specification',
     group: 'PCT 与国际申请材料',
     layer: 'L4',
-    href: '/patents/patent-20.pdf',
     essence:
       'PCT/欧洲阶段说明书材料，承接数字化电力系统、智能体构建和国际专利族布局。',
     agent: '国际专利族映射智能体',
@@ -266,7 +260,6 @@ const patents: Patent[] = [
     title: 'WO_2026129999_A1',
     group: 'PCT 与国际申请材料',
     layer: 'L4',
-    href: '/patents/patent-21.pdf',
     essence:
       '国际公布文本，用于展示海外公开版本、专利族关系和国际保护路径。',
     agent: '国际公开文本解析智能体',
@@ -277,7 +270,6 @@ const patents: Patent[] = [
     title: 'OP2525-EP-1789 specification as filed with the EPO',
     group: 'PCT 与国际申请材料',
     layer: 'L4',
-    href: '/patents/patent-22.pdf',
     essence:
       'EPO 提交版本说明书，用于支撑海外申请状态、技术方案映射和权利要求对比。',
     agent: 'EPO 文本对比智能体',
@@ -342,12 +334,24 @@ const mapHotspots = [
 
 const apiRules = [
   ['元数据接口', 'GET https://power-patent-agent.sherrikiwuckertizn78.chatgpt.site/api/patent-agent'],
-  ['PDF 原文规则', '原文不公开裸链展示；访客申请通过后，由管理员将其邮箱加入访问白名单或单独发送授权链接。'],
+  ['PDF 原文规则', '原文不作为公开静态文件部署；管理员通过后，由微信或白名单方式发送授权链接。'],
   ['查询参数', '首页支持按标题、核心要义、标签、智能体名称搜索。'],
-  ['智能体边界', '站内智能体为专利知识组织和应用规划入口，不直接执行电力设备动作。'],
+  ['微信审批规则', '申请提交后生成微信审批消息，复制发送给管理员微信 18813191846。'],
 ];
 
-function PatentCard({ patent }: { patent: Patent }) {
+function PatentCard({
+  patent,
+  request,
+  onRequest,
+}: {
+  patent: Patent;
+  request?: AccessRequest;
+  onRequest: (patent: Patent) => void;
+}) {
+  const approved = request?.status === 'approved';
+  const pending = request?.status === 'pending';
+  const rejected = request?.status === 'rejected';
+
   return (
     <article className="rounded-lg border border-border bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -364,17 +368,33 @@ function PatentCard({ patent }: { patent: Patent }) {
             </p>
           </div>
         </div>
-        <a
-          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-xs font-medium text-slate-900 transition-colors hover:bg-slate-100"
-          href="#access-request"
-        >
-          申请原文
-          <KeyRound className="size-3.5" />
-        </a>
+        {approved ? (
+          <a
+            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-emerald-800 px-2.5 text-xs font-medium text-white transition-colors hover:bg-emerald-900"
+            href="#access-request"
+          >
+            已授权
+            <FileText className="size-3.5" />
+          </a>
+        ) : (
+          <button
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-xs font-medium text-slate-900 transition-colors hover:bg-slate-100"
+            onClick={() => onRequest(patent)}
+            type="button"
+          >
+            {pending ? '待审核' : rejected ? '重新申请' : '申请访问'}
+            <KeyRound className="size-3.5" />
+          </button>
+        )}
       </div>
       <p className="mt-3 text-sm leading-6 text-slate-700">{patent.essence}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Badge className="bg-emerald-800 text-white">{patent.agent}</Badge>
+        {request ? (
+          <Badge variant={approved ? 'default' : rejected ? 'destructive' : 'secondary'}>
+            {approved ? '已通过' : rejected ? '未通过' : '审核中'}
+          </Badge>
+        ) : null}
         {patent.tags.map((tag) => (
           <Badge variant="outline" key={tag}>
             {tag}
@@ -388,6 +408,29 @@ function PatentCard({ patent }: { patent: Patent }) {
 export default function Home() {
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('全部');
+  const [selectedPatent, setSelectedPatent] = useState<Patent | null>(null);
+  const [requests, setRequests] = useState<AccessRequest[]>([]);
+  const [copied, setCopied] = useState(false);
+  const [form, setForm] = useState({
+    name: '',
+    organization: '',
+    email: '',
+    purpose: '',
+  });
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem('power-patent-access-requests');
+    if (saved) {
+      setRequests(JSON.parse(saved) as AccessRequest[]);
+    }
+  }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem(
+      'power-patent-access-requests',
+      JSON.stringify(requests),
+    );
+  }, [requests]);
 
   const filteredPatents = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -407,6 +450,65 @@ export default function Home() {
       return matchesGroup && (!term || haystack.includes(term));
     });
   }, [group, query]);
+
+  const requestsByPatent = useMemo(() => {
+    const map = new Map<string, AccessRequest>();
+    for (const request of requests) {
+      map.set(request.patentId, request);
+    }
+    return map;
+  }, [requests]);
+
+  const wechatMessage = selectedPatent
+    ? `专利访问申请
+姓名：${form.name || '未填写'}
+单位：${form.organization || '未填写'}
+邮箱：${form.email || '未填写'}
+用途：${form.purpose || '未填写'}
+申请专利：${selectedPatent.id} - ${selectedPatent.title}
+相关智能体：${selectedPatent.agent}
+请管理员审核：通过 / 不通过`
+    : '';
+
+  function openRequest(patent: Patent) {
+    setSelectedPatent(patent);
+    setCopied(false);
+    document.getElementById('access-request')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  async function copyWechatMessage() {
+    if (!wechatMessage) return;
+    await navigator.clipboard.writeText(wechatMessage);
+    setCopied(true);
+  }
+
+  function submitRequest() {
+    if (!selectedPatent || !form.name || !form.email || !form.purpose) return;
+    const existing = requests.find((request) => request.patentId === selectedPatent.id);
+    const nextRequest: AccessRequest = {
+      id: existing?.id ?? `${selectedPatent.id}-${Date.now()}`,
+      patentId: selectedPatent.id,
+      patentTitle: selectedPatent.title,
+      name: form.name,
+      organization: form.organization,
+      email: form.email,
+      purpose: form.purpose,
+      status: 'pending',
+      createdAt: new Date().toLocaleString('zh-CN'),
+    };
+    setRequests((current) => [
+      nextRequest,
+      ...current.filter((request) => request.patentId !== selectedPatent.id),
+    ]);
+  }
+
+  function reviewRequest(id: string, status: 'approved' | 'rejected') {
+    setRequests((current) =>
+      current.map((request) =>
+        request.id === id ? { ...request, status } : request,
+      ),
+    );
+  }
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -496,7 +598,7 @@ export default function Home() {
               </div>
               <div className="mt-4 rounded-md bg-slate-950 p-4 font-mono text-xs leading-6 text-emerald-100">
                 <p>query: title | essence | tag | agent</p>
-                <p>links: /patents/patent-01.pdf ... /patent-22.pdf</p>
+                <p>access: request -&gt; wechat review -&gt; authorized delivery</p>
                 <p>agents: mining + operator + dispatch + renewable + coal + ecosystem</p>
               </div>
             </div>
@@ -601,32 +703,174 @@ export default function Home() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Send className="size-5 text-emerald-700" />
-                微信审批方式
+                专利访问申请
               </CardTitle>
               <CardDescription>
-                请访客添加微信并发送申请信息，管理员同意后再开放对应访问权限。
+                从专利列表点击“申请访问”后填写信息，并复制微信审批消息发送给管理员。
               </CardDescription>
             </CardHeader>
-            <CardContent className="grid gap-4 md:grid-cols-2">
+            <CardContent className="grid gap-4">
               <div className="rounded-md border border-border bg-slate-50 p-4">
-                <p className="text-xs font-semibold text-slate-500">管理员微信号</p>
-                <p className="mt-2 font-mono text-2xl font-semibold text-slate-950">
-                  18813191846
+                <p className="text-xs font-semibold text-slate-500">当前申请专利</p>
+                <p className="mt-2 text-sm font-semibold leading-6 text-slate-950">
+                  {selectedPatent
+                    ? `${selectedPatent.id} - ${selectedPatent.title}`
+                    : '请先在下方专利列表中点击“申请访问”'}
                 </p>
               </div>
+              <div className="grid gap-3 md:grid-cols-2">
+                <label className="text-sm font-medium text-slate-800">
+                  姓名
+                  <input
+                    className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
+                    onChange={(event) => setForm({ ...form, name: event.target.value })}
+                    placeholder="申请人姓名"
+                    value={form.name}
+                  />
+                </label>
+                <label className="text-sm font-medium text-slate-800">
+                  单位
+                  <input
+                    className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
+                    onChange={(event) => setForm({ ...form, organization: event.target.value })}
+                    placeholder="单位/部门"
+                    value={form.organization}
+                  />
+                </label>
+                <label className="text-sm font-medium text-slate-800">
+                  邮箱
+                  <input
+                    className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
+                    onChange={(event) => setForm({ ...form, email: event.target.value })}
+                    placeholder="用于授权的邮箱"
+                    type="email"
+                    value={form.email}
+                  />
+                </label>
+                <label className="text-sm font-medium text-slate-800">
+                  管理员微信
+                  <input
+                    className="mt-1 h-10 w-full rounded-md border border-border bg-slate-100 px-3 font-mono text-sm text-slate-950"
+                    readOnly
+                    value="18813191846"
+                  />
+                </label>
+              </div>
+              <label className="text-sm font-medium text-slate-800">
+                访问用途
+                <textarea
+                  className="mt-1 min-h-24 w-full rounded-md border border-border bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
+                  onChange={(event) => setForm({ ...form, purpose: event.target.value })}
+                  placeholder="例如：项目申报、技术调研、专利族梳理、智能体演示"
+                  value={form.purpose}
+                />
+              </label>
               <div className="rounded-md border border-border bg-slate-50 p-4">
-                <p className="text-xs font-semibold text-slate-500">申请需包含</p>
-                <p className="mt-2 text-sm leading-6 text-slate-800">
-                  姓名、单位、邮箱、访问用途、需要查看的专利编号或智能体模块。
-                </p>
+                <p className="text-xs font-semibold text-slate-500">微信审批消息</p>
+                <pre className="mt-2 whitespace-pre-wrap rounded-md bg-slate-950 p-3 text-xs leading-6 text-emerald-100">
+                  {wechatMessage || '选择专利并填写信息后自动生成。'}
+                </pre>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    className="inline-flex h-9 items-center gap-1.5 rounded-md bg-emerald-800 px-3 text-sm font-medium text-white disabled:opacity-50"
+                    disabled={!selectedPatent || !form.name || !form.email || !form.purpose}
+                    onClick={submitRequest}
+                    type="button"
+                  >
+                    提交申请
+                    <Send className="size-4" />
+                  </button>
+                  <button
+                    className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-white px-3 text-sm font-medium text-slate-900 disabled:opacity-50"
+                    disabled={!wechatMessage}
+                    onClick={copyWechatMessage}
+                    type="button"
+                  >
+                    {copied ? '已复制' : '复制微信消息'}
+                    <Clipboard className="size-4" />
+                  </button>
+                </div>
               </div>
-              <div className="rounded-md border border-border bg-slate-50 p-4 md:col-span-2">
-                <p className="text-xs font-semibold text-slate-500">审核后开放</p>
-                <p className="mt-2 text-sm leading-6 text-slate-800">
-                  管理员确认后，将申请人的邮箱加入站点访问白名单，或发送指定专利原文的授权访问链接。
-                  网站不自动代替管理员批准访问。
-                </p>
-              </div>
+            </CardContent>
+          </Card>
+        </div>
+        <div className="mx-auto max-w-7xl px-5 pb-12 sm:px-8 lg:px-10">
+          <Card className="rounded-lg">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <ShieldCheck className="size-5 text-emerald-700" />
+                管理员审批面板
+              </CardTitle>
+              <CardDescription>
+              管理员收到微信消息后，可在这里对对应专利申请点击通过或不通过；通过后申请人页面会显示授权状态，并提示联系管理员获取原文。
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {requests.length === 0 ? (
+                <div className="rounded-md border border-dashed border-border bg-slate-50 p-4 text-sm text-muted-foreground">
+                  暂无申请。请先在专利列表中选择专利并提交申请。
+                </div>
+              ) : (
+                requests.map((request) => (
+                  <div
+                    className="grid gap-3 rounded-md border border-border bg-slate-50 p-4 lg:grid-cols-[1fr_auto]"
+                    key={request.id}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge className="bg-slate-950 text-white">{request.patentId}</Badge>
+                        <Badge
+                          variant={
+                            request.status === 'approved'
+                              ? 'default'
+                              : request.status === 'rejected'
+                                ? 'destructive'
+                                : 'secondary'
+                          }
+                        >
+                          {request.status === 'approved'
+                            ? '已通过'
+                            : request.status === 'rejected'
+                              ? '未通过'
+                              : '待审核'}
+                        </Badge>
+                      </div>
+                      <h3 className="mt-2 text-sm font-semibold leading-6 text-slate-950">
+                        {request.patentTitle}
+                      </h3>
+                      <p className="mt-1 text-sm leading-6 text-slate-700">
+                        {request.name} · {request.organization || '未填单位'} · {request.email}
+                      </p>
+                      <p className="text-sm leading-6 text-muted-foreground">
+                        用途：{request.purpose} · {request.createdAt}
+                      </p>
+                      {request.status === 'approved' ? (
+                        <p className="mt-1 text-sm font-medium text-emerald-800">
+                          已通过：请由管理员通过微信或白名单方式发送该专利原文授权链接。
+                        </p>
+                      ) : null}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        className="inline-flex h-9 items-center gap-1.5 rounded-md bg-emerald-800 px-3 text-sm font-medium text-white"
+                        onClick={() => reviewRequest(request.id, 'approved')}
+                        type="button"
+                      >
+                        通过
+                        <CheckCircle2 className="size-4" />
+                      </button>
+                      <button
+                        className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-white px-3 text-sm font-medium text-slate-900"
+                        onClick={() => reviewRequest(request.id, 'rejected')}
+                        type="button"
+                      >
+                        不通过
+                        <XCircle className="size-4" />
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
             </CardContent>
           </Card>
         </div>
@@ -678,7 +922,12 @@ export default function Home() {
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
           {filteredPatents.map((patent) => (
-            <PatentCard patent={patent} key={patent.id} />
+            <PatentCard
+              onRequest={openRequest}
+              patent={patent}
+              request={requestsByPatent.get(patent.id)}
+              key={patent.id}
+            />
           ))}
         </div>
       </section>
