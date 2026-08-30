@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   CircuitBoard,
   Clipboard,
+  Code2,
   DatabaseZap,
   Download,
   FileSearch,
@@ -15,8 +16,10 @@ import {
   KeyRound,
   Link as LinkIcon,
   Network,
+  PlayCircle,
   Search,
   Send,
+  ServerCog,
   ShieldCheck,
   Sparkles,
   UserCheck,
@@ -307,47 +310,61 @@ const groups = ['全部', ...Array.from(new Set(patents.map((item) => item.group
 const agentModules = [
   {
     title: '专利挖掘智能体',
+    key: 'orchestrator',
     icon: FileSearch,
     href: '#patent-library',
     scope: '对 22 份 PDF 进行检索、归纳、权利要求线索抽取和保护范围映射。',
     patents: ['01', '02', '20', '21', '22'],
+    runText: '运行专利语义检索、核心要义聚类、权利要求线索抽取和专利族映射。',
   },
   {
     title: '算子封装智能体',
+    key: 'digital_system',
     icon: BrainCircuit,
     href: '#architecture-map',
     scope: '把预测、调度、出清、热耗煤耗、协同控制等方法封装为可调用能力算子。',
     patents: ['01', '11', '13', '14', '15', '16', '18'],
+    runText: '运行数据对象识别、能力算子注册、输入输出参数校验和组合编排。',
   },
   {
     title: '新能源预测智能体',
+    key: 'renewable',
     icon: Gauge,
     href: '#renewable',
     scope: '关联风电点位、光伏有功无功、短期功率预测和发电功率修正。',
     patents: ['04', '05', '15', '16', '18'],
+    runText: '运行风电点位评估、光伏有功无功控制、短期功率预测和偏差校正。',
   },
   {
     title: '调度出清智能体',
+    key: 'dispatch',
     icon: CircuitBoard,
     href: '#dispatch',
     scope: '支撑市场出清、发电调度、网厂协同、大机小网和稳定安全校验。',
     patents: ['07', '08', '09', '11', '13', '14'],
+    runText: '运行电网网格约束识别、市场出清复核、发电调度和网厂协同校验。',
   },
   {
     title: '煤电参数智能体',
+    key: 'thermal',
     icon: DatabaseZap,
     href: '#thermal',
     scope: '面向火电调峰、煤质参数、锅炉煤参、热耗煤耗和煤电联动。',
     patents: ['06', '10', '12', '17', '19'],
+    runText: '运行火电调峰风险、煤质参数识别、锅炉煤参优化和热耗煤耗评估。',
   },
   {
     title: '生态集成智能体',
+    key: 'international',
     icon: Network,
     href: '#api-rules',
     scope: '管理 API 规则、智能体注册、能力共享、审计日志和国际标准输出。',
     patents: ['03', '20', '21', '22'],
+    runText: '运行智能体注册、专利族对齐、标准输出、审计日志和生态共享规则校验。',
   },
 ];
+
+const agentProgramHref = '/agent-programs/ascend_910b_power_patent_agents.py';
 
 const mapHotspots = [
   { label: 'L1 数据基座', href: '#data-layer', className: 'left-[1%] top-[7%] h-[20%] w-[98%]' },
@@ -360,18 +377,22 @@ const mapHotspots = [
 const apiRules = [
   ['元数据接口', 'GET https://power-patent-agent.sherrikiwuckertizn78.chatgpt.site/api/patent-agent'],
   ['PDF 原文规则', '第二界面每个专利均有下载/申请按钮；管理员通过后，按钮会变为下载原文并保存 PDF 到下载者硬盘。'],
+  ['910B 程序下载', 'GET /agent-programs/ascend_910b_power_patent_agents.py；下载后在昇腾 910B 服务器执行 python ascend_910b_power_patent_agents.py --agent renewable --patents 04,05,15,16,18。'],
   ['查询参数', '首页支持按标题、核心要义、标签、智能体名称搜索。'],
   ['微信审批规则', '申请提交后生成微信审批消息，复制发送给管理员微信 18813191846；自动微信回调需企业微信/公众号接口。'],
+  ['国内访问规则', '当前 Sites 地址为受限演示地址；面向中国大陆稳定访问时，建议把同一源码部署到华为云/阿里云/腾讯云并完成 ICP 备案、HTTPS 与对象存储私有下载配置。'],
 ];
 
 function PatentCard({
   patent,
   request,
   onRequest,
+  onRunPatentAgent,
 }: {
   patent: Patent;
   request?: AccessRequest;
   onRequest: (patent: Patent) => void;
+  onRunPatentAgent: (patent: Patent) => void;
 }) {
   const approved = request?.status === 'approved';
   const pending = request?.status === 'pending';
@@ -427,6 +448,33 @@ function PatentCard({
           </Badge>
         ))}
       </div>
+      <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-3">
+        <button
+          className="inline-flex h-8 items-center gap-1.5 rounded-md bg-slate-950 px-2.5 text-xs font-medium text-white transition-colors hover:bg-slate-800"
+          onClick={() => onRunPatentAgent(patent)}
+          type="button"
+        >
+          运行智能体
+          <PlayCircle className="size-3.5" />
+        </button>
+        <a
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-xs font-medium text-slate-900 transition-colors hover:bg-slate-100"
+          download="ascend_910b_power_patent_agents.py"
+          href={agentProgramHref}
+        >
+          程序下载
+          <Download className="size-3.5" />
+        </a>
+        <a
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-xs font-medium text-slate-900 transition-colors hover:bg-slate-100"
+          href={agentProgramHref}
+          target="_blank"
+          rel="noreferrer"
+        >
+          修改 Python
+          <Code2 className="size-3.5" />
+        </a>
+      </div>
     </article>
   );
 }
@@ -437,6 +485,11 @@ export default function Home() {
   const [selectedPatent, setSelectedPatent] = useState<Patent | null>(null);
   const [requests, setRequests] = useState<AccessRequest[]>([]);
   const [copied, setCopied] = useState(false);
+  const [activeAgentRun, setActiveAgentRun] = useState<{
+    title: string;
+    command: string;
+    output: string[];
+  } | null>(null);
   const [form, setForm] = useState({
     name: '',
     organization: '',
@@ -536,6 +589,38 @@ export default function Home() {
     );
   }
 
+  function runAgentDemo(agent: (typeof agentModules)[number]) {
+    const relatedPatents = patents.filter((patent) => agent.patents.includes(patent.id));
+    const command = `python ascend_910b_power_patent_agents.py --agent ${agent.key} --patents ${agent.patents.join(',')}`;
+    setActiveAgentRun({
+      title: agent.title,
+      command,
+      output: [
+        `Ascend 910B profile: MindSpore GRAPH_MODE / device_target=Ascend / DEVICE_ID=0`,
+        `绑定专利：${relatedPatents.map((patent) => `${patent.id} ${patent.title}`).join('；')}`,
+        `任务链路：${agent.runText}`,
+        '输出结果：生成风险等级、置信度、推荐动作、人工复核清单和可追溯专利依据。',
+        '安全约束：调度控制、保护定值、市场出清和设备动作只输出建议，必须人工复核。',
+      ],
+    });
+  }
+
+  function runPatentAgent(patent: Patent) {
+    const agent = agentModules.find((item) => item.patents.includes(patent.id)) ?? agentModules[0];
+    setActiveAgentRun({
+      title: patent.agent,
+      command: `python ascend_910b_power_patent_agents.py --agent ${agent.key} --patents ${patent.id}`,
+      output: [
+        `Ascend 910B profile: MindSpore GRAPH_MODE / device_target=Ascend / DEVICE_ID=0`,
+        `对应发明：${patent.id} ${patent.title}`,
+        `核心要义：${patent.essence}`,
+        `智能体动作：${agent.runText}`,
+        '输出结果：生成该发明对应的数据输入、算法算子、场景决策建议和人工复核清单。',
+      ],
+    });
+    document.getElementById('agent-modules')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <section className="border-b border-border bg-[radial-gradient(circle_at_22%_18%,rgba(10,132,120,0.18),transparent_28%),linear-gradient(135deg,#f8fbfa_0%,#edf5f0_48%,#fbfaf4_100%)]">
@@ -571,7 +656,7 @@ export default function Home() {
             <p className="mt-5 max-w-2xl text-base leading-8 text-slate-700 sm:text-lg">
               首页已归纳每份专利的核心要义，并将专利能力映射到 L1 数据基座、L2 算子库、
               L3 场景智能体和 L4 生态拓展。可直接搜索专利、查看核心要义、进入相关智能体模块；
-              原文 PDF 通过申请访问流程获取。
+              原文 PDF 通过申请访问流程获取，智能体程序可下载后部署到华为昇腾 910B 算力服务器运行。
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
@@ -587,6 +672,14 @@ export default function Home() {
               >
                 查看架构图
                 <LinkIcon className="size-4" />
+              </a>
+              <a
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-colors hover:bg-muted"
+                download="ascend_910b_power_patent_agents.py"
+                href={agentProgramHref}
+              >
+                下载 910B 程序
+                <Download className="size-4" />
               </a>
             </div>
           </div>
@@ -611,7 +704,7 @@ export default function Home() {
                   ['专利与申请文件', '22 份', FileText],
                   ['主题归纳', '5 组', FileSearch],
                   ['智能体模块', '6 个', Bot],
-                  ['图上映射链接', '5 处', Network],
+                  ['910B 程序', '1 套', ServerCog],
                 ].map(([label, value, Icon]) => (
                   <div className="rounded-md border border-border bg-slate-50 p-4" key={label as string}>
                     <Icon className="mb-5 size-5 text-emerald-700" />
@@ -700,19 +793,21 @@ export default function Home() {
               </h2>
             </div>
             <p className="max-w-xl text-sm leading-6 text-slate-300">
-              每个智能体都绑定相关专利编号，作为网站内的能力入口和查询锚点。
+              每个智能体都绑定相关专利编号，并提供昇腾 910B Python 程序下载、源码查看和站内运行演示。
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {agentModules.map((agent) => {
               const Icon = agent.icon;
               return (
-                <a
+                <article
                   className="rounded-lg border border-white/12 bg-white/7 p-5 transition-colors hover:bg-white/12"
-                  href={agent.href}
                   key={agent.title}
                 >
-                  <Icon className="mb-5 size-6 text-emerald-300" />
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <Icon className="size-6 text-emerald-300" />
+                    <Badge className="bg-emerald-300 text-slate-950">Ascend 910B</Badge>
+                  </div>
                   <h3 className="font-semibold">{agent.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-300">{agent.scope}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -722,9 +817,54 @@ export default function Home() {
                       </span>
                     ))}
                   </div>
-                </a>
+                  <div className="mt-5 grid gap-2 sm:grid-cols-3">
+                    <button
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-emerald-400 px-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-emerald-300"
+                      onClick={() => runAgentDemo(agent)}
+                      type="button"
+                    >
+                      运行智能体
+                      <PlayCircle className="size-3.5" />
+                    </button>
+                    <a
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-white/20 px-2 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+                      download="ascend_910b_power_patent_agents.py"
+                      href={agentProgramHref}
+                    >
+                      下载程序
+                      <Download className="size-3.5" />
+                    </a>
+                    <a
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-white/20 px-2 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+                      href={agentProgramHref}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      修改源码
+                      <Code2 className="size-3.5" />
+                    </a>
+                  </div>
+                </article>
               );
             })}
+          </div>
+          <div className="mt-5 rounded-lg border border-white/12 bg-white/7 p-5">
+            <div className="flex items-start gap-3">
+              <ServerCog className="mt-1 size-5 shrink-0 text-emerald-300" />
+              <div>
+                <h3 className="font-semibold">
+                  昇腾 910B 运行面板
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-300">
+                  网页按钮会生成对应智能体的运行命令和结果摘要；下载的 Python 程序可部署到已安装 CANN、MindSpore Ascend 版和 910B 驱动的服务器上执行。
+                </p>
+                <pre className="mt-4 min-h-32 whitespace-pre-wrap rounded-md bg-slate-900 p-4 text-xs leading-6 text-emerald-100">
+                  {activeAgentRun
+                    ? [`# ${activeAgentRun.title}`, `$ ${activeAgentRun.command}`, ...activeAgentRun.output].join('\n')
+                    : '点击上方任一“运行智能体”，这里会显示该专利智能体的 910B 运行命令、输入专利范围和输出摘要。'}
+                </pre>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -970,6 +1110,7 @@ export default function Home() {
           {filteredPatents.map((patent) => (
             <PatentCard
               onRequest={openRequest}
+              onRunPatentAgent={runPatentAgent}
               patent={patent}
               request={requestsByPatent.get(patent.id)}
               key={patent.id}

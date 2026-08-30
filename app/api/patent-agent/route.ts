@@ -21,6 +21,18 @@ const contract = {
     { name: '煤电参数智能体', href: '#thermal-coal' },
     { name: '申请访问入口', href: '#access-request' },
   ],
+  ascend_910b_program: {
+    download: '/agent-programs/ascend_910b_power_patent_agents.py',
+    runtime: 'Huawei Ascend 910B with CANN and MindSpore Ascend build',
+    commands: [
+      'python ascend_910b_power_patent_agents.py --list-agents',
+      'python ascend_910b_power_patent_agents.py --agent renewable --patents 04,05,15,16,18',
+      'python ascend_910b_power_patent_agents.py --agent dispatch --patents 07,08,09,11,13,14',
+      'python ascend_910b_power_patent_agents.py --agent thermal --patents 06,10,12,17,19',
+    ],
+    note:
+      '网页内运行按钮为前端演示；真实 910B 推理需要下载 Python 程序后在已安装 CANN、驱动和 MindSpore Ascend 版的服务器执行。',
+  },
   access_request: {
     status: 'client_side_review_demo',
     wechat: '18813191846',
@@ -70,6 +82,11 @@ const contract = {
       method: 'POST',
       path: '/v1/agent/dispatch',
       description: '按资料主题调用专利挖掘、调度、新能源、煤电等智能体。',
+    },
+    {
+      method: 'GET',
+      path: '/agent-programs/ascend_910b_power_patent_agents.py',
+      description: '下载可在华为昇腾 910B 环境部署运行的专利智能体 Python 程序。',
     },
     {
       method: 'POST',
