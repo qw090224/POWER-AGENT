@@ -8,6 +8,7 @@ import {
   CircuitBoard,
   Clipboard,
   DatabaseZap,
+  Download,
   FileSearch,
   FileText,
   Gauge,
@@ -18,6 +19,7 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
+  UserCheck,
   XCircle,
   Zap,
 } from 'lucide-react';
@@ -334,9 +336,9 @@ const mapHotspots = [
 
 const apiRules = [
   ['元数据接口', 'GET https://power-patent-agent.sherrikiwuckertizn78.chatgpt.site/api/patent-agent'],
-  ['PDF 原文规则', '原文不作为公开静态文件部署；管理员通过后，由微信或白名单方式发送授权链接。'],
+  ['PDF 原文规则', '第二界面每个专利均有下载/申请按钮；未授权先申请，通过后显示下载状态。'],
   ['查询参数', '首页支持按标题、核心要义、标签、智能体名称搜索。'],
-  ['微信审批规则', '申请提交后生成微信审批消息，复制发送给管理员微信 18813191846。'],
+  ['微信审批规则', '申请提交后生成微信审批消息，复制发送给管理员微信 18813191846；自动微信回调需企业微信/公众号接口。'],
 ];
 
 function PatentCard({
@@ -373,8 +375,8 @@ function PatentCard({
             className="inline-flex h-8 items-center gap-1.5 rounded-md bg-emerald-800 px-2.5 text-xs font-medium text-white transition-colors hover:bg-emerald-900"
             href="#access-request"
           >
-            已授权
-            <FileText className="size-3.5" />
+            下载原文
+            <Download className="size-3.5" />
           </a>
         ) : (
           <button
@@ -382,7 +384,7 @@ function PatentCard({
             onClick={() => onRequest(patent)}
             type="button"
           >
-            {pending ? '待审核' : rejected ? '重新申请' : '申请访问'}
+            {pending ? '待审核' : rejected ? '重新申请' : '下载/申请'}
             <KeyRound className="size-3.5" />
           </button>
         )}
@@ -601,6 +603,22 @@ export default function Home() {
                 <p>access: request -&gt; wechat review -&gt; authorized delivery</p>
                 <p>agents: mining + operator + dispatch + renewable + coal + ecosystem</p>
               </div>
+              <div className="mt-4 rounded-md border border-emerald-800/20 bg-emerald-50 p-4">
+                <div className="flex items-start gap-3">
+                  <UserCheck className="mt-1 size-5 shrink-0 text-emerald-800" />
+                  <div>
+                    <p className="text-xs font-semibold text-emerald-900">
+                      申请授权微信号
+                    </p>
+                    <p className="mt-1 font-mono text-2xl font-semibold text-slate-950">
+                      18813191846
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-slate-700">
+                      提交申请后复制微信审批消息给管理员；管理员通过后，专利列表中对应条目显示下载状态。
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -706,7 +724,7 @@ export default function Home() {
                 专利访问申请
               </CardTitle>
               <CardDescription>
-                从专利列表点击“申请访问”后填写信息，并复制微信审批消息发送给管理员。
+                从专利列表点击“下载/申请”后填写信息，并复制微信审批消息发送给管理员。
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4">
@@ -790,6 +808,10 @@ export default function Home() {
                     <Clipboard className="size-4" />
                   </button>
                 </div>
+                <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                  当前网页会生成可复制的微信审批消息；若要让管理员微信里直接出现“通过/不通过”按钮并自动回写，
+                  需要接入企业微信、公众号或小程序审批接口。
+                </p>
               </div>
             </CardContent>
           </Card>
@@ -802,7 +824,7 @@ export default function Home() {
                 管理员审批面板
               </CardTitle>
               <CardDescription>
-              管理员收到微信消息后，可在这里对对应专利申请点击通过或不通过；通过后申请人页面会显示授权状态，并提示联系管理员获取原文。
+                管理员收到微信消息后，可在这里对对应专利申请点击通过或不通过；通过后申请人页面会显示下载状态。
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
