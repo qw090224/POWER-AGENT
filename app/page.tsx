@@ -378,9 +378,50 @@ const apiRules = [
   ['元数据接口', 'GET https://power-patent-agent.sherrikiwuckertizn78.chatgpt.site/api/patent-agent'],
   ['PDF 原文规则', '第二界面每个专利均有下载/申请按钮；管理员通过后，按钮会变为下载原文并保存 PDF 到下载者硬盘。'],
   ['910B 程序下载', 'GET /agent-programs/ascend_910b_power_patent_agents.py；下载后在昇腾 910B 服务器执行 python ascend_910b_power_patent_agents.py --agent renewable --patents 04,05,15,16,18。'],
+  ['OPCOM 市场参考', '首页已加入罗马尼亚 OPCOM 电力交易市场参考模块，用于对比日前、日内、双边合同、绿证、天然气、清算和市场监管数据结构。'],
   ['查询参数', '首页支持按标题、核心要义、标签、智能体名称搜索。'],
   ['微信审批规则', '申请提交后生成微信审批消息，复制发送给管理员微信 18813191846；自动微信回调需企业微信/公众号接口。'],
   ['国内访问规则', '当前 Sites 地址为受限演示地址；面向中国大陆稳定访问时，建议把同一源码部署到华为云/阿里云/腾讯云并完成 ICP 备案、HTTPS 与对象存储私有下载配置。'],
+];
+
+const opcomMarkets = [
+  {
+    title: '日前市场 PZU',
+    text: '关注次日逐时电量、电价、价格耦合结果、可用跨境传输容量 ATC、聚合供需曲线和块订单价格。',
+    tags: ['日市场', '价格耦合', 'ATC', '聚合曲线'],
+  },
+  {
+    title: '日内市场 PI',
+    text: '包括连续交易 IDCT 和日内拍卖 IDA，适合映射新能源预测偏差修正、滚动出清和临近实时交易。',
+    tags: ['IDCT', 'IDA', '滚动修正', '交易块'],
+  },
+  {
+    title: '双边合同市场',
+    text: '覆盖 PC-OTC、PCCB-LE-flex、PCCB-NC、长期交割合约等，适合沉淀中长期交易产品、报价、成交和异常合同规则。',
+    tags: ['PC-OTC', 'PCCB', '长期合约', '异常合同'],
+  },
+  {
+    title: '绿证与可再生能源',
+    text: '包含可再生能源支持交易、绿色证书现货和远期市场，可作为新能源消纳、绿色权益和证书履约的规则样本。',
+    tags: ['绿色证书', '可再生能源', '履约', '消纳'],
+  },
+  {
+    title: '天然气市场',
+    text: '包括天然气日前、日内和集中交易市场，有助于电气耦合、燃机成本、能源品种联动和跨市场风控建模。',
+    tags: ['天然气', '电气耦合', '燃机成本', '跨市场'],
+  },
+  {
+    title: '清算与市场监管',
+    text: '覆盖结算、偏差、平衡成本、市场监督报告和集中度指标，可服务出清校验、合规审计和异常交易识别。',
+    tags: ['结算', '偏差', 'REMIT', '集中度'],
+  },
+];
+
+const opcomAgentMappings = [
+  ['数据基座', '把 OPCOM 的交易结果、公告、产品规则、参与者、结算与监管报告转成市场数据字典。'],
+  ['出清智能体', '用日前、日内、ATC、聚合曲线和成交块数据校验电力市场出清逻辑。'],
+  ['新能源预测智能体', '把光伏、风电短期预测偏差与日内市场滚动交易机制连接起来。'],
+  ['合规审计智能体', '用绿证、合同异常、偏差结算和市场集中度指标形成监管审查清单。'],
 ];
 
 function PatentCard({
@@ -674,6 +715,13 @@ export default function Home() {
                 <LinkIcon className="size-4" />
               </a>
               <a
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-emerald-800/25 bg-white px-2.5 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-50"
+                href="#opcom-market"
+              >
+                OPCOM 市场参考
+                <ArrowRight className="size-4" />
+              </a>
+              <a
                 className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-colors hover:bg-muted"
                 download="ascend_910b_power_patent_agents.py"
                 href={agentProgramHref}
@@ -704,6 +752,7 @@ export default function Home() {
                   ['专利与申请文件', '22 份', FileText],
                   ['主题归纳', '5 组', FileSearch],
                   ['智能体模块', '6 个', Bot],
+                  ['OPCOM 市场', '6 类', CircuitBoard],
                   ['910B 程序', '1 套', ServerCog],
                 ].map(([label, value, Icon]) => (
                   <div className="rounded-md border border-border bg-slate-50 p-4" key={label as string}>
@@ -780,6 +829,96 @@ export default function Home() {
               {spot.label}
             </a>
           ))}
+        </div>
+      </section>
+
+      <section id="opcom-market" className="border-t border-border bg-white">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
+          <div className="mb-8 grid gap-5 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+            <div>
+              <p className="text-sm font-semibold text-emerald-800">OPCOM Market Reference</p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-normal">
+                罗马尼亚 OPCOM 电力交易市场参考
+              </h2>
+            </div>
+            <div className="rounded-lg border border-emerald-900/15 bg-emerald-50 p-4">
+              <p className="text-sm leading-7 text-slate-800">
+                已把 OPCOM 官网栏目整理为中文市场参考框架，用于对比中国电力交易中的日前、
+                日内、中长期合同、绿证、天然气联动、结算和市场监管规则。原始来源保留为
+                <a
+                  className="mx-1 font-semibold text-emerald-900 underline underline-offset-4"
+                  href="https://opcom.ro/acasa/ro"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  OPCOM 官方网站
+                </a>
+                ，本站不替代官方实时数据。
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {opcomMarkets.map((market) => (
+              <article
+                className="rounded-lg border border-border bg-slate-50 p-5"
+                key={market.title}
+              >
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <h3 className="font-semibold text-slate-950">{market.title}</h3>
+                  <Badge variant="outline" className="border-emerald-700 text-emerald-800">
+                    OPCOM
+                  </Badge>
+                </div>
+                <p className="text-sm leading-7 text-slate-700">{market.text}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {market.tags.map((tag) => (
+                    <Badge variant="secondary" key={tag}>
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+            <Card className="rounded-lg">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Network className="size-5 text-emerald-700" />
+                  与本站智能体能力的对应关系
+                </CardTitle>
+                <CardDescription>
+                  OPCOM 市场栏目可作为电力交易规则、数据字段和跨市场联动的样例库。
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-3">
+                {opcomAgentMappings.map(([name, value]) => (
+                  <div className="rounded-md border border-border bg-white p-4" key={name}>
+                    <p className="text-sm font-semibold text-slate-950">{name}</p>
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">{value}</p>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+            <div className="rounded-lg border border-slate-900 bg-slate-950 p-5 text-white">
+              <p className="text-sm font-semibold text-emerald-300">可落地的数据流</p>
+              <div className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
+                <p>1. 采集：交易结果、产品规则、公告、参与者、清算和监管报告。</p>
+                <p>2. 标准化：统一市场、产品、时段、价格、电量、容量、状态和来源字段。</p>
+                <p>3. 入库：形成市场数据表、规则表、异常事件表和审计日志。</p>
+                <p>4. 调用：由出清、预测、合规、专利检索智能体按场景读取并生成建议。</p>
+              </div>
+              <a
+                className="mt-5 inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-emerald-400 px-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-300"
+                href="#api-rules"
+              >
+                查看 API 规则
+                <ArrowRight className="size-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
