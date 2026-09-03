@@ -48,6 +48,14 @@ type Patent = {
   tags: string[];
 };
 
+type PatentView = {
+  title: string;
+  group: string;
+  essence: string;
+  agent: string;
+  tags: string[];
+};
+
 type AccessRequest = {
   id: string;
   patentId: string;
@@ -116,6 +124,34 @@ const uiText = {
     runAgent: '运行智能体',
     downloadCode: '下载程序',
     editSource: '修改源码',
+    currentPatent: '当前申请专利',
+    choosePatent: '请先在下方专利列表中点击“申请访问”',
+    name: '姓名',
+    namePlaceholder: '申请人姓名',
+    organization: '单位',
+    organizationPlaceholder: '单位/部门',
+    email: '邮箱',
+    emailPlaceholder: '用于授权的邮箱',
+    adminWechat: '管理员微信',
+    purpose: '访问用途',
+    purposePlaceholder: '例如：项目申报、技术调研、专利族梳理、智能体演示',
+    approvalMessage: '微信审批消息',
+    approvalEmpty: '选择专利并填写信息后自动生成。',
+    submitRequest: '提交申请',
+    copyMessage: '复制微信消息',
+    copied: '已复制',
+    approvalNote:
+      '当前网页会生成可复制的微信审批消息；若要让管理员微信里直接出现“通过/不通过”按钮并自动回写，需要接入企业微信、公众号或小程序审批接口。',
+    adminPanel: '管理员审批面板',
+    adminPanelDesc: '管理员收到微信消息后，可在这里对对应专利申请点击通过或不通过；通过后申请人页面会显示下载状态。',
+    noRequests: '暂无申请。请先在专利列表中选择专利并提交申请。',
+    approvedStatus: '已通过',
+    rejectedStatus: '未通过',
+    pendingStatus: '待审核',
+    approve: '通过',
+    reject: '不通过',
+    purposeLabel: '用途',
+    approvedHint: '已通过：申请人可回到专利列表，点击对应条目的“下载原文”保存 PDF。',
     ascendPanel: '昇腾 910B 运行面板',
     ascendPanelBody:
       '网页按钮会生成对应智能体的运行命令和结果摘要；下载的 Python 程序可部署到已安装 CANN、MindSpore Ascend 版和 910B 驱动的服务器上执行。',
@@ -180,6 +216,34 @@ const uiText = {
     runAgent: 'Run Agent',
     downloadCode: 'Download Code',
     editSource: 'Edit Source',
+    currentPatent: 'Selected Patent',
+    choosePatent: 'Select a patent below and click “Request access” first.',
+    name: 'Name',
+    namePlaceholder: 'Applicant name',
+    organization: 'Organization',
+    organizationPlaceholder: 'Organization / department',
+    email: 'Email',
+    emailPlaceholder: 'Authorization email',
+    adminWechat: 'Administrator WeChat',
+    purpose: 'Access Purpose',
+    purposePlaceholder: 'Example: project application, technical research, patent-family mapping, agent demo',
+    approvalMessage: 'Approval Message',
+    approvalEmpty: 'Select a patent and fill in the form to generate the message.',
+    submitRequest: 'Submit Request',
+    copyMessage: 'Copy Message',
+    copied: 'Copied',
+    approvalNote:
+      'This page generates a copyable approval message. Direct approve/reject buttons in WeChat require Enterprise WeChat, official-account or mini-program integration.',
+    adminPanel: 'Administrator Review Panel',
+    adminPanelDesc: 'After receiving the message, the administrator can approve or reject the patent request here. Approved items show the download state.',
+    noRequests: 'No requests yet. Select a patent and submit an access request first.',
+    approvedStatus: 'Approved',
+    rejectedStatus: 'Rejected',
+    pendingStatus: 'Pending',
+    approve: 'Approve',
+    reject: 'Reject',
+    purposeLabel: 'Purpose',
+    approvedHint: 'Approved: the applicant can return to the patent list and download the corresponding PDF.',
     ascendPanel: 'Ascend 910B Run Panel',
     ascendPanelBody:
       'Buttons generate run commands and result summaries. The downloaded Python program can run on servers with CANN, MindSpore Ascend and Ascend 910B drivers.',
@@ -440,6 +504,199 @@ const patents: Patent[] = [
 
 const groups = ['全部', ...Array.from(new Set(patents.map((item) => item.group)))];
 
+const groupLabelsEn: Record<string, string> = {
+  全部: 'All',
+  数字化电力系统与智能体: 'Digital Power Systems and Agents',
+  协同优化与综合建模: 'Collaborative Optimization and Integrated Modeling',
+  新能源预测与控制: 'Renewable Forecasting and Control',
+  '煤电、煤质与能耗建模': 'Coal Power, Coal Quality and Energy-Use Modeling',
+  '电网调度、出清与协同控制': 'Grid Dispatch, Clearing and Coordinated Control',
+  'PCT 与国际申请材料': 'PCT and International Application Materials',
+};
+
+const patentTranslations: Record<string, PatentView> = {
+  '01': {
+    title: 'Method and Apparatus for Building a Digital Power System Based on Multifunctional Agents',
+    group: groupLabelsEn['数字化电力系统与智能体'],
+    essence:
+      'Builds a digital power system driven by multifunctional agents, connecting data collection, feature extraction, operator packaging, scenario-agent generation and collaborative validation into one loop.',
+    agent: 'Multifunctional Agent Orchestration Agent',
+    tags: ['Agents', 'Digital power system', 'Operator library', 'Scenario building'],
+  },
+  '02': {
+    title: 'Method and Related Apparatus for Building a Digital Power System',
+    group: groupLabelsEn['数字化电力系统与智能体'],
+    essence:
+      'Creates digital mappings for power-system objects, business processes and operating data, providing a unified base for forecasting, dispatch, control and agent calls.',
+    agent: 'Digital Power System Modeling Agent',
+    tags: ['Data foundation', 'System modeling', 'Object linkage'],
+  },
+  '03': {
+    title: 'Collaborative Method for Multiple Production Factors',
+    group: groupLabelsEn['协同优化与综合建模'],
+    essence:
+      'Builds coordination relationships across large-unit small-grid scenarios, source-grid-load-storage resources, generating units, coal consumption and market factors.',
+    agent: 'Multi-Factor Coordination Agent',
+    tags: ['Collaborative optimization', 'Source-grid-load-storage', 'Multiple factors'],
+  },
+  '04': {
+    title: 'Wind Turbine Site-Point Evaluation Method',
+    group: groupLabelsEn['新能源预测与控制'],
+    essence:
+      'Combines turbine locations, wind speed and direction, output state and historical operation data to support wind-farm siting, point evaluation and generation-efficiency optimization.',
+    agent: 'Wind Site Evaluation Agent',
+    tags: ['Wind power', 'Site points', 'Resource evaluation'],
+  },
+  '05': {
+    title: 'PV Active and Reactive Power Control Method',
+    group: groupLabelsEn['新能源预测与控制'],
+    essence:
+      'Uses irradiance, weather, active/reactive power and temperature data to form control and assessment methods that improve grid-friendliness and voltage support.',
+    agent: 'PV Active-Reactive Control Agent',
+    tags: ['PV', 'Active power', 'Reactive power', 'Grid connection control'],
+  },
+  '06': {
+    title: 'High-Frequency Peak-Shaving Method for Thermal Power',
+    group: groupLabelsEn['煤电、煤质与能耗建模'],
+    essence:
+      'Models operating state, life consumption, safety constraints and economics for high-frequency thermal-unit peak shaving and flexible dispatch.',
+    agent: 'Thermal Peak-Shaving Assessment Agent',
+    tags: ['Thermal power', 'Peak shaving', 'Equipment life', 'Safety'],
+  },
+  '07': {
+    title: 'Power Grid Mesh Modeling Method',
+    group: groupLabelsEn['电网调度、出清与协同控制'],
+    essence:
+      'Builds grid mesh structures and partition analysis from topology, line parameters, load and operating state, providing a spatial basis for dispatch control.',
+    agent: 'Grid Mesh Modeling Agent',
+    tags: ['Grid topology', 'Mesh structure', 'Operating state'],
+  },
+  '08': {
+    title: 'Power Market Clearing Method',
+    group: groupLabelsEn['电网调度、出清与协同控制'],
+    essence:
+      'Uses market prices, trading data, clearing results and rule data to form clearing plans, constraint checks and risk prompts.',
+    agent: 'Trading Clearing Agent',
+    tags: ['Market trading', 'Clearing', 'Constraint checking'],
+  },
+  '09': {
+    title: 'Large-Unit Small-Grid Coordination Method',
+    group: groupLabelsEn['协同优化与综合建模'],
+    essence:
+      'Identifies stability, frequency regulation, power-flow and operational coordination risks when large units connect to weak or small grids.',
+    agent: 'Large-Unit Small-Grid Coordination Agent',
+    tags: ['Large-unit small-grid', 'Stability', 'Coordinated control'],
+  },
+  '10': {
+    title: 'Technical Parameter Design Method for Coal-Power Coordination',
+    group: groupLabelsEn['煤电、煤质与能耗建模'],
+    essence:
+      'Links coal quality, boiler, unit, environmental and economic parameters to model coal-power coupling and technical parameter design.',
+    agent: 'Coal-Power Parameter Agent',
+    tags: ['Coal-power coordination', 'Technical parameters', 'Unit optimization'],
+  },
+  '11': {
+    title: 'Grid and Plant-Side Dispatch Control Method Based on Energy Saving, Emission Reduction and Stability',
+    group: groupLabelsEn['电网调度、出清与协同控制'],
+    essence:
+      'Generates dispatch-control strategies while balancing energy saving, emissions reduction, system stability and plant-side response capability.',
+    agent: 'Energy-Saving Safety Dispatch Agent',
+    tags: ['Energy saving', 'Emission reduction', 'Stability', 'Dispatch control'],
+  },
+  '12': {
+    title: 'Power Plant Heat-Rate and Coal-Consumption Modeling Assessment Method',
+    group: groupLabelsEn['煤电、煤质与能耗建模'],
+    essence:
+      'Models heat rate, coal consumption and operating conditions to output efficiency diagnosis, anomaly detection and optimized operation suggestions.',
+    agent: 'Heat-Rate and Coal-Consumption Assessment Agent',
+    tags: ['Heat rate', 'Coal consumption', 'Efficiency assessment'],
+  },
+  '13': {
+    title: 'Coordinated Control Method and Related Apparatus for Power Grids and Associated Plants',
+    group: groupLabelsEn['电网调度、出清与协同控制'],
+    essence:
+      'Considers grid operating constraints and associated plant response capability together to support grid-plant coordination, plan correction and safety checks.',
+    agent: 'Grid-Plant Coordinated Control Agent',
+    tags: ['Grid-plant coordination', 'Control strategy', 'Safety check'],
+  },
+  '14': {
+    title: 'Power Generation Dispatch Method and Related Apparatus',
+    group: groupLabelsEn['电网调度、出清与协同控制'],
+    essence:
+      'Generates generation-dispatch plans from load, units, constraints and forecasts, supporting plan correction, control checks and dispatch execution advice.',
+    agent: 'Generation Dispatch Agent',
+    tags: ['Generation dispatch', 'Plan correction', 'Load forecasting'],
+  },
+  '15': {
+    title: 'Power Generation Forecasting Method and Apparatus',
+    group: groupLabelsEn['新能源预测与控制'],
+    essence:
+      'Uses historical power, weather and equipment state data to forecast generation power for dispatch plans, output assessment and risk warnings.',
+    agent: 'Generation Power Forecasting Agent',
+    tags: ['Power forecasting', 'Weather data', 'Dispatch input'],
+  },
+  '16': {
+    title: 'Short-Term PV Power Forecasting Method and Apparatus',
+    group: groupLabelsEn['新能源预测与控制'],
+    essence:
+      'Focuses on short-term PV forecasting by combining weather, irradiance, module state and historical output for day-ahead, intraday and real-time dispatch.',
+    agent: 'Short-Term PV Forecasting Agent',
+    tags: ['PV forecasting', 'Short-term forecasting', 'Irradiance'],
+  },
+  '17': {
+    title: 'Method and Apparatus for Determining Coal Quality Based on Coal-Quality Parameters',
+    group: groupLabelsEn['煤电、煤质与能耗建模'],
+    essence:
+      'Identifies coal-quality grades and combustion suitability from coal-quality parameters for acceptance, blending strategy and combustion optimization.',
+    agent: 'Coal-Quality Parameter Recognition Agent',
+    tags: ['Coal-quality parameters', 'Coal quality', 'Blending optimization'],
+  },
+  '18': {
+    title: 'Power Generation Forecasting Method and Apparatus with Correction Mechanisms',
+    group: groupLabelsEn['新能源预测与控制'],
+    essence:
+      'Adds data cleaning, feature construction, model correction and forecast-result evaluation mechanisms for power generation forecasting.',
+    agent: 'Power Forecast Correction Agent',
+    tags: ['Power forecasting', 'Model correction', 'Data cleaning'],
+  },
+  '19': {
+    title: 'Method, Apparatus and Device for Determining Coal Parameters of a Boiler',
+    group: groupLabelsEn['煤电、煤质与能耗建模'],
+    essence:
+      'Determines boiler-related coal parameters and links boiler state, coal quality, combustion efficiency and emissions for equipment optimization.',
+    agent: 'Boiler Coal-Parameter Optimization Agent',
+    tags: ['Boiler', 'Coal parameters', 'Combustion optimization'],
+  },
+  '20': {
+    title: 'OP2524-EP-1525 Specification',
+    group: groupLabelsEn['PCT 与国际申请材料'],
+    essence:
+      'European/PCT-stage specification materials supporting digital power systems, agent construction and international patent-family strategy.',
+    agent: 'International Patent-Family Mapping Agent',
+    tags: ['PCT', 'EPO', 'International application'],
+  },
+  '21': {
+    title: 'WO_2026129999_A1 International Publication',
+    group: groupLabelsEn['PCT 与国际申请材料'],
+    essence:
+      'International publication text used to present overseas publication versions, patent-family relationships and international protection paths.',
+    agent: 'International Publication Parsing Agent',
+    tags: ['WO', 'International publication', 'Patent family'],
+  },
+  '22': {
+    title: 'OP2525-EP-1789 Specification as Filed with the EPO',
+    group: groupLabelsEn['PCT 与国际申请材料'],
+    essence:
+      'EPO filing version used for overseas application status, technical-solution mapping and claim comparison.',
+    agent: 'EPO Text Comparison Agent',
+    tags: ['EPO', 'Specification', 'Claim comparison'],
+  },
+};
+
+function getPatentView(patent: Patent, lang: Lang): PatentView {
+  return lang === 'en' ? patentTranslations[patent.id] : patent;
+}
+
 const agentModules = [
   {
     title: '专利挖掘智能体',
@@ -506,6 +763,14 @@ const mapHotspots = [
   { label: 'L4 生态拓展', href: '#ecosystem', className: 'left-[1%] top-[75%] h-[16%] w-[98%]' },
   { label: '专利能力来源', href: '#patent-library', className: 'left-[1%] top-[92%] h-[7%] w-[98%]' },
 ];
+
+const mapHotspotLabelsEn: Record<string, string> = {
+  'L1 数据基座': 'L1 Data Foundation',
+  'L2 算子库': 'L2 Operator Library',
+  'L3 场景智能体': 'L3 Scenario Agents',
+  'L4 生态拓展': 'L4 Ecosystem Layer',
+  专利能力来源: 'Patent Capability Sources',
+};
 
 const apiRules = [
   ['元数据接口', 'GET https://power-patent-agent.sherrikiwuckertizn78.chatgpt.site/api/patent-agent'],
@@ -608,6 +873,14 @@ const forecastOptions = {
   algorithm: ['VScode', 'CAUDE', 'codex'],
 };
 
+const optionLabelsEn: Record<string, string> = {
+  欧洲气象数据: 'European Weather Data',
+  盘古: 'Pangu',
+  其他数据源: 'Other Data Sources',
+  华为: 'Huawei',
+  英伟达: 'NVIDIA',
+};
+
 const cleaningSteps = [
   '剔除夜间零功率样本或按业务口径单独标记',
   '处理缺测、异常尖峰、限电和逆变器停机状态',
@@ -664,26 +937,32 @@ const opcomMarketsEn = [
   {
     title: 'Day-Ahead Market PZU',
     text: 'Tracks next-day hourly energy, prices, price coupling results, available transfer capacity, aggregate curves and block order prices.',
+    tags: ['Day-ahead', 'Price coupling', 'ATC', 'Aggregate curves'],
   },
   {
     title: 'Intraday Market PI',
     text: 'Includes continuous trading IDCT and intraday auctions IDA, useful for renewable forecast correction, rolling clearing and near-real-time trading.',
+    tags: ['IDCT', 'IDA', 'Rolling correction', 'Trade blocks'],
   },
   {
     title: 'Bilateral Contract Markets',
     text: 'Covers PC-OTC, PCCB-LE-flex, PCCB-NC and long-delivery contracts for mid/long-term products, quotations, trades and abnormal contracts.',
+    tags: ['PC-OTC', 'PCCB', 'Long-term contracts', 'Abnormal contracts'],
   },
   {
     title: 'Green Certificates and Renewables',
     text: 'Includes renewable support transactions and green certificate spot/forward markets for renewable integration and certificate compliance.',
+    tags: ['Green certificates', 'Renewables', 'Compliance', 'Integration'],
   },
   {
     title: 'Natural Gas Markets',
     text: 'Covers gas day-ahead, intraday and centralized markets for power-gas coupling, gas turbine costs and cross-market risk modeling.',
+    tags: ['Natural gas', 'Power-gas coupling', 'Gas-turbine cost', 'Cross-market'],
   },
   {
     title: 'Settlement and Market Surveillance',
     text: 'Covers settlement, imbalances, balancing costs, surveillance reports and concentration indicators for clearing checks and compliance audits.',
+    tags: ['Settlement', 'Imbalance', 'REMIT', 'Concentration'],
   },
 ];
 
@@ -692,6 +971,60 @@ const opcomAgentMappingsEn = [
   ['Clearing Agent', 'Use day-ahead, intraday, ATC, aggregate curves and block trades to validate market clearing logic.'],
   ['Renewable Forecasting Agent', 'Connect PV/wind forecast deviations with intraday rolling trading mechanisms.'],
   ['Compliance Audit Agent', 'Build review checklists from green certificates, abnormal contracts, imbalance settlement and concentration indicators.'],
+];
+
+const agentModulesEn: Record<string, {
+  title: string;
+  scope: string;
+  runText: string;
+}> = {
+  orchestrator: {
+    title: 'Patent Mining Agent',
+    scope: 'Searches 22 PDFs, summarizes content, extracts claim clues and maps protection scope.',
+    runText: 'Run semantic patent search, core-topic clustering, claim-clue extraction and patent-family mapping.',
+  },
+  digital_system: {
+    title: 'Operator Packaging Agent',
+    scope: 'Packages forecasting, dispatch, clearing, heat-rate, coal-consumption and coordinated-control methods as callable capability operators.',
+    runText: 'Run data-object recognition, capability-operator registration, I/O validation and orchestration.',
+  },
+  renewable: {
+    title: 'Renewable Forecasting Agent',
+    scope: 'Connects wind site points, PV active/reactive control, short-term power forecasting and forecast correction.',
+    runText: 'Run wind-site assessment, PV active/reactive control, short-term power forecasting and deviation correction.',
+  },
+  dispatch: {
+    title: 'Dispatch and Clearing Agent',
+    scope: 'Supports market clearing, generation dispatch, grid-plant coordination, large-unit small-grid scenarios and stability checks.',
+    runText: 'Run grid-mesh constraint recognition, market-clearing review, generation dispatch and grid-plant coordination checks.',
+  },
+  thermal: {
+    title: 'Coal-Power Parameter Agent',
+    scope: 'Covers thermal peak shaving, coal-quality parameters, boiler coal parameters, heat rate, coal consumption and coal-power coordination.',
+    runText: 'Run peak-shaving risk analysis, coal-quality recognition, boiler coal-parameter optimization and heat-rate assessment.',
+  },
+  international: {
+    title: 'Ecosystem Integration Agent',
+    scope: 'Manages API rules, agent registration, capability sharing, audit logs and international standard outputs.',
+    runText: 'Run agent registration, patent-family alignment, standard output checks, audit logs and ecosystem sharing-rule validation.',
+  },
+};
+
+const apiRulesEn = [
+  ['Metadata API', 'GET https://power-patent-agent.sherrikiwuckertizn78.chatgpt.site/api/patent-agent'],
+  ['PDF Access Rule', 'Each patent item has a request/download button. After administrator approval, it changes to a PDF download action.'],
+  ['910B Program Download', 'GET /agent-programs/ascend_910b_power_patent_agents.py. Run it on an Ascend 910B server after downloading.'],
+  ['Application Modules', 'The #application-workbench section provides PV forecasting, storage, power trading, fault diagnosis and power operations modules.'],
+  ['OPCOM Reference', 'The site includes a Romanian OPCOM market-reference module covering day-ahead, intraday, bilateral contracts, green certificates, gas, settlement and surveillance data structures.'],
+  ['Search Parameters', 'Search supports title, summary, tags and agent names.'],
+  ['WeChat Approval Rule', 'After submitting a request, copy the generated approval message to the administrator WeChat account 18813191846. Automated callbacks require Enterprise WeChat, official-account or mini-program integration.'],
+  ['Mainland China Access', 'For stable mainland China access, deploy the same source to Huawei Cloud, Alibaba Cloud or Tencent Cloud with ICP filing, HTTPS and private object storage for protected downloads.'],
+];
+
+const topicCardsEn = [
+  ['Dispatch Control Core', 'Market clearing, generation dispatch, grid-plant coordination and stability checks provide decision constraints for system-level agents.'],
+  ['Renewable Forecasting Core', 'Wind site evaluation, PV control and power forecasting become reusable forecasting operators for intraday and real-time optimization.'],
+  ['Coal-Power Energy Core', 'Thermal peak shaving, coal-quality recognition, boiler parameters and heat-rate modeling support flexible and energy-saving operation.'],
 ];
 
 function PatentCard({
@@ -711,6 +1044,7 @@ function PatentCard({
   const pending = request?.status === 'pending';
   const rejected = request?.status === 'rejected';
   const isEn = lang === 'en';
+  const view = getPatentView(patent, lang);
 
   return (
     <article className="rounded-lg border border-border bg-white p-4 shadow-sm">
@@ -721,10 +1055,10 @@ function PatentCard({
           </span>
           <div>
             <h3 className="text-sm font-semibold leading-6 text-slate-950">
-              {patent.title}
+              {view.title}
             </h3>
             <p className="mt-1 text-xs text-emerald-800">
-              {patent.group} · {patent.layer}
+              {view.group} · {patent.layer}
             </p>
           </div>
         </div>
@@ -752,9 +1086,9 @@ function PatentCard({
           </button>
         )}
       </div>
-      <p className="mt-3 text-sm leading-6 text-slate-700">{patent.essence}</p>
+      <p className="mt-3 text-sm leading-6 text-slate-700">{view.essence}</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <Badge className="bg-emerald-800 text-white">{patent.agent}</Badge>
+        <Badge className="bg-emerald-800 text-white">{view.agent}</Badge>
         {request ? (
           <Badge variant={approved ? 'default' : rejected ? 'destructive' : 'secondary'}>
             {approved
@@ -764,7 +1098,7 @@ function PatentCard({
                 : isEn ? 'Reviewing' : '审核中'}
           </Badge>
         ) : null}
-        {patent.tags.map((tag) => (
+        {view.tags.map((tag) => (
           <Badge variant="outline" key={tag}>
             {tag}
           </Badge>
@@ -865,6 +1199,7 @@ export default function Home() {
     const term = query.trim().toLowerCase();
     return patents.filter((patent) => {
       const matchesGroup = group === '全部' || patent.group === group;
+      const translated = patentTranslations[patent.id];
       const haystack = [
         patent.id,
         patent.title,
@@ -873,6 +1208,11 @@ export default function Home() {
         patent.essence,
         patent.agent,
         ...patent.tags,
+        translated.title,
+        translated.group,
+        translated.essence,
+        translated.agent,
+        ...translated.tags,
       ]
         .join(' ')
         .toLowerCase();
@@ -888,14 +1228,27 @@ export default function Home() {
     return map;
   }, [requests]);
 
-  const wechatMessage = selectedPatent
-    ? `专利访问申请
+  const selectedPatentView = selectedPatent
+    ? getPatentView(selectedPatent, lang)
+    : null;
+
+  const wechatMessage = selectedPatent && selectedPatentView
+    ? isEn
+      ? `Patent access request
+Name: ${form.name || 'Not provided'}
+Organization: ${form.organization || 'Not provided'}
+Email: ${form.email || 'Not provided'}
+Purpose: ${form.purpose || 'Not provided'}
+Requested patent: ${selectedPatent.id} - ${selectedPatentView.title}
+Related agent: ${selectedPatentView.agent}
+Please review: approve / reject`
+      : `专利访问申请
 姓名：${form.name || '未填写'}
 单位：${form.organization || '未填写'}
 邮箱：${form.email || '未填写'}
 用途：${form.purpose || '未填写'}
-申请专利：${selectedPatent.id} - ${selectedPatent.title}
-相关智能体：${selectedPatent.agent}
+申请专利：${selectedPatent.id} - ${selectedPatentView.title}
+相关智能体：${selectedPatentView.agent}
 请管理员审核：通过 / 不通过`
     : '';
 
@@ -941,32 +1294,51 @@ export default function Home() {
 
   function runAgentDemo(agent: (typeof agentModules)[number]) {
     const relatedPatents = patents.filter((patent) => agent.patents.includes(patent.id));
+    const agentView = isEn ? agentModulesEn[agent.key] : agent;
     const command = `python ascend_910b_power_patent_agents.py --agent ${agent.key} --patents ${agent.patents.join(',')}`;
     setActiveAgentRun({
-      title: agent.title,
+      title: agentView.title,
       command,
-      output: [
-        `Ascend 910B profile: MindSpore GRAPH_MODE / device_target=Ascend / DEVICE_ID=0`,
-        `绑定专利：${relatedPatents.map((patent) => `${patent.id} ${patent.title}`).join('；')}`,
-        `任务链路：${agent.runText}`,
-        '输出结果：生成风险等级、置信度、推荐动作、人工复核清单和可追溯专利依据。',
-        '安全约束：调度控制、保护定值、市场出清和设备动作只输出建议，必须人工复核。',
-      ],
+      output: isEn
+        ? [
+            'Ascend 910B profile: MindSpore GRAPH_MODE / device_target=Ascend / DEVICE_ID=0',
+            `Linked patents: ${relatedPatents.map((patent) => `${patent.id} ${getPatentView(patent, 'en').title}`).join('; ')}`,
+            `Task chain: ${agentView.runText}`,
+            'Output: risk level, confidence, recommended actions, manual-review checklist and traceable patent basis.',
+            'Safety boundary: dispatch control, protection settings, market clearing and equipment actions are advisory and require human review.',
+          ]
+        : [
+            `Ascend 910B profile: MindSpore GRAPH_MODE / device_target=Ascend / DEVICE_ID=0`,
+            `绑定专利：${relatedPatents.map((patent) => `${patent.id} ${patent.title}`).join('；')}`,
+            `任务链路：${agent.runText}`,
+            '输出结果：生成风险等级、置信度、推荐动作、人工复核清单和可追溯专利依据。',
+            '安全约束：调度控制、保护定值、市场出清和设备动作只输出建议，必须人工复核。',
+          ],
     });
   }
 
   function runPatentAgent(patent: Patent) {
     const agent = agentModules.find((item) => item.patents.includes(patent.id)) ?? agentModules[0];
+    const patentView = getPatentView(patent, lang);
+    const agentView = isEn ? agentModulesEn[agent.key] : agent;
     setActiveAgentRun({
-      title: patent.agent,
+      title: patentView.agent,
       command: `python ascend_910b_power_patent_agents.py --agent ${agent.key} --patents ${patent.id}`,
-      output: [
-        `Ascend 910B profile: MindSpore GRAPH_MODE / device_target=Ascend / DEVICE_ID=0`,
-        `对应发明：${patent.id} ${patent.title}`,
-        `核心要义：${patent.essence}`,
-        `智能体动作：${agent.runText}`,
-        '输出结果：生成该发明对应的数据输入、算法算子、场景决策建议和人工复核清单。',
-      ],
+      output: isEn
+        ? [
+            'Ascend 910B profile: MindSpore GRAPH_MODE / device_target=Ascend / DEVICE_ID=0',
+            `Related invention: ${patent.id} ${patentView.title}`,
+            `Core summary: ${patentView.essence}`,
+            `Agent action: ${agentView.runText}`,
+            'Output: data inputs, algorithm operators, scenario decision advice and a manual-review checklist for this invention.',
+          ]
+        : [
+            `Ascend 910B profile: MindSpore GRAPH_MODE / device_target=Ascend / DEVICE_ID=0`,
+            `对应发明：${patent.id} ${patent.title}`,
+            `核心要义：${patent.essence}`,
+            `智能体动作：${agent.runText}`,
+            '输出结果：生成该发明对应的数据输入、算法算子、场景决策建议和人工复核清单。',
+          ],
     });
     document.getElementById('agent-modules')?.scrollIntoView({ behavior: 'smooth' });
   }
@@ -974,7 +1346,9 @@ export default function Home() {
   function runForecastWindow() {
     const computeTarget =
       forecastConfig.compute === '华为'
-        ? 'Ascend 910B / CANN / MindSpore 或 torch_npu'
+        ? isEn
+          ? 'Ascend 910B / CANN / MindSpore or torch_npu'
+          : 'Ascend 910B / CANN / MindSpore 或 torch_npu'
         : 'NVIDIA GPU / CUDA / PyTorch';
     const modelEndpoint =
       forecastConfig.model === 'CHATGPT'
@@ -986,7 +1360,7 @@ export default function Home() {
             : 'GLM API';
     setForecastOutput([
       isEn
-        ? `Window task: PV power forecasting - ${forecastConfig.dataSource}`
+        ? `Window task: PV power forecasting - ${optionLabelsEn[forecastConfig.dataSource] ?? forecastConfig.dataSource}`
         : `窗口任务：光功率预测 - ${forecastConfig.dataSource}`,
       isEn
         ? 'Data cleaning: missing value filling, spike detection, night-sample policy, curtailment/outage tagging and interval alignment.'
@@ -995,7 +1369,7 @@ export default function Home() {
         ? `Model call: ${forecastConfig.model} via ${modelEndpoint} for forecast explanation, feature advice and error attribution.`
         : `模型调用：${forecastConfig.model} 通过 ${modelEndpoint} 生成预测解释、特征建议和误差归因。`,
       isEn
-        ? `Compute: ${forecastConfig.compute}, target environment ${computeTarget}.`
+        ? `Compute: ${optionLabelsEn[forecastConfig.compute] ?? forecastConfig.compute}, target environment ${computeTarget}.`
         : `算力执行：${forecastConfig.compute}，目标环境为 ${computeTarget}。`,
       isEn
         ? `Algorithm environment: ${forecastConfig.algorithm} orchestrates code, experiment config, training scripts, metrics and deployment notes.`
@@ -1032,7 +1406,7 @@ export default function Home() {
                 onClick={() => setLang('zh')}
                 type="button"
               >
-                中文
+                {isEn ? 'Chinese' : '中文'}
               </button>
               <button
                 className={`h-9 rounded-lg px-3 text-sm font-medium transition-colors ${
@@ -1256,7 +1630,9 @@ export default function Home() {
                       value={forecastConfig.dataSource}
                     >
                       {forecastOptions.dataSource.map((option) => (
-                        <option key={option}>{option}</option>
+                        <option key={option} value={option}>
+                          {isEn ? optionLabelsEn[option] : option}
+                        </option>
                       ))}
                     </select>
                   </label>
@@ -1290,7 +1666,9 @@ export default function Home() {
                       value={forecastConfig.compute}
                     >
                       {forecastOptions.compute.map((option) => (
-                        <option key={option}>{option}</option>
+                        <option key={option} value={option}>
+                          {isEn ? optionLabelsEn[option] : option}
+                        </option>
                       ))}
                     </select>
                   </label>
@@ -1332,9 +1710,17 @@ export default function Home() {
                   <div className="rounded-lg border border-emerald-900/15 bg-emerald-50 p-4">
                     <p className="text-sm font-semibold text-emerald-900">{copy.currentConfig}</p>
                     <div className="mt-3 space-y-2 text-sm leading-6 text-slate-800">
-                      <p>{copy.dataSource}: {forecastConfig.dataSource}</p>
+                      <p>
+                        {copy.dataSource}:{' '}
+                        {isEn
+                          ? optionLabelsEn[forecastConfig.dataSource]
+                          : forecastConfig.dataSource}
+                      </p>
                       <p>{copy.model}: {forecastConfig.model}</p>
-                      <p>{copy.compute}: {forecastConfig.compute}</p>
+                      <p>
+                        {copy.compute}:{' '}
+                        {isEn ? optionLabelsEn[forecastConfig.compute] : forecastConfig.compute}
+                      </p>
                       <p>{copy.algorithm}: {forecastConfig.algorithm}</p>
                     </div>
                     <button
@@ -1369,21 +1755,39 @@ export default function Home() {
           </p>
         </div>
         <div className="relative overflow-hidden rounded-lg border border-border bg-white shadow-sm">
-          <img
-            alt="基于多要素数字化与 AI 算子驱动的电力系统智能体技术架构图"
-            className="block w-full"
-            src="/architecture-map.png"
-          />
-          {mapHotspots.map((spot) => (
-            <a
-              aria-label={spot.label}
-              className={`absolute rounded-md border border-transparent transition-colors hover:border-emerald-400 hover:bg-emerald-400/10 ${spot.className}`}
-              href={spot.href}
-              key={spot.label}
-            >
-              <span className="sr-only">{spot.label}</span>
-            </a>
-          ))}
+          {isEn ? (
+            <div className="grid gap-3 p-5 md:grid-cols-2">
+              {[
+                ['L1 Data Foundation', 'Multi-source data from wind, PV, thermal power, grids and market trading.'],
+                ['L2 Operator Library', 'Reusable operators for forecasting, dispatch, clearing, thermal optimization and multi-factor coordination.'],
+                ['L3 Scenario Agents', 'Scenario packaging, operator composition, validation and multi-agent collaboration.'],
+                ['L4 Ecosystem Layer', 'API governance, international filings, standard outputs and ecosystem integration.'],
+              ].map(([title, text]) => (
+                <div className="rounded-md border border-border bg-slate-50 p-4" key={title}>
+                  <p className="font-semibold text-slate-950">{title}</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-700">{text}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              <img
+                alt="基于多要素数字化与 AI 算子驱动的电力系统智能体技术架构图"
+                className="block w-full"
+                src="/architecture-map.png"
+              />
+              {mapHotspots.map((spot) => (
+                <a
+                  aria-label={spot.label}
+                  className={`absolute rounded-md border border-transparent transition-colors hover:border-emerald-400 hover:bg-emerald-400/10 ${spot.className}`}
+                  href={spot.href}
+                  key={spot.label}
+                >
+                  <span className="sr-only">{spot.label}</span>
+                </a>
+              ))}
+            </>
+          )}
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {mapHotspots.map((spot) => (
@@ -1392,7 +1796,7 @@ export default function Home() {
               href={spot.href}
               key={spot.label}
             >
-              {spot.label}
+              {isEn ? mapHotspotLabelsEn[spot.label] : spot.label}
             </a>
           ))}
         </div>
@@ -1439,7 +1843,7 @@ export default function Home() {
                 </div>
                 <p className="text-sm leading-7 text-slate-700">{marketCopy.text}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {market.tags.map((tag) => (
+                  {(isEn ? marketCopy.tags : market.tags).map((tag) => (
                     <Badge variant="secondary" key={tag}>
                       {tag}
                     </Badge>
@@ -1505,6 +1909,7 @@ export default function Home() {
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {agentModules.map((agent) => {
               const Icon = agent.icon;
+              const agentView = isEn ? agentModulesEn[agent.key] : agent;
               return (
                 <article
                   className="rounded-lg border border-white/12 bg-white/7 p-5 transition-colors hover:bg-white/12"
@@ -1514,8 +1919,8 @@ export default function Home() {
                     <Icon className="size-6 text-emerald-300" />
                     <Badge className="bg-emerald-300 text-slate-950">Ascend 910B</Badge>
                   </div>
-                  <h3 className="font-semibold">{agent.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">{agent.scope}</p>
+                  <h3 className="font-semibold">{agentView.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">{agentView.scope}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {agent.patents.map((id) => (
                       <span className="rounded-md bg-white/10 px-2 py-1 font-mono text-xs" key={id}>
@@ -1590,52 +1995,54 @@ export default function Home() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Send className="size-5 text-emerald-700" />
-                专利访问申请
+                {isEn ? 'Patent Access Request' : '专利访问申请'}
               </CardTitle>
               <CardDescription>
-                从专利列表点击“下载/申请”后填写信息，并复制微信审批消息发送给管理员。
+                {isEn
+                  ? 'Click “Request access” in the patent list, fill in the form, and copy the approval message to the administrator.'
+                  : '从专利列表点击“下载/申请”后填写信息，并复制微信审批消息发送给管理员。'}
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4">
               <div className="rounded-md border border-border bg-slate-50 p-4">
-                <p className="text-xs font-semibold text-slate-500">当前申请专利</p>
+                <p className="text-xs font-semibold text-slate-500">{copy.currentPatent}</p>
                 <p className="mt-2 text-sm font-semibold leading-6 text-slate-950">
-                  {selectedPatent
-                    ? `${selectedPatent.id} - ${selectedPatent.title}`
-                    : '请先在下方专利列表中点击“申请访问”'}
+                  {selectedPatent && selectedPatentView
+                    ? `${selectedPatent.id} - ${selectedPatentView.title}`
+                    : copy.choosePatent}
                 </p>
               </div>
               <div className="grid gap-3 md:grid-cols-2">
                 <label className="text-sm font-medium text-slate-800">
-                  姓名
+                  {copy.name}
                   <input
                     className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
                     onChange={(event) => setForm({ ...form, name: event.target.value })}
-                    placeholder="申请人姓名"
+                    placeholder={copy.namePlaceholder}
                     value={form.name}
                   />
                 </label>
                 <label className="text-sm font-medium text-slate-800">
-                  单位
+                  {copy.organization}
                   <input
                     className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
                     onChange={(event) => setForm({ ...form, organization: event.target.value })}
-                    placeholder="单位/部门"
+                    placeholder={copy.organizationPlaceholder}
                     value={form.organization}
                   />
                 </label>
                 <label className="text-sm font-medium text-slate-800">
-                  邮箱
+                  {copy.email}
                   <input
                     className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
                     onChange={(event) => setForm({ ...form, email: event.target.value })}
-                    placeholder="用于授权的邮箱"
+                    placeholder={copy.emailPlaceholder}
                     type="email"
                     value={form.email}
                   />
                 </label>
                 <label className="text-sm font-medium text-slate-800">
-                  管理员微信
+                  {copy.adminWechat}
                   <input
                     className="mt-1 h-10 w-full rounded-md border border-border bg-slate-100 px-3 font-mono text-sm text-slate-950"
                     readOnly
@@ -1644,18 +2051,18 @@ export default function Home() {
                 </label>
               </div>
               <label className="text-sm font-medium text-slate-800">
-                访问用途
+                {copy.purpose}
                 <textarea
                   className="mt-1 min-h-24 w-full rounded-md border border-border bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
                   onChange={(event) => setForm({ ...form, purpose: event.target.value })}
-                  placeholder="例如：项目申报、技术调研、专利族梳理、智能体演示"
+                  placeholder={copy.purposePlaceholder}
                   value={form.purpose}
                 />
               </label>
               <div className="rounded-md border border-border bg-slate-50 p-4">
-                <p className="text-xs font-semibold text-slate-500">微信审批消息</p>
+                <p className="text-xs font-semibold text-slate-500">{copy.approvalMessage}</p>
                 <pre className="mt-2 whitespace-pre-wrap rounded-md bg-slate-950 p-3 text-xs leading-6 text-emerald-100">
-                  {wechatMessage || '选择专利并填写信息后自动生成。'}
+                  {wechatMessage || copy.approvalEmpty}
                 </pre>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button
@@ -1664,7 +2071,7 @@ export default function Home() {
                     onClick={submitRequest}
                     type="button"
                   >
-                    提交申请
+                    {copy.submitRequest}
                     <Send className="size-4" />
                   </button>
                   <button
@@ -1673,13 +2080,12 @@ export default function Home() {
                     onClick={copyWechatMessage}
                     type="button"
                   >
-                    {copied ? '已复制' : '复制微信消息'}
+                    {copied ? copy.copied : copy.copyMessage}
                     <Clipboard className="size-4" />
                   </button>
                 </div>
                 <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                  当前网页会生成可复制的微信审批消息；若要让管理员微信里直接出现“通过/不通过”按钮并自动回写，
-                  需要接入企业微信、公众号或小程序审批接口。
+                  {copy.approvalNote}
                 </p>
               </div>
             </CardContent>
@@ -1690,16 +2096,16 @@ export default function Home() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <ShieldCheck className="size-5 text-emerald-700" />
-                管理员审批面板
+                {copy.adminPanel}
               </CardTitle>
               <CardDescription>
-                管理员收到微信消息后，可在这里对对应专利申请点击通过或不通过；通过后申请人页面会显示下载状态。
+                {copy.adminPanelDesc}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               {requests.length === 0 ? (
                 <div className="rounded-md border border-dashed border-border bg-slate-50 p-4 text-sm text-muted-foreground">
-                  暂无申请。请先在专利列表中选择专利并提交申请。
+                  {copy.noRequests}
                 </div>
               ) : (
                 requests.map((request) => (
@@ -1720,24 +2126,29 @@ export default function Home() {
                           }
                         >
                           {request.status === 'approved'
-                            ? '已通过'
+                            ? copy.approvedStatus
                             : request.status === 'rejected'
-                              ? '未通过'
-                              : '待审核'}
+                              ? copy.rejectedStatus
+                              : copy.pendingStatus}
                         </Badge>
                       </div>
                       <h3 className="mt-2 text-sm font-semibold leading-6 text-slate-950">
-                        {request.patentTitle}
+                        {isEn
+                          ? getPatentView(
+                              patents.find((patent) => patent.id === request.patentId) ?? patents[0],
+                              'en',
+                            ).title
+                          : request.patentTitle}
                       </h3>
                       <p className="mt-1 text-sm leading-6 text-slate-700">
-                        {request.name} · {request.organization || '未填单位'} · {request.email}
+                        {request.name} · {request.organization || (isEn ? 'No organization' : '未填单位')} · {request.email}
                       </p>
                       <p className="text-sm leading-6 text-muted-foreground">
-                        用途：{request.purpose} · {request.createdAt}
+                        {copy.purposeLabel}: {request.purpose} · {request.createdAt}
                       </p>
                       {request.status === 'approved' ? (
                         <p className="mt-1 text-sm font-medium text-emerald-800">
-                          已通过：申请人可回到专利列表，点击对应条目的“下载原文”保存 PDF。
+                          {copy.approvedHint}
                         </p>
                       ) : null}
                     </div>
@@ -1747,7 +2158,7 @@ export default function Home() {
                         onClick={() => reviewRequest(request.id, 'approved')}
                         type="button"
                       >
-                        通过
+                        {copy.approve}
                         <CheckCircle2 className="size-4" />
                       </button>
                       <button
@@ -1755,7 +2166,7 @@ export default function Home() {
                         onClick={() => reviewRequest(request.id, 'rejected')}
                         type="button"
                       >
-                        不通过
+                        {copy.reject}
                         <XCircle className="size-4" />
                       </button>
                     </div>
@@ -1777,7 +2188,7 @@ export default function Home() {
           </div>
           <div className="rounded-lg border border-border bg-white p-4">
             <label className="text-xs font-semibold text-slate-500" htmlFor="patent-search">
-              输入关键词查询
+              {isEn ? 'Enter keywords' : '输入关键词查询'}
             </label>
             <div className="mt-2 flex items-center gap-2 rounded-md border border-border bg-slate-50 px-3">
               <Search className="size-4 text-slate-500" />
@@ -1800,8 +2211,8 @@ export default function Home() {
                   key={item}
                   onClick={() => setGroup(item)}
                   type="button"
-                >
-                  {item}
+                  >
+                  {isEn ? groupLabelsEn[item] : item}
                 </button>
               ))}
             </div>
@@ -1827,12 +2238,19 @@ export default function Home() {
 
       <section id="data-layer" className="border-t border-border bg-white">
         <div className="mx-auto grid max-w-7xl gap-5 px-5 py-12 sm:px-8 lg:grid-cols-4 lg:px-10">
-          {[
-            ['L1 数据基座', '风电、光伏、火电、电网、市场交易等多源异构数据集。'],
-            ['L2 算子库', '预测、调度、出清、火电优化、多要素协同等专利能力算子。'],
-            ['L3 场景智能体', '算子组合、场景封装、单场景验证、多智能体协同测试。'],
-            ['L4 生态拓展', '管理平台、跨境系统集成、国际标准输出和战略目标承接。'],
-          ].map(([title, text], index) => {
+          {(isEn
+            ? [
+                ['L1 Data Foundation', 'Multi-source heterogeneous datasets from wind, PV, thermal power, grids and market trading.'],
+                ['L2 Operator Library', 'Patent capability operators for forecasting, dispatch, clearing, thermal optimization and multi-factor coordination.'],
+                ['L3 Scenario Agents', 'Operator composition, scenario packaging, single-scenario validation and multi-agent collaboration tests.'],
+                ['L4 Ecosystem Layer', 'Management platform, cross-border integration, international standard outputs and strategic expansion.'],
+              ]
+            : [
+                ['L1 数据基座', '风电、光伏、火电、电网、市场交易等多源异构数据集。'],
+                ['L2 算子库', '预测、调度、出清、火电优化、多要素协同等专利能力算子。'],
+                ['L3 场景智能体', '算子组合、场景封装、单场景验证、多智能体协同测试。'],
+                ['L4 生态拓展', '管理平台、跨境系统集成、国际标准输出和战略目标承接。'],
+              ]).map(([title, text], index) => {
             const ids = ['data-layer', 'operator-layer', 'agent-modules', 'ecosystem'];
             return (
               <Card className="rounded-lg" id={ids[index]} key={title}>
@@ -1851,31 +2269,31 @@ export default function Home() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Sparkles className="size-5 text-emerald-700" />
-              重点主题归纳
+              {isEn ? 'Key Theme Summary' : '重点主题归纳'}
             </CardTitle>
             <CardDescription>
-              新能源、调度、煤电和国际申请共同构成“数据 - 算子 - 智能体 - 生态”的专利能力链。
+              {isEn
+                ? 'Renewables, dispatch, coal power and international filings form a data-operator-agent-ecosystem patent capability chain.'
+                : '新能源、调度、煤电和国际申请共同构成“数据 - 算子 - 智能体 - 生态”的专利能力链。'}
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 md:grid-cols-3">
-            <div className="rounded-md border border-border p-4" id="dispatch">
-              <h3 className="font-semibold">调度控制核心</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                电网出清、发电调度、网厂协同与稳定安全校验为系统级智能体提供决策约束。
-              </p>
-            </div>
-            <div className="rounded-md border border-border p-4">
-              <h3 className="font-semibold">新能源预测核心</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                风电点位、光伏控制和功率预测形成可复用预测算子，支撑日内和实时优化。
-              </p>
-            </div>
-            <div className="rounded-md border border-border p-4" id="thermal">
-              <h3 className="font-semibold">煤电能耗核心</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                火电调峰、煤质识别、锅炉煤参和热耗煤耗建模支撑灵活性与节能运行。
-              </p>
-            </div>
+            {(isEn
+              ? topicCardsEn
+              : [
+                  ['调度控制核心', '电网出清、发电调度、网厂协同与稳定安全校验为系统级智能体提供决策约束。'],
+                  ['新能源预测核心', '风电点位、光伏控制和功率预测形成可复用预测算子，支撑日内和实时优化。'],
+                  ['煤电能耗核心', '火电调峰、煤质识别、锅炉煤参和热耗煤耗建模支撑灵活性与节能运行。'],
+                ]).map(([title, text], index) => (
+              <div
+                className="rounded-md border border-border p-4"
+                id={index === 0 ? 'dispatch' : index === 2 ? 'thermal' : undefined}
+                key={title}
+              >
+                <h3 className="font-semibold">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
+              </div>
+            ))}
           </CardContent>
         </Card>
       </section>
@@ -1885,11 +2303,11 @@ export default function Home() {
           <div className="mb-8">
             <p className="text-sm font-semibold text-emerald-800">API Contract</p>
             <h2 className="mt-2 text-3xl font-semibold tracking-normal">
-              网站链接与 API 查询规则
+              {isEn ? 'Website Links and API Query Rules' : '网站链接与 API 查询规则'}
             </h2>
           </div>
           <div className="grid gap-5 lg:grid-cols-2">
-            {apiRules.map(([name, value]) => (
+            {(isEn ? apiRulesEn : apiRules).map(([name, value]) => (
               <div className="rounded-lg border border-border bg-slate-50 p-4" key={name}>
                 <p className="text-xs font-semibold text-slate-500">{name}</p>
                 <p className="mt-2 break-words text-sm leading-6 text-slate-900">{value}</p>
@@ -1900,8 +2318,9 @@ export default function Home() {
             <div className="flex items-start gap-3">
               <ShieldCheck className="mt-1 size-5 shrink-0 text-emerald-700" />
               <p className="text-sm leading-7 text-slate-800">
-                安全边界：本网站用于专利能力展示、资料链接、核心要义查询和智能体应用规划。
-                涉及电网调度、保护定值、负荷转供或设备动作时，输出必须作为建议进入人工复核流程。
+                {isEn
+                  ? 'Safety boundary: this site is for patent capability display, document links, core-summary search and agent application planning. Outputs involving grid dispatch, protection settings, load transfer or equipment actions are advisory and must enter manual review.'
+                  : '安全边界：本网站用于专利能力展示、资料链接、核心要义查询和智能体应用规划。涉及电网调度、保护定值、负荷转供或设备动作时，输出必须作为建议进入人工复核流程。'}
               </p>
             </div>
           </div>
