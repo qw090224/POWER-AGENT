@@ -13,21 +13,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: '电力发明专利及智能体应用',
+  title: '电力发明专利及智能体应用 | Power Patent Agent Portal',
   description:
-    '电力发明专利、光功率预测、储能、电力交易、故障诊断、运维和 OPCOM 市场参考。',
+    '中英文双语电力智能应用门户，覆盖电力发明专利、光功率预测、储能、电力交易、故障诊断、运维和 OPCOM 市场参考。',
   openGraph: {
-    title: '电力发明专利及智能体应用',
+    title: '电力发明专利及智能体应用 | Power Patent Agent Portal',
     description:
-      '集成光功率预测窗口、储能、交易、故障诊断、运维、OPCOM 市场参考和安全约束校验的一体化电力智能应用站点。',
+      'A bilingual power intelligence portal for patents, PV forecasting, storage, trading, fault diagnosis, operations and OPCOM market references.',
     type: 'website',
     images: ['/og.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: '电力发明专利及智能体应用',
+    title: '电力发明专利及智能体应用 | Power Patent Agent Portal',
     description:
-      '集成光功率预测窗口、储能、交易、故障诊断、运维、OPCOM 市场参考和安全约束校验的一体化电力智能应用站点。',
+      'A bilingual power intelligence portal for patents, PV forecasting, storage, trading, fault diagnosis, operations and OPCOM market references.',
     images: ['/og.png'],
   },
 };

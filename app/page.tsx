@@ -60,6 +60,139 @@ type AccessRequest = {
   createdAt: string;
 };
 
+type Lang = 'zh' | 'en';
+
+const uiText = {
+  zh: {
+    brand: '华电电力专利智能体库',
+    brandSub: 'Patent corpus, query and agent mapping',
+    navAgents: '智能体模块',
+    badge: '22 份专利/PCT 文件已上传并可链接查询',
+    heroTitle: '电力发明专利及智能体应用门户',
+    heroBody:
+      '首页已归纳每份专利的核心要义，并将专利能力映射到 L1 数据基座、L2 算子库、L3 场景智能体和 L4 生态拓展。可直接搜索专利、查看核心要义、进入相关智能体模块；原文 PDF 通过申请访问流程获取，智能体程序可下载后部署到华为昇腾 910B 算力服务器运行。',
+    queryPatent: '查询专利',
+    appModules: '应用模块',
+    viewArchitecture: '查看架构图',
+    opcomRef: 'OPCOM 市场参考',
+    downloadProgram: '下载 910B 程序',
+    heroSummary: '首页核心归纳',
+    heroSummarySub: '资料 - 能力 - 智能体 - 链接',
+    searchable: '可查询',
+    wechatLabel: '申请授权微信号',
+    wechatText: '提交申请后复制微信审批消息给管理员；管理员通过后，专利列表中对应条目显示下载状态。',
+    applicationTitle: '电力智能应用模块',
+    applicationBody:
+      '在原有专利库和智能体模块上增加应用层，面向光功率预测、储能、电力交易、故障诊断和运维场景进行窗口化配置、调用方案生成和结果说明。',
+    forecastTitle: '光功率预测调用窗口',
+    forecastDesc: '选择数据源、清洗流程、模型、算力和算法环境，生成一套可执行的预测调用方案。',
+    dataSource: '数据源选取',
+    model: '模型选择',
+    compute: '算力选择',
+    algorithm: '算法选择',
+    cleaning: '数据清洗流程',
+    autoRun: '自动执行',
+    currentConfig: '当前配置',
+    generatePlan: '生成调用方案',
+    architectureTitle: '专利能力映射架构图',
+    architectureBody: '图中 L1-L4 和底部“专利能力来源映射”区域已加链接，点击可跳转到对应内容区。',
+    opcomTitle: '罗马尼亚 OPCOM 电力交易市场参考',
+    opcomBody:
+      '已把 OPCOM 官网栏目整理为中文市场参考框架，用于对比中国电力交易中的日前、日内、中长期合同、绿证、天然气联动、结算和市场监管规则。原始来源保留为',
+    opcomSource: 'OPCOM 官方网站',
+    opcomNote: '，本站不替代官方实时数据。',
+    mappingTitle: '与本站智能体能力的对应关系',
+    mappingDesc: 'OPCOM 市场栏目可作为电力交易规则、数据字段和跨市场联动的样例库。',
+    dataFlow: '可落地的数据流',
+    dataFlowItems: [
+      '1. 采集：交易结果、产品规则、公告、参与者、清算和监管报告。',
+      '2. 标准化：统一市场、产品、时段、价格、电量、容量、状态和来源字段。',
+      '3. 入库：形成市场数据表、规则表、异常事件表和审计日志。',
+      '4. 调用：由出清、预测、合规、专利检索智能体按场景读取并生成建议。',
+    ],
+    apiRules: '查看 API 规则',
+    agentTitle: '由专利生成的相关智能体模块',
+    agentBody: '每个智能体都绑定相关专利编号，并提供昇腾 910B Python 程序下载、源码查看和站内运行演示。',
+    runAgent: '运行智能体',
+    downloadCode: '下载程序',
+    editSource: '修改源码',
+    ascendPanel: '昇腾 910B 运行面板',
+    ascendPanelBody:
+      '网页按钮会生成对应智能体的运行命令和结果摘要；下载的 Python 程序可部署到已安装 CANN、MindSpore Ascend 版和 910B 驱动的服务器上执行。',
+    ascendEmpty: '点击上方任一“运行智能体”，这里会显示该专利智能体的 910B 运行命令、输入专利范围和输出摘要。',
+    accessTitle: '申请访问专利原文与智能体能力',
+    accessBody: '访客可先在首页查询核心要义。需要查看 22 份发明专利/PCT 原文或进入完整智能体能力时，请提交访问申请，由管理员确认后加入访问白名单。',
+    patentQueryTitle: '首页专利查询与核心要义',
+    searchPlaceholder: '例如：智能体、光伏、出清、煤耗、PCT、调度',
+    shown: '当前显示',
+    materials: '份材料',
+  },
+  en: {
+    brand: 'Power Patent Agent Library',
+    brandSub: 'Patent corpus, application modules and agent mapping',
+    navAgents: 'Agent Modules',
+    badge: '22 patent/PCT files are indexed and linked',
+    heroTitle: 'Power Patent and Agent Application Portal',
+    heroBody:
+      'The site summarizes each patent, maps patent capabilities to the L1 data foundation, L2 operator library, L3 scenario agents and L4 ecosystem layer, and provides search, application modules, OPCOM market references and Ascend 910B program downloads.',
+    queryPatent: 'Search Patents',
+    appModules: 'Applications',
+    viewArchitecture: 'Architecture',
+    opcomRef: 'OPCOM Reference',
+    downloadProgram: 'Download 910B Program',
+    heroSummary: 'Site Summary',
+    heroSummarySub: 'Files - capabilities - agents - links',
+    searchable: 'Searchable',
+    wechatLabel: 'Authorization WeChat',
+    wechatText: 'After submitting a request, copy the approval message to the administrator. Once approved, the relevant patent item will show the download state.',
+    applicationTitle: 'Power Application Modules',
+    applicationBody:
+      'An application layer has been added on top of the patent library and agent modules for PV power forecasting, energy storage, power trading, fault diagnosis and power operations.',
+    forecastTitle: 'PV Power Forecasting Call Window',
+    forecastDesc: 'Select the data source, cleaning flow, model, compute platform and algorithm environment to generate an executable forecasting plan.',
+    dataSource: 'Data Source',
+    model: 'Model',
+    compute: 'Compute',
+    algorithm: 'Algorithm Environment',
+    cleaning: 'Data Cleaning Flow',
+    autoRun: 'Auto Run',
+    currentConfig: 'Current Configuration',
+    generatePlan: 'Generate Call Plan',
+    architectureTitle: 'Patent Capability Architecture Map',
+    architectureBody: 'The L1-L4 layers and patent capability source area are linked to the corresponding sections.',
+    opcomTitle: 'Romanian OPCOM Power Market Reference',
+    opcomBody:
+      'OPCOM website sections are organized here as a market reference for day-ahead, intraday, bilateral contracts, green certificates, gas linkage, settlement and market surveillance. Original source:',
+    opcomSource: 'OPCOM Official Website',
+    opcomNote: '. This site does not replace official real-time data.',
+    mappingTitle: 'Mapping to This Site’s Agent Capabilities',
+    mappingDesc: 'OPCOM sections provide useful examples for market rules, data fields and cross-market coordination.',
+    dataFlow: 'Implementable Data Flow',
+    dataFlowItems: [
+      '1. Collect trading results, product rules, announcements, participants, settlement and surveillance reports.',
+      '2. Standardize market, product, interval, price, energy, capacity, status and source fields.',
+      '3. Store market data, rule tables, abnormal events and audit logs.',
+      '4. Invoke clearing, forecasting, compliance and patent-mining agents by scenario.',
+    ],
+    apiRules: 'View API Rules',
+    agentTitle: 'Agent Modules Generated from Patents',
+    agentBody: 'Each agent is bound to patent IDs and provides Ascend 910B Python downloads, source viewing and in-site run demos.',
+    runAgent: 'Run Agent',
+    downloadCode: 'Download Code',
+    editSource: 'Edit Source',
+    ascendPanel: 'Ascend 910B Run Panel',
+    ascendPanelBody:
+      'Buttons generate run commands and result summaries. The downloaded Python program can run on servers with CANN, MindSpore Ascend and Ascend 910B drivers.',
+    ascendEmpty: 'Click any “Run Agent” button above to show its 910B command, patent scope and output summary.',
+    accessTitle: 'Request Access to Patent Files and Agent Capabilities',
+    accessBody: 'Visitors can search summaries first. To view the 22 patent/PCT PDFs or full agent capabilities, submit an access request for administrator approval.',
+    patentQueryTitle: 'Patent Search and Core Summaries',
+    searchPlaceholder: 'Try: agent, PV, clearing, coal consumption, PCT, dispatch',
+    shown: 'Showing',
+    materials: 'materials',
+  },
+};
+
 const patents: Patent[] = [
   {
     id: '01',
@@ -482,20 +615,102 @@ const cleaningSteps = [
   '生成辐照度、温度、云量、历史功率和节假日特征',
 ];
 
+const cleaningStepsEn = [
+  'Remove night zero-power samples or tag them by business rules',
+  'Handle missing values, spikes, curtailment and inverter outage states',
+  'Normalize 15-minute/5-minute intervals and align weather forecast horizons',
+  'Generate irradiance, temperature, cloud, historical power and calendar features',
+];
+
+const applicationModulesEn: Record<string, {
+  title: string;
+  badge: string;
+  text: string;
+  outputs: string[];
+}> = {
+  forecast: {
+    title: 'PV Power Forecasting',
+    badge: 'Operable window',
+    text: 'For short-term, ultra-short-term and day-ahead PV plant forecasting, combining weather sources, models, compute and algorithm environments.',
+    outputs: ['Forecast curve', 'Confidence band', 'Error metrics', 'Dispatch advice'],
+  },
+  storage: {
+    title: 'Energy Storage',
+    badge: 'PV storage / hybrid storage',
+    text: 'Covers PV-storage, PV-wind-hydro integrated storage, peak shaving, charge/discharge strategy, SOC constraints and revenue estimation.',
+    outputs: ['SOC plan', 'Charge strategy', 'Revenue estimate', 'Safety limits'],
+  },
+  trading: {
+    title: 'Power Trading',
+    badge: 'Market rules',
+    text: 'Supports day-ahead, intraday, mid/long-term, green certificate and ancillary service trading, linked with OPCOM references and clearing patents.',
+    outputs: ['Bid advice', 'Clearing check', 'Trading risk', 'Contract points'],
+  },
+  fault: {
+    title: 'Power Fault Diagnosis',
+    badge: 'Diagnostic reasoning',
+    text: 'Uses alarms, protection actions, topology, fault records and work orders to produce location, cause chain and response priorities.',
+    outputs: ['Fault location', 'Cause analysis', 'Action steps', 'Review list'],
+  },
+  maintenance: {
+    title: 'Power Operations',
+    badge: 'Work-order loop',
+    text: 'For inspection, defects, maintenance, equipment state and spare parts, forming planning, dispatch, acceptance and review loops.',
+    outputs: ['Inspection plan', 'Risk level', 'Work-order advice', 'Review report'],
+  },
+};
+
+const opcomMarketsEn = [
+  {
+    title: 'Day-Ahead Market PZU',
+    text: 'Tracks next-day hourly energy, prices, price coupling results, available transfer capacity, aggregate curves and block order prices.',
+  },
+  {
+    title: 'Intraday Market PI',
+    text: 'Includes continuous trading IDCT and intraday auctions IDA, useful for renewable forecast correction, rolling clearing and near-real-time trading.',
+  },
+  {
+    title: 'Bilateral Contract Markets',
+    text: 'Covers PC-OTC, PCCB-LE-flex, PCCB-NC and long-delivery contracts for mid/long-term products, quotations, trades and abnormal contracts.',
+  },
+  {
+    title: 'Green Certificates and Renewables',
+    text: 'Includes renewable support transactions and green certificate spot/forward markets for renewable integration and certificate compliance.',
+  },
+  {
+    title: 'Natural Gas Markets',
+    text: 'Covers gas day-ahead, intraday and centralized markets for power-gas coupling, gas turbine costs and cross-market risk modeling.',
+  },
+  {
+    title: 'Settlement and Market Surveillance',
+    text: 'Covers settlement, imbalances, balancing costs, surveillance reports and concentration indicators for clearing checks and compliance audits.',
+  },
+];
+
+const opcomAgentMappingsEn = [
+  ['Data Foundation', 'Turn OPCOM trading results, announcements, product rules, participants, settlement and surveillance reports into a market data dictionary.'],
+  ['Clearing Agent', 'Use day-ahead, intraday, ATC, aggregate curves and block trades to validate market clearing logic.'],
+  ['Renewable Forecasting Agent', 'Connect PV/wind forecast deviations with intraday rolling trading mechanisms.'],
+  ['Compliance Audit Agent', 'Build review checklists from green certificates, abnormal contracts, imbalance settlement and concentration indicators.'],
+];
+
 function PatentCard({
   patent,
   request,
   onRequest,
   onRunPatentAgent,
+  lang,
 }: {
   patent: Patent;
   request?: AccessRequest;
   onRequest: (patent: Patent) => void;
   onRunPatentAgent: (patent: Patent) => void;
+  lang: Lang;
 }) {
   const approved = request?.status === 'approved';
   const pending = request?.status === 'pending';
   const rejected = request?.status === 'rejected';
+  const isEn = lang === 'en';
 
   return (
     <article className="rounded-lg border border-border bg-white p-4 shadow-sm">
@@ -519,7 +734,7 @@ function PatentCard({
             download={`patent-${patent.id}.pdf`}
             href={patent.href}
           >
-            下载原文
+            {isEn ? 'Download PDF' : '下载原文'}
             <Download className="size-3.5" />
           </a>
         ) : (
@@ -528,7 +743,11 @@ function PatentCard({
             onClick={() => onRequest(patent)}
             type="button"
           >
-            {pending ? '待审核' : rejected ? '重新申请' : '下载/申请'}
+            {pending
+              ? isEn ? 'Pending' : '待审核'
+              : rejected
+                ? isEn ? 'Apply again' : '重新申请'
+                : isEn ? 'Request access' : '下载/申请'}
             <KeyRound className="size-3.5" />
           </button>
         )}
@@ -538,7 +757,11 @@ function PatentCard({
         <Badge className="bg-emerald-800 text-white">{patent.agent}</Badge>
         {request ? (
           <Badge variant={approved ? 'default' : rejected ? 'destructive' : 'secondary'}>
-            {approved ? '已通过' : rejected ? '未通过' : '审核中'}
+            {approved
+              ? isEn ? 'Approved' : '已通过'
+              : rejected
+                ? isEn ? 'Rejected' : '未通过'
+                : isEn ? 'Reviewing' : '审核中'}
           </Badge>
         ) : null}
         {patent.tags.map((tag) => (
@@ -553,7 +776,7 @@ function PatentCard({
           onClick={() => onRunPatentAgent(patent)}
           type="button"
         >
-          运行智能体
+          {isEn ? 'Run Agent' : '运行智能体'}
           <PlayCircle className="size-3.5" />
         </button>
         <a
@@ -561,7 +784,7 @@ function PatentCard({
           download="ascend_910b_power_patent_agents.py"
           href={agentProgramHref}
         >
-          程序下载
+          {isEn ? 'Download Code' : '程序下载'}
           <Download className="size-3.5" />
         </a>
         <a
@@ -570,7 +793,7 @@ function PatentCard({
           target="_blank"
           rel="noreferrer"
         >
-          修改 Python
+          {isEn ? 'Edit Python' : '修改 Python'}
           <Code2 className="size-3.5" />
         </a>
       </div>
@@ -579,6 +802,7 @@ function PatentCard({
 }
 
 export default function Home() {
+  const [lang, setLang] = useState<Lang>('zh');
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('全部');
   const [selectedPatent, setSelectedPatent] = useState<Patent | null>(null);
@@ -606,6 +830,8 @@ export default function Home() {
     email: '',
     purpose: '',
   });
+  const copy = uiText[lang];
+  const isEn = lang === 'en';
 
   useEffect(() => {
     const saved = window.localStorage.getItem('power-patent-access-requests');
@@ -620,6 +846,20 @@ export default function Home() {
       JSON.stringify(requests),
     );
   }, [requests]);
+
+  useEffect(() => {
+    setForecastOutput(
+      isEn
+        ? [
+            'Select a data source, model, compute platform and algorithm environment, then click “Generate Call Plan”.',
+            'The system will generate a PV forecasting data flow, execution window and deliverable summary.',
+          ]
+        : [
+            '选择数据源、模型、算力和算法环境后，点击“生成调用方案”。',
+            '系统会给出光功率预测的数据流、执行窗口和可交付结果。',
+          ],
+    );
+  }, [isEn]);
 
   const filteredPatents = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -745,12 +985,24 @@ export default function Home() {
             ? 'Kimi API'
             : 'GLM API';
     setForecastOutput([
-      `窗口任务：光功率预测 - ${forecastConfig.dataSource}`,
-      `数据清洗：缺测补齐、异常点识别、夜间样本口径处理、限电/停机状态标记、时间粒度对齐。`,
-      `模型调用：${forecastConfig.model} 通过 ${modelEndpoint} 生成预测解释、特征建议和误差归因。`,
-      `算力执行：${forecastConfig.compute}，目标环境为 ${computeTarget}。`,
-      `算法环境：${forecastConfig.algorithm} 负责编排代码、实验配置、训练脚本、评估指标和部署说明。`,
-      '输出结果：未来 24-72 小时功率曲线、P50/P90 区间、MAE/RMSE/合格率、调度和交易建议。',
+      isEn
+        ? `Window task: PV power forecasting - ${forecastConfig.dataSource}`
+        : `窗口任务：光功率预测 - ${forecastConfig.dataSource}`,
+      isEn
+        ? 'Data cleaning: missing value filling, spike detection, night-sample policy, curtailment/outage tagging and interval alignment.'
+        : '数据清洗：缺测补齐、异常点识别、夜间样本口径处理、限电/停机状态标记、时间粒度对齐。',
+      isEn
+        ? `Model call: ${forecastConfig.model} via ${modelEndpoint} for forecast explanation, feature advice and error attribution.`
+        : `模型调用：${forecastConfig.model} 通过 ${modelEndpoint} 生成预测解释、特征建议和误差归因。`,
+      isEn
+        ? `Compute: ${forecastConfig.compute}, target environment ${computeTarget}.`
+        : `算力执行：${forecastConfig.compute}，目标环境为 ${computeTarget}。`,
+      isEn
+        ? `Algorithm environment: ${forecastConfig.algorithm} orchestrates code, experiment config, training scripts, metrics and deployment notes.`
+        : `算法环境：${forecastConfig.algorithm} 负责编排代码、实验配置、训练脚本、评估指标和部署说明。`,
+      isEn
+        ? 'Output: 24-72 hour power curve, P50/P90 intervals, MAE/RMSE/pass rate, dispatch and trading advice.'
+        : '输出结果：未来 24-72 小时功率曲线、P50/P90 区间、MAE/RMSE/合格率、调度和交易建议。',
     ]);
   }
 
@@ -764,60 +1016,82 @@ export default function Home() {
                 <Zap className="size-5" />
               </span>
               <div>
-                <p className="text-sm font-semibold">华电电力专利智能体库</p>
+                <p className="text-sm font-semibold">{copy.brand}</p>
                 <p className="text-xs text-muted-foreground">
-                  Patent corpus, query and agent mapping
+                  {copy.brandSub}
                 </p>
               </div>
             </div>
-            <a
-              className="hidden h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-colors hover:bg-muted sm:inline-flex"
-              href="#agent-modules"
-            >
-              智能体模块
-              <ArrowRight className="size-4" />
-            </a>
+            <div className="flex items-center gap-2">
+              <button
+                className={`h-9 rounded-lg px-3 text-sm font-medium transition-colors ${
+                  lang === 'zh'
+                    ? 'bg-slate-950 text-white'
+                    : 'border border-border bg-background text-slate-900 hover:bg-muted'
+                }`}
+                onClick={() => setLang('zh')}
+                type="button"
+              >
+                中文
+              </button>
+              <button
+                className={`h-9 rounded-lg px-3 text-sm font-medium transition-colors ${
+                  lang === 'en'
+                    ? 'bg-slate-950 text-white'
+                    : 'border border-border bg-background text-slate-900 hover:bg-muted'
+                }`}
+                onClick={() => setLang('en')}
+                type="button"
+              >
+                English
+              </button>
+              <a
+                className="hidden h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-colors hover:bg-muted sm:inline-flex"
+                href="#agent-modules"
+              >
+                {copy.navAgents}
+                <ArrowRight className="size-4" />
+              </a>
+            </div>
           </nav>
 
           <div className="flex flex-col justify-center pb-4">
             <Badge className="mb-5 w-fit bg-emerald-800 text-white">
-              22 份专利/PCT 文件已上传并可链接查询
+              {copy.badge}
             </Badge>
             <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-normal text-slate-950 sm:text-5xl lg:text-6xl">
-              电力发明专利及智能体应用门户
+              {copy.heroTitle}
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-8 text-slate-700 sm:text-lg">
-              首页已归纳每份专利的核心要义，并将专利能力映射到 L1 数据基座、L2 算子库、
-              L3 场景智能体和 L4 生态拓展。可直接搜索专利、查看核心要义、进入相关智能体模块；
-              原文 PDF 通过申请访问流程获取，智能体程序可下载后部署到华为昇腾 910B 算力服务器运行。
+              {copy.heroBody}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
                 href="#patent-library"
               >
-                查询专利
+                {copy.queryPatent}
                 <Search className="size-4" />
               </a>
               <a
                 className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-slate-950 px-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800"
                 href="#application-workbench"
               >
-                应用模块
+                {copy.appModules}
                 <PlayCircle className="size-4" />
               </a>
               <a
                 className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-secondary px-2.5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/80"
                 href="#architecture-map"
               >
-                查看架构图
+                {copy.viewArchitecture}
                 <LinkIcon className="size-4" />
               </a>
               <a
                 className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-emerald-800/25 bg-white px-2.5 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-50"
                 href="#opcom-market"
               >
-                OPCOM 市场参考
+                {copy.opcomRef}
                 <ArrowRight className="size-4" />
               </a>
               <a
@@ -825,7 +1099,7 @@ export default function Home() {
                 download="ascend_910b_power_patent_agents.py"
                 href={agentProgramHref}
               >
-                下载 910B 程序
+                {copy.downloadProgram}
                 <Download className="size-4" />
               </a>
             </div>
@@ -836,24 +1110,24 @@ export default function Home() {
               <div className="mb-4 flex items-center justify-between border-b border-border pb-4">
                 <div>
                   <p className="text-sm font-semibold text-slate-950">
-                    首页核心归纳
+                    {copy.heroSummary}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    资料 - 能力 - 智能体 - 链接
+                    {copy.heroSummarySub}
                   </p>
                 </div>
                 <Badge variant="outline" className="border-emerald-700 text-emerald-800">
-                  可查询
+                  {copy.searchable}
                 </Badge>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
-                  ['专利与申请文件', '22 份', FileText],
-                  ['主题归纳', '5 组', FileSearch],
-                  ['智能体模块', '6 个', Bot],
-                  ['应用模块', '5 个', PlayCircle],
-                  ['OPCOM 市场', '6 类', CircuitBoard],
-                  ['910B 程序', '1 套', ServerCog],
+                  [isEn ? 'Patent/PCT Files' : '专利与申请文件', '22', FileText],
+                  [isEn ? 'Topic Groups' : '主题归纳', '5', FileSearch],
+                  [isEn ? 'Agent Modules' : '智能体模块', '6', Bot],
+                  [isEn ? 'Applications' : '应用模块', '5', PlayCircle],
+                  [isEn ? 'OPCOM Markets' : 'OPCOM 市场', '6', CircuitBoard],
+                  [isEn ? '910B Program' : '910B 程序', '1', ServerCog],
                 ].map(([label, value, Icon]) => (
                   <div className="rounded-md border border-border bg-slate-50 p-4" key={label as string}>
                     <Icon className="mb-5 size-5 text-emerald-700" />
@@ -874,13 +1148,13 @@ export default function Home() {
                   <UserCheck className="mt-1 size-5 shrink-0 text-emerald-800" />
                   <div>
                     <p className="text-xs font-semibold text-emerald-900">
-                      申请授权微信号
+                      {copy.wechatLabel}
                     </p>
                     <p className="mt-1 font-mono text-2xl font-semibold text-slate-950">
                       18813191846
                     </p>
                     <p className="mt-2 text-sm leading-6 text-slate-700">
-                      提交申请后复制微信审批消息给管理员；管理员通过后，专利列表中对应条目显示下载状态。
+                      {copy.wechatText}
                     </p>
                   </div>
                 </div>
@@ -896,12 +1170,11 @@ export default function Home() {
             <div>
               <p className="text-sm font-semibold text-emerald-800">Application Workbench</p>
               <h2 className="mt-2 text-3xl font-semibold tracking-normal">
-                电力智能应用模块
+                {copy.applicationTitle}
               </h2>
             </div>
             <p className="text-sm leading-7 text-muted-foreground">
-              在原有专利库和智能体模块上增加应用层，面向光功率预测、储能、电力交易、
-              故障诊断和运维场景进行窗口化配置、调用方案生成和结果说明。
+              {copy.applicationBody}
             </p>
           </div>
 
@@ -910,6 +1183,7 @@ export default function Home() {
               {applicationModules.map((module) => {
                 const Icon = module.icon;
                 const active = selectedApplication === module.key;
+                const moduleCopy = isEn ? applicationModulesEn[module.key] : module;
                 return (
                   <button
                     className={`rounded-lg border p-4 text-left transition-colors ${
@@ -931,8 +1205,8 @@ export default function Home() {
                           <Icon className="size-5" />
                         </span>
                         <div>
-                          <h3 className="font-semibold text-slate-950">{module.title}</h3>
-                          <p className="mt-1 text-sm leading-6 text-slate-700">{module.text}</p>
+                          <h3 className="font-semibold text-slate-950">{moduleCopy.title}</h3>
+                          <p className="mt-1 text-sm leading-6 text-slate-700">{moduleCopy.text}</p>
                         </div>
                       </div>
                       <Badge
@@ -942,11 +1216,11 @@ export default function Home() {
                             : 'bg-white text-slate-800'
                         }
                       >
-                        {module.badge}
+                        {moduleCopy.badge}
                       </Badge>
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {module.outputs.map((output) => (
+                      {moduleCopy.outputs.map((output) => (
                         <Badge variant="outline" key={output}>
                           {output}
                         </Badge>
@@ -961,16 +1235,16 @@ export default function Home() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Gauge className="size-5 text-emerald-700" />
-                  光功率预测调用窗口
+                  {copy.forecastTitle}
                 </CardTitle>
                 <CardDescription>
-                  选择数据源、清洗流程、模型、算力和算法环境，生成一套可执行的预测调用方案。
+                  {copy.forecastDesc}
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-5">
                 <div className="grid gap-4 md:grid-cols-2">
                   <label className="text-sm font-medium text-slate-800">
-                    数据源选取
+                    {copy.dataSource}
                     <select
                       className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
                       onChange={(event) =>
@@ -987,7 +1261,7 @@ export default function Home() {
                     </select>
                   </label>
                   <label className="text-sm font-medium text-slate-800">
-                    模型选择
+                    {copy.model}
                     <select
                       className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
                       onChange={(event) =>
@@ -1004,7 +1278,7 @@ export default function Home() {
                     </select>
                   </label>
                   <label className="text-sm font-medium text-slate-800">
-                    算力选择
+                    {copy.compute}
                     <select
                       className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
                       onChange={(event) =>
@@ -1021,7 +1295,7 @@ export default function Home() {
                     </select>
                   </label>
                   <label className="text-sm font-medium text-slate-800">
-                    算法选择
+                    {copy.algorithm}
                     <select
                       className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
                       onChange={(event) =>
@@ -1041,11 +1315,11 @@ export default function Home() {
 
                 <div className="rounded-lg border border-border bg-slate-50 p-4">
                   <div className="mb-3 flex items-center justify-between gap-3">
-                    <p className="text-sm font-semibold text-slate-950">数据清洗流程</p>
-                    <Badge variant="secondary">自动执行</Badge>
+                    <p className="text-sm font-semibold text-slate-950">{copy.cleaning}</p>
+                    <Badge variant="secondary">{copy.autoRun}</Badge>
                   </div>
                   <div className="grid gap-2 md:grid-cols-2">
-                    {cleaningSteps.map((step) => (
+                    {(isEn ? cleaningStepsEn : cleaningSteps).map((step) => (
                       <div className="flex items-start gap-2 rounded-md bg-white p-3" key={step}>
                         <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" />
                         <p className="text-sm leading-6 text-slate-700">{step}</p>
@@ -1056,19 +1330,19 @@ export default function Home() {
 
                 <div className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
                   <div className="rounded-lg border border-emerald-900/15 bg-emerald-50 p-4">
-                    <p className="text-sm font-semibold text-emerald-900">当前配置</p>
+                    <p className="text-sm font-semibold text-emerald-900">{copy.currentConfig}</p>
                     <div className="mt-3 space-y-2 text-sm leading-6 text-slate-800">
-                      <p>数据源：{forecastConfig.dataSource}</p>
-                      <p>模型：{forecastConfig.model}</p>
-                      <p>算力：{forecastConfig.compute}</p>
-                      <p>算法环境：{forecastConfig.algorithm}</p>
+                      <p>{copy.dataSource}: {forecastConfig.dataSource}</p>
+                      <p>{copy.model}: {forecastConfig.model}</p>
+                      <p>{copy.compute}: {forecastConfig.compute}</p>
+                      <p>{copy.algorithm}: {forecastConfig.algorithm}</p>
                     </div>
                     <button
                       className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-md bg-emerald-800 px-3 text-sm font-medium text-white transition-colors hover:bg-emerald-900"
                       onClick={runForecastWindow}
                       type="button"
                     >
-                      生成调用方案
+                      {copy.generatePlan}
                       <PlayCircle className="size-4" />
                     </button>
                   </div>
@@ -1087,11 +1361,11 @@ export default function Home() {
           <div>
             <p className="text-sm font-semibold text-emerald-800">Architecture Map</p>
             <h2 className="mt-2 text-3xl font-semibold tracking-normal">
-              专利能力映射架构图
+              {copy.architectureTitle}
             </h2>
           </div>
           <p className="max-w-xl text-sm leading-6 text-muted-foreground">
-            图中 L1-L4 和底部“专利能力来源映射”区域已加链接，点击可跳转到对应内容区。
+            {copy.architectureBody}
           </p>
         </div>
         <div className="relative overflow-hidden rounded-lg border border-border bg-white shadow-sm">
@@ -1130,39 +1404,40 @@ export default function Home() {
             <div>
               <p className="text-sm font-semibold text-emerald-800">OPCOM Market Reference</p>
               <h2 className="mt-2 text-3xl font-semibold tracking-normal">
-                罗马尼亚 OPCOM 电力交易市场参考
+                {copy.opcomTitle}
               </h2>
             </div>
             <div className="rounded-lg border border-emerald-900/15 bg-emerald-50 p-4">
               <p className="text-sm leading-7 text-slate-800">
-                已把 OPCOM 官网栏目整理为中文市场参考框架，用于对比中国电力交易中的日前、
-                日内、中长期合同、绿证、天然气联动、结算和市场监管规则。原始来源保留为
+                {copy.opcomBody}
                 <a
                   className="mx-1 font-semibold text-emerald-900 underline underline-offset-4"
                   href="https://opcom.ro/acasa/ro"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  OPCOM 官方网站
+                  {copy.opcomSource}
                 </a>
-                ，本站不替代官方实时数据。
+                {copy.opcomNote}
               </p>
             </div>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {opcomMarkets.map((market) => (
+            {opcomMarkets.map((market, index) => {
+              const marketCopy = isEn ? opcomMarketsEn[index] : market;
+              return (
               <article
                 className="rounded-lg border border-border bg-slate-50 p-5"
                 key={market.title}
               >
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <h3 className="font-semibold text-slate-950">{market.title}</h3>
+                  <h3 className="font-semibold text-slate-950">{marketCopy.title}</h3>
                   <Badge variant="outline" className="border-emerald-700 text-emerald-800">
                     OPCOM
                   </Badge>
                 </div>
-                <p className="text-sm leading-7 text-slate-700">{market.text}</p>
+                <p className="text-sm leading-7 text-slate-700">{marketCopy.text}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {market.tags.map((tag) => (
                     <Badge variant="secondary" key={tag}>
@@ -1171,7 +1446,8 @@ export default function Home() {
                   ))}
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           <div className="mt-6 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
@@ -1179,14 +1455,14 @@ export default function Home() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Network className="size-5 text-emerald-700" />
-                  与本站智能体能力的对应关系
+                  {copy.mappingTitle}
                 </CardTitle>
                 <CardDescription>
-                  OPCOM 市场栏目可作为电力交易规则、数据字段和跨市场联动的样例库。
+                  {copy.mappingDesc}
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-3">
-                {opcomAgentMappings.map(([name, value]) => (
+                {(isEn ? opcomAgentMappingsEn : opcomAgentMappings).map(([name, value]) => (
                   <div className="rounded-md border border-border bg-white p-4" key={name}>
                     <p className="text-sm font-semibold text-slate-950">{name}</p>
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">{value}</p>
@@ -1195,18 +1471,17 @@ export default function Home() {
               </CardContent>
             </Card>
             <div className="rounded-lg border border-slate-900 bg-slate-950 p-5 text-white">
-              <p className="text-sm font-semibold text-emerald-300">可落地的数据流</p>
+              <p className="text-sm font-semibold text-emerald-300">{copy.dataFlow}</p>
               <div className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
-                <p>1. 采集：交易结果、产品规则、公告、参与者、清算和监管报告。</p>
-                <p>2. 标准化：统一市场、产品、时段、价格、电量、容量、状态和来源字段。</p>
-                <p>3. 入库：形成市场数据表、规则表、异常事件表和审计日志。</p>
-                <p>4. 调用：由出清、预测、合规、专利检索智能体按场景读取并生成建议。</p>
+                {copy.dataFlowItems.map((item) => (
+                  <p key={item}>{item}</p>
+                ))}
               </div>
               <a
                 className="mt-5 inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-emerald-400 px-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-300"
                 href="#api-rules"
               >
-                查看 API 规则
+                {copy.apiRules}
                 <ArrowRight className="size-4" />
               </a>
             </div>
@@ -1220,11 +1495,11 @@ export default function Home() {
             <div>
               <p className="text-sm font-semibold text-emerald-300">Agent Modules</p>
               <h2 className="mt-2 text-3xl font-semibold tracking-normal">
-                由专利生成的相关智能体模块
+                {copy.agentTitle}
               </h2>
             </div>
             <p className="max-w-xl text-sm leading-6 text-slate-300">
-              每个智能体都绑定相关专利编号，并提供昇腾 910B Python 程序下载、源码查看和站内运行演示。
+              {copy.agentBody}
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -1254,7 +1529,7 @@ export default function Home() {
                       onClick={() => runAgentDemo(agent)}
                       type="button"
                     >
-                      运行智能体
+                      {copy.runAgent}
                       <PlayCircle className="size-3.5" />
                     </button>
                     <a
@@ -1262,7 +1537,7 @@ export default function Home() {
                       download="ascend_910b_power_patent_agents.py"
                       href={agentProgramHref}
                     >
-                      下载程序
+                      {copy.downloadCode}
                       <Download className="size-3.5" />
                     </a>
                     <a
@@ -1271,7 +1546,7 @@ export default function Home() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      修改源码
+                      {copy.editSource}
                       <Code2 className="size-3.5" />
                     </a>
                   </div>
@@ -1284,15 +1559,15 @@ export default function Home() {
               <ServerCog className="mt-1 size-5 shrink-0 text-emerald-300" />
               <div>
                 <h3 className="font-semibold">
-                  昇腾 910B 运行面板
+                  {copy.ascendPanel}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-slate-300">
-                  网页按钮会生成对应智能体的运行命令和结果摘要；下载的 Python 程序可部署到已安装 CANN、MindSpore Ascend 版和 910B 驱动的服务器上执行。
+                  {copy.ascendPanelBody}
                 </p>
                 <pre className="mt-4 min-h-32 whitespace-pre-wrap rounded-md bg-slate-900 p-4 text-xs leading-6 text-emerald-100">
                   {activeAgentRun
                     ? [`# ${activeAgentRun.title}`, `$ ${activeAgentRun.command}`, ...activeAgentRun.output].join('\n')
-                    : '点击上方任一“运行智能体”，这里会显示该专利智能体的 910B 运行命令、输入专利范围和输出摘要。'}
+                    : copy.ascendEmpty}
                 </pre>
               </div>
             </div>
@@ -1305,11 +1580,10 @@ export default function Home() {
           <div>
             <p className="text-sm font-semibold text-emerald-800">Access Request</p>
             <h2 className="mt-2 text-3xl font-semibold tracking-normal">
-              申请访问专利原文与智能体能力
+              {copy.accessTitle}
             </h2>
             <p className="mt-4 text-sm leading-7 text-muted-foreground">
-              访客可先在首页查询核心要义。需要查看 22 份发明专利/PCT 原文或进入完整智能体能力时，
-              请提交访问申请，由管理员确认后加入访问白名单。
+              {copy.accessBody}
             </p>
           </div>
           <Card className="rounded-lg">
@@ -1498,7 +1772,7 @@ export default function Home() {
           <div>
             <p className="text-sm font-semibold text-emerald-800">Patent Query</p>
             <h2 className="mt-2 text-3xl font-semibold tracking-normal">
-              首页专利查询与核心要义
+              {copy.patentQueryTitle}
             </h2>
           </div>
           <div className="rounded-lg border border-border bg-white p-4">
@@ -1511,7 +1785,7 @@ export default function Home() {
                 className="h-10 w-full bg-transparent text-sm outline-none"
                 id="patent-search"
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="例如：智能体、光伏、出清、煤耗、PCT、调度"
+                placeholder={copy.searchPlaceholder}
                 value={query}
               />
             </div>
@@ -1535,7 +1809,7 @@ export default function Home() {
         </div>
 
         <div className="mb-4 text-sm text-muted-foreground">
-          当前显示 {filteredPatents.length} / {patents.length} 份材料
+          {copy.shown} {filteredPatents.length} / {patents.length} {copy.materials}
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
           {filteredPatents.map((patent) => (
@@ -1544,6 +1818,7 @@ export default function Home() {
               onRunPatentAgent={runPatentAgent}
               patent={patent}
               request={requestsByPatent.get(patent.id)}
+              lang={lang}
               key={patent.id}
             />
           ))}
