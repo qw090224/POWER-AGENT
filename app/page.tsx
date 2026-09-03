@@ -378,6 +378,7 @@ const apiRules = [
   ['元数据接口', 'GET https://power-patent-agent.sherrikiwuckertizn78.chatgpt.site/api/patent-agent'],
   ['PDF 原文规则', '第二界面每个专利均有下载/申请按钮；管理员通过后，按钮会变为下载原文并保存 PDF 到下载者硬盘。'],
   ['910B 程序下载', 'GET /agent-programs/ascend_910b_power_patent_agents.py；下载后在昇腾 910B 服务器执行 python ascend_910b_power_patent_agents.py --agent renewable --patents 04,05,15,16,18。'],
+  ['应用模块入口', '首页 #application-workbench 已提供光功率预测、储能、电力交易、电力故障诊断和电力运维五类应用模块。'],
   ['OPCOM 市场参考', '首页已加入罗马尼亚 OPCOM 电力交易市场参考模块，用于对比日前、日内、双边合同、绿证、天然气、清算和市场监管数据结构。'],
   ['查询参数', '首页支持按标题、核心要义、标签、智能体名称搜索。'],
   ['微信审批规则', '申请提交后生成微信审批消息，复制发送给管理员微信 18813191846；自动微信回调需企业微信/公众号接口。'],
@@ -422,6 +423,63 @@ const opcomAgentMappings = [
   ['出清智能体', '用日前、日内、ATC、聚合曲线和成交块数据校验电力市场出清逻辑。'],
   ['新能源预测智能体', '把光伏、风电短期预测偏差与日内市场滚动交易机制连接起来。'],
   ['合规审计智能体', '用绿证、合同异常、偏差结算和市场集中度指标形成监管审查清单。'],
+];
+
+const applicationModules = [
+  {
+    key: 'forecast',
+    title: '光功率预测',
+    badge: '可窗口操作',
+    icon: Gauge,
+    text: '面向光伏电站短期、超短期和日前功率预测，支持气象源、模型、算力和算法环境组合调用。',
+    outputs: ['预测曲线', '置信区间', '误差评估', '调度建议'],
+  },
+  {
+    key: 'storage',
+    title: '储能',
+    badge: '光储/多能互补',
+    icon: DatabaseZap,
+    text: '覆盖光储能、光风水一体储能、削峰填谷、充放电策略、SOC 约束和收益测算。',
+    outputs: ['SOC 计划', '充放电策略', '收益测算', '安全边界'],
+  },
+  {
+    key: 'trading',
+    title: '电力交易',
+    badge: '交易规则',
+    icon: CircuitBoard,
+    text: '承接日前、日内、中长期、绿证和辅助服务交易，联动 OPCOM 市场参考与本站出清专利。',
+    outputs: ['报价建议', '出清复核', '交易风险', '合同要点'],
+  },
+  {
+    key: 'fault',
+    title: '电力故障诊断',
+    badge: '诊断推理',
+    icon: ShieldCheck,
+    text: '接入告警、保护动作、拓扑、录波和运维票据，输出故障定位、原因链和处置优先级。',
+    outputs: ['故障定位', '原因分析', '处置步骤', '复核清单'],
+  },
+  {
+    key: 'maintenance',
+    title: '电力运维',
+    badge: '闭环工单',
+    icon: ServerCog,
+    text: '面向巡视、缺陷、检修、设备状态和备品备件，形成计划、派单、验收和复盘闭环。',
+    outputs: ['巡检计划', '风险等级', '工单建议', '复盘报告'],
+  },
+];
+
+const forecastOptions = {
+  dataSource: ['欧洲气象数据', '盘古', '其他数据源'],
+  model: ['GLM', 'CHATGPT', 'KIMI', 'CLAUDE'],
+  compute: ['华为', '英伟达'],
+  algorithm: ['VScode', 'CAUDE', 'codex'],
+};
+
+const cleaningSteps = [
+  '剔除夜间零功率样本或按业务口径单独标记',
+  '处理缺测、异常尖峰、限电和逆变器停机状态',
+  '统一 15 分钟/5 分钟时间粒度并对齐气象预报时效',
+  '生成辐照度、温度、云量、历史功率和节假日特征',
 ];
 
 function PatentCard({
@@ -531,6 +589,17 @@ export default function Home() {
     command: string;
     output: string[];
   } | null>(null);
+  const [selectedApplication, setSelectedApplication] = useState('forecast');
+  const [forecastConfig, setForecastConfig] = useState({
+    dataSource: '欧洲气象数据',
+    model: 'GLM',
+    compute: '华为',
+    algorithm: 'codex',
+  });
+  const [forecastOutput, setForecastOutput] = useState<string[]>([
+    '选择数据源、模型、算力和算法环境后，点击“生成调用方案”。',
+    '系统会给出光功率预测的数据流、执行窗口和可交付结果。',
+  ]);
   const [form, setForm] = useState({
     name: '',
     organization: '',
@@ -662,6 +731,29 @@ export default function Home() {
     document.getElementById('agent-modules')?.scrollIntoView({ behavior: 'smooth' });
   }
 
+  function runForecastWindow() {
+    const computeTarget =
+      forecastConfig.compute === '华为'
+        ? 'Ascend 910B / CANN / MindSpore 或 torch_npu'
+        : 'NVIDIA GPU / CUDA / PyTorch';
+    const modelEndpoint =
+      forecastConfig.model === 'CHATGPT'
+        ? 'OpenAI API'
+        : forecastConfig.model === 'CLAUDE'
+          ? 'Claude API'
+          : forecastConfig.model === 'KIMI'
+            ? 'Kimi API'
+            : 'GLM API';
+    setForecastOutput([
+      `窗口任务：光功率预测 - ${forecastConfig.dataSource}`,
+      `数据清洗：缺测补齐、异常点识别、夜间样本口径处理、限电/停机状态标记、时间粒度对齐。`,
+      `模型调用：${forecastConfig.model} 通过 ${modelEndpoint} 生成预测解释、特征建议和误差归因。`,
+      `算力执行：${forecastConfig.compute}，目标环境为 ${computeTarget}。`,
+      `算法环境：${forecastConfig.algorithm} 负责编排代码、实验配置、训练脚本、评估指标和部署说明。`,
+      '输出结果：未来 24-72 小时功率曲线、P50/P90 区间、MAE/RMSE/合格率、调度和交易建议。',
+    ]);
+  }
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <section className="border-b border-border bg-[radial-gradient(circle_at_22%_18%,rgba(10,132,120,0.18),transparent_28%),linear-gradient(135deg,#f8fbfa_0%,#edf5f0_48%,#fbfaf4_100%)]">
@@ -708,6 +800,13 @@ export default function Home() {
                 <Search className="size-4" />
               </a>
               <a
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-slate-950 px-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+                href="#application-workbench"
+              >
+                应用模块
+                <PlayCircle className="size-4" />
+              </a>
+              <a
                 className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-secondary px-2.5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/80"
                 href="#architecture-map"
               >
@@ -752,6 +851,7 @@ export default function Home() {
                   ['专利与申请文件', '22 份', FileText],
                   ['主题归纳', '5 组', FileSearch],
                   ['智能体模块', '6 个', Bot],
+                  ['应用模块', '5 个', PlayCircle],
                   ['OPCOM 市场', '6 类', CircuitBoard],
                   ['910B 程序', '1 套', ServerCog],
                 ].map(([label, value, Icon]) => (
@@ -786,6 +886,198 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="application-workbench" className="border-b border-border bg-white">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
+          <div className="mb-8 grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div>
+              <p className="text-sm font-semibold text-emerald-800">Application Workbench</p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-normal">
+                电力智能应用模块
+              </h2>
+            </div>
+            <p className="text-sm leading-7 text-muted-foreground">
+              在原有专利库和智能体模块上增加应用层，面向光功率预测、储能、电力交易、
+              故障诊断和运维场景进行窗口化配置、调用方案生成和结果说明。
+            </p>
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-[0.78fr_1.22fr]">
+            <div className="grid gap-3">
+              {applicationModules.map((module) => {
+                const Icon = module.icon;
+                const active = selectedApplication === module.key;
+                return (
+                  <button
+                    className={`rounded-lg border p-4 text-left transition-colors ${
+                      active
+                        ? 'border-emerald-800 bg-emerald-50'
+                        : 'border-border bg-slate-50 hover:bg-emerald-50/60'
+                    }`}
+                    key={module.key}
+                    onClick={() => setSelectedApplication(module.key)}
+                    type="button"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-3">
+                        <span
+                          className={`flex size-10 shrink-0 items-center justify-center rounded-md ${
+                            active ? 'bg-emerald-800 text-white' : 'bg-white text-emerald-800'
+                          }`}
+                        >
+                          <Icon className="size-5" />
+                        </span>
+                        <div>
+                          <h3 className="font-semibold text-slate-950">{module.title}</h3>
+                          <p className="mt-1 text-sm leading-6 text-slate-700">{module.text}</p>
+                        </div>
+                      </div>
+                      <Badge
+                        className={
+                          active
+                            ? 'bg-emerald-800 text-white'
+                            : 'bg-white text-slate-800'
+                        }
+                      >
+                        {module.badge}
+                      </Badge>
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {module.outputs.map((output) => (
+                        <Badge variant="outline" key={output}>
+                          {output}
+                        </Badge>
+                      ))}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <Card className="rounded-lg">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Gauge className="size-5 text-emerald-700" />
+                  光功率预测调用窗口
+                </CardTitle>
+                <CardDescription>
+                  选择数据源、清洗流程、模型、算力和算法环境，生成一套可执行的预测调用方案。
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-5">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <label className="text-sm font-medium text-slate-800">
+                    数据源选取
+                    <select
+                      className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
+                      onChange={(event) =>
+                        setForecastConfig({
+                          ...forecastConfig,
+                          dataSource: event.target.value,
+                        })
+                      }
+                      value={forecastConfig.dataSource}
+                    >
+                      {forecastOptions.dataSource.map((option) => (
+                        <option key={option}>{option}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="text-sm font-medium text-slate-800">
+                    模型选择
+                    <select
+                      className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
+                      onChange={(event) =>
+                        setForecastConfig({
+                          ...forecastConfig,
+                          model: event.target.value,
+                        })
+                      }
+                      value={forecastConfig.model}
+                    >
+                      {forecastOptions.model.map((option) => (
+                        <option key={option}>{option}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="text-sm font-medium text-slate-800">
+                    算力选择
+                    <select
+                      className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
+                      onChange={(event) =>
+                        setForecastConfig({
+                          ...forecastConfig,
+                          compute: event.target.value,
+                        })
+                      }
+                      value={forecastConfig.compute}
+                    >
+                      {forecastOptions.compute.map((option) => (
+                        <option key={option}>{option}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="text-sm font-medium text-slate-800">
+                    算法选择
+                    <select
+                      className="mt-1 h-10 w-full rounded-md border border-border bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-700/20"
+                      onChange={(event) =>
+                        setForecastConfig({
+                          ...forecastConfig,
+                          algorithm: event.target.value,
+                        })
+                      }
+                      value={forecastConfig.algorithm}
+                    >
+                      {forecastOptions.algorithm.map((option) => (
+                        <option key={option}>{option}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                <div className="rounded-lg border border-border bg-slate-50 p-4">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <p className="text-sm font-semibold text-slate-950">数据清洗流程</p>
+                    <Badge variant="secondary">自动执行</Badge>
+                  </div>
+                  <div className="grid gap-2 md:grid-cols-2">
+                    {cleaningSteps.map((step) => (
+                      <div className="flex items-start gap-2 rounded-md bg-white p-3" key={step}>
+                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+                        <p className="text-sm leading-6 text-slate-700">{step}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
+                  <div className="rounded-lg border border-emerald-900/15 bg-emerald-50 p-4">
+                    <p className="text-sm font-semibold text-emerald-900">当前配置</p>
+                    <div className="mt-3 space-y-2 text-sm leading-6 text-slate-800">
+                      <p>数据源：{forecastConfig.dataSource}</p>
+                      <p>模型：{forecastConfig.model}</p>
+                      <p>算力：{forecastConfig.compute}</p>
+                      <p>算法环境：{forecastConfig.algorithm}</p>
+                    </div>
+                    <button
+                      className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-md bg-emerald-800 px-3 text-sm font-medium text-white transition-colors hover:bg-emerald-900"
+                      onClick={runForecastWindow}
+                      type="button"
+                    >
+                      生成调用方案
+                      <PlayCircle className="size-4" />
+                    </button>
+                  </div>
+                  <pre className="min-h-56 whitespace-pre-wrap rounded-lg bg-slate-950 p-4 text-xs leading-6 text-emerald-100">
+                    {forecastOutput.join('\n')}
+                  </pre>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
