@@ -7,6 +7,8 @@ import {
   Globe2,
   Library,
   Network,
+  ServerCog,
+  CircuitBoard,
   ShieldCheck,
   Zap,
 } from 'lucide-react';
@@ -173,6 +175,12 @@ export default function Portal() {
             百度网盘。当前仅演示配置及资料目录，不上传真实文件或第三方密码。
           </div>
         </section>
+        <section className="p-panel p-legacy">
+          <div className="p-section-title"><div><p className="p-eyebrow">LEGACY PATENT & AGENT LIBRARY</p><h2>发明专利与智能体能力库</h2></div><a className="p-button" href="/patents">进入原专利页面 <ArrowUpRight size={15}/></a></div>
+          <p>两天前版本的专利查询、L1-L4 能力映射、场景智能体和昇腾 910B 程序入口已合并保留，并与今天的研发流程连接。</p>
+          <div className="p-legacy-grid">{[['22 份','专利 / PCT 文件'],['5 组','L1-L4 能力映射'],['6 个','场景智能体模块'],['910B','华为昇腾程序包']].map(([n,l])=><div key={l}><strong>{n}</strong><span>{l}</span></div>)}</div>
+          <div className="p-legacy-tags">{['专利挖掘','新能源预测','调度控制','煤电参数','电力交易','故障诊断'].map(x=><a key={x} href="/patents">{x} →</a>)}</div>
+        </section>
         <section className="p-panel">
           <h2>科研与程序交付闭环</h2>
           <div className="p-flow">
@@ -189,6 +197,17 @@ export default function Portal() {
               </div>
             ))}
           </div>
+        </section>
+        <section className="p-panel p-aii">
+          <div className="p-section-title"><div><p className="p-eyebrow">AII + POWER · AI INDUSTRIAL INTELLIGENCE</p><h2>AII+电力模块</h2></div><span className="p-status">算力调用 · 待国内部署</span></div>
+          <p>把境外现场数据、当地政策和电力场景输入统一送入适配、封装与调试窗口，形成可审计的基座模型部署文件和智能体安装包。</p>
+          <div className="p-aii-grid">
+            <a href="/workspace?unit=construction&tab=workflow"><b>01</b><Zap size={23}/><h3>数据及环境采集</h3><p>境外各单位提供现场设备、气象、网络、政策和运行数据，登记采集范围、时间、质量与脱敏状态。</p><span>进入采集需求窗口 →</span></a>
+            <a href="/workspace?unit=research&tab=workflow"><b>02</b><ServerCog size={23}/><h3>算力适配</h3><p>按场景数据、当地政策和现场情况选择华为算力环境，制作 Docker、下发基座模型部署文件及安装智能体。</p><span>进入算力适配窗口 →</span></a>
+            <a href="/workspace?unit=global&tab=workflow"><b>03</b><CircuitBoard size={23}/><h3>应用程序调试</h3><p>华电环球、北京工业大学、华为、谛声与玖天按分工负责交易、核心程序研发和现场应用调试。</p><span>进入调试与运维窗口 →</span></a>
+          </div>
+          <div className="p-aii-lanes"><span>境外数据 / 环境</span><i>→</i><span>910B / 950 适配</span><i>→</i><span>Docker + 基座模型</span><i>→</i><span>训练</span><i>→</i><span>推理 / 现场应用</span></div>
+          <div className="p-aii-roles"><strong>分工窗口</strong><span>华电环球：现场部署与运维</span><span>北工大：核心算法与产学研研发</span><span>华为：910B / 950 算力环境与工具链</span><span>谛声与玖天：现场调试与应用集成</span><span>华电海投：版本、数据与下发审批</span></div>
         </section>
         <footer className="p-footer">
           <span>CHDOI · 华电国际业务协同平台</span>
