@@ -37,6 +37,7 @@ import {
   type RecordData,
 } from '@/lib/portal-demo';
 import './portal.css';
+import LocaleSwitch from './locale-switch';
 
 const roleOptions = Object.entries(roleNames).map(([value, label]) => ({
   value,
@@ -477,6 +478,7 @@ export default function Workspace() {
           </span>
         </a>
         <nav>
+          <LocaleSwitch />
           <a href="/">
             <ArrowLeft size={16} />
             返回主页面

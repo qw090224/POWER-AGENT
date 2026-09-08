@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import './portal.css';
 import Metrics from './portal-metrics';
+import LocaleSwitch from './locale-switch';
 export const units = [
   {
     id: 'haitou',
@@ -65,7 +66,8 @@ export default function Portal() {
             <small>CHDOI · GLOBAL ENERGY COLLABORATION</small>
           </span>
         </a>
-        <nav>
+          <nav>
+            <LocaleSwitch />
           <a href="#platforms">业务平台</a>
           <a href="#knowledge">总知识库</a>
           <a href="/patents">
