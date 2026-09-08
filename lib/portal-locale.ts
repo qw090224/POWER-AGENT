@@ -56,6 +56,14 @@ const phraseTranslations: Record<string, Translation> = {
   修改源码: { en: 'Edit source', ro: 'Editează sursa', id: 'Edit sumber', ru: 'Редактировать код' },
   提交申请: { en: 'Submit request', ro: 'Trimite cererea', id: 'Kirim permintaan', ru: 'Отправить запрос' },
   复制微信消息: { en: 'Copy WeChat message', ro: 'Copiază mesajul WeChat', id: 'Salin pesan WeChat', ru: 'Копировать сообщение WeChat' },
+  煤电: { en: 'Coal power', ro: 'Energie pe cărbune', id: 'Listrik batu bara', ru: 'Угольная генерация' },
+  风电: { en: 'Wind power', ro: 'Energie eoliană', id: 'Tenaga angin', ru: 'Ветровая энергетика' },
+  光伏: { en: 'PV power', ro: 'Energie fotovoltaică', id: 'Tenaga surya PV', ru: 'Солнечная PV-энергия' },
+  水电: { en: 'Hydropower', ro: 'Hidroenergie', id: 'Tenaga air', ru: 'Гидроэнергетика' },
+  '发电量 · 设备利用 · 电价': { en: 'Generation · utilization · tariff', ro: 'Producție · utilizare · tarif', id: 'Produksi · utilisasi · tarif', ru: 'Выработка · использование · тариф' },
+  '箭头表示前置节点依赖；下方可维护负责人和状态。节点较多时横向滚动查看。': { en: 'Arrows show predecessor dependencies; owner and status can be maintained below. Scroll horizontally when there are many nodes.', ro: 'Săgețile arată dependențele anterioare; responsabilul și starea se actualizează mai jos. Derulați orizontal când sunt multe noduri.', id: 'Panah menunjukkan dependensi pendahulu; penanggung jawab dan status dapat dikelola di bawah. Gulir horizontal bila node banyak.', ru: 'Стрелки показывают предшествующие зависимости; ответственного и статус можно вести ниже. При большом числе узлов прокручивайте по горизонтали.' },
+  '建设网络图：箭头表示前置里程碑依赖': { en: 'Construction network chart: arrows show predecessor milestone dependencies', ro: 'Diagramă rețea construcție: săgețile arată dependențele de repere anterioare', id: 'Bagan jaringan konstruksi: panah menunjukkan dependensi milestone sebelumnya', ru: 'Сетевая схема строительства: стрелки показывают зависимости предыдущих этапов' },
+  '基于多要素数字化与 AI 算子驱动的电力系统智能体技术架构图': { en: 'Power system agent architecture driven by multi-factor data and AI operators', ro: 'Arhitectura agenților pentru sisteme energetice bazată pe date multifactoriale și operatori AI', id: 'Arsitektur agen sistem tenaga berbasis data multifaktor dan operator AI', ru: 'Архитектура агентов энергосистемы на основе многофакторных данных и AI-операторов' },
 };
 
 const termTranslations: Record<Exclude<PortalLang, 'zh'>, [RegExp, string][]> = {
@@ -155,7 +163,7 @@ const termTranslations: Record<Exclude<PortalLang, 'zh'>, [RegExp, string][]> = 
 
 const originalText = new WeakMap<Text, string>();
 
-function translatedPhrase(text: string, lang: PortalLang) {
+export function translatedPhrase(text: string, lang: PortalLang) {
   if (lang === 'zh') return text;
   const exact = phraseTranslations[text]?.[lang];
   if (exact) return exact;
@@ -196,9 +204,9 @@ export function applyPortalLocale(lang: PortalLang) {
   }
 
   document
-    .querySelectorAll<HTMLElement>('[placeholder],[aria-label],[title]')
+    .querySelectorAll<HTMLElement>('[placeholder],[aria-label],[title],[alt]')
     .forEach((el) => {
-      for (const attr of ['placeholder', 'aria-label', 'title']) {
+      for (const attr of ['placeholder', 'aria-label', 'title', 'alt']) {
         const value = el.getAttribute(attr);
         if (!value) continue;
         const key = `localeOriginal${attr.replace(/[^a-z]/gi, '')}`;
@@ -221,7 +229,7 @@ export function watchPortalLocale(getLang: () => PortalLang) {
     subtree: true,
     characterData: true,
     attributes: true,
-    attributeFilter: ['placeholder', 'aria-label', 'title'],
+    attributeFilter: ['placeholder', 'aria-label', 'title', 'alt'],
   });
   return () => observer.disconnect();
 }

@@ -37,6 +37,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import LocaleSwitch from '@/components/locale-switch';
+import { type PortalLang } from '@/lib/portal-locale';
 
 type Patent = {
   id: string;
@@ -773,6 +774,155 @@ const mapHotspotLabelsEn: Record<string, string> = {
   专利能力来源: 'Patent Capability Sources',
 };
 
+const architectureVisualText: Record<
+  PortalLang,
+  {
+    title: string;
+    subtitle: string;
+    layers: [string, string][];
+    source: string;
+  }
+> = {
+  zh: {
+    title: '基于多要素数字化与 AI 算子驱动的电力系统智能体技术架构图',
+    subtitle: '数据基座 · 算子库 · 场景智能体 · 生态拓展',
+    layers: [
+      ['L1 数据基座', '风电、光伏、火电、电网与电力市场交易等多源异构数据。'],
+      ['L2 算子库', '预测、调度、出清、煤耗、协同控制等专利能力封装。'],
+      ['L3 场景智能体', '新能源预测、调度出清、煤电参数、专利挖掘与生态集成。'],
+      ['L4 生态拓展', 'API 治理、国际申请、标准输出、审计日志与能力共享。'],
+    ],
+    source: '专利能力来源映射：22 份发明专利 / PCT 文件',
+  },
+  en: {
+    title: 'Power System Agent Architecture Driven by Multi-factor Data and AI Operators',
+    subtitle: 'Data foundation · operator library · scenario agents · ecosystem layer',
+    layers: [
+      ['L1 Data Foundation', 'Multi-source data from wind, PV, thermal power, grids and power-market trading.'],
+      ['L2 Operator Library', 'Patent-backed operators for forecasting, dispatch, clearing, coal consumption and coordination.'],
+      ['L3 Scenario Agents', 'Renewable forecasting, dispatch clearing, coal-power parameters, patent mining and ecosystem integration.'],
+      ['L4 Ecosystem Layer', 'API governance, international filings, standard outputs, audit logs and capability sharing.'],
+    ],
+    source: 'Patent capability source mapping: 22 invention patent / PCT files',
+  },
+  ro: {
+    title: 'Arhitectura agenților pentru sisteme energetice, bazată pe date multifactoriale și operatori AI',
+    subtitle: 'Bază de date · bibliotecă de operatori · agenți pe scenarii · ecosistem',
+    layers: [
+      ['L1 Bază de date', 'Date multi-sursă din eolian, fotovoltaic, termic, rețele și tranzacționare pe piața energiei.'],
+      ['L2 Bibliotecă de operatori', 'Operatori susținuți de brevete pentru prognoză, dispecerizare, clearing, consum de cărbune și coordonare.'],
+      ['L3 Agenți pe scenarii', 'Prognoză regenerabilă, clearing, parametri termoenergetici, analiză brevete și integrare de ecosistem.'],
+      ['L4 Strat ecosistem', 'Guvernanță API, depuneri internaționale, ieșiri standard, jurnale de audit și partajare de capabilități.'],
+    ],
+    source: 'Mapare surse capabilități brevetate: 22 fișiere brevet / PCT',
+  },
+  id: {
+    title: 'Arsitektur Agen Sistem Tenaga Berbasis Data Multifaktor dan Operator AI',
+    subtitle: 'Fondasi data · pustaka operator · agen skenario · lapisan ekosistem',
+    layers: [
+      ['L1 Fondasi Data', 'Data multi-sumber dari angin, PV, pembangkit termal, jaringan, dan perdagangan pasar listrik.'],
+      ['L2 Pustaka Operator', 'Operator berbasis paten untuk prakiraan, dispatch, clearing, konsumsi batu bara, dan koordinasi.'],
+      ['L3 Agen Skenario', 'Prakiraan energi terbarukan, dispatch clearing, parameter batu bara, penambangan paten, dan integrasi ekosistem.'],
+      ['L4 Lapisan Ekosistem', 'Tata kelola API, pengajuan internasional, keluaran standar, log audit, dan berbagi kapabilitas.'],
+    ],
+    source: 'Pemetaan sumber kapabilitas paten: 22 file paten / PCT',
+  },
+  ru: {
+    title: 'Архитектура агентов энергосистемы на основе многофакторных данных и AI-операторов',
+    subtitle: 'База данных · библиотека операторов · сценарные агенты · экосистема',
+    layers: [
+      ['L1 База данных', 'Многоканальные данные ветра, PV, ТЭС, сетей и торговли электроэнергией.'],
+      ['L2 Библиотека операторов', 'Патентные операторы прогнозирования, диспетчеризации, клиринга, расхода угля и координации.'],
+      ['L3 Сценарные агенты', 'Прогноз ВИЭ, клиринг, параметры угольной генерации, анализ патентов и интеграция экосистемы.'],
+      ['L4 Экосистемный уровень', 'Управление API, международные заявки, стандартные выходы, журналы аудита и обмен возможностями.'],
+    ],
+    source: 'Карта источников патентных возможностей: 22 файла патентов / PCT',
+  },
+};
+
+function ArchitectureVisual({ locale }: { locale: PortalLang }) {
+  const text = architectureVisualText[locale] || architectureVisualText.zh;
+
+  if (locale === 'zh') {
+    return (
+      <>
+        <img
+          alt={text.title}
+          className="block w-full"
+          src="/architecture-map.png"
+        />
+        {mapHotspots.map((spot) => (
+          <a
+            aria-label={spot.label}
+            className={`absolute rounded-md border border-transparent transition-colors hover:border-emerald-400 hover:bg-emerald-400/10 ${spot.className}`}
+            href={spot.href}
+            key={spot.label}
+          >
+            <span className="sr-only">{spot.label}</span>
+          </a>
+        ))}
+      </>
+    );
+  }
+
+  return (
+    <div
+      aria-label={text.title}
+      className="grid gap-4 bg-[linear-gradient(135deg,#f8fbfa,#eef7f3)] p-5 md:p-7"
+      role="img"
+    >
+      <div className="rounded-lg border border-emerald-900/15 bg-white p-5 shadow-sm">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
+          AI Power Architecture
+        </p>
+        <h3 className="mt-2 text-2xl font-semibold leading-tight text-slate-950">
+          {text.title}
+        </h3>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          {text.subtitle}
+        </p>
+      </div>
+      <div className="grid gap-3">
+        {text.layers.map(([title, body], index) => (
+          <a
+            className="grid gap-3 rounded-lg border border-border bg-white p-4 shadow-sm transition-colors hover:border-emerald-700/40 hover:bg-emerald-50 sm:grid-cols-[110px_1fr]"
+            href={mapHotspots[index]?.href}
+            key={title}
+          >
+            <span className="rounded-md bg-emerald-800 px-3 py-2 text-center text-sm font-semibold text-white">
+              {title.split(' ')[0]}
+            </span>
+            <span>
+              <strong className="block text-base text-slate-950">{title}</strong>
+              <span className="mt-1 block text-sm leading-6 text-slate-700">
+                {body}
+              </span>
+            </span>
+          </a>
+        ))}
+      </div>
+      <a
+        className="rounded-lg border border-emerald-800/20 bg-emerald-50 p-4 text-sm font-semibold text-emerald-950 transition-colors hover:bg-emerald-100"
+        href="#patent-library"
+      >
+        {text.source}
+      </a>
+    </div>
+  );
+}
+
+function mapHotspotLabel(label: string, locale: PortalLang) {
+  const index = mapHotspots.findIndex((spot) => spot.label === label);
+  if (locale === 'en') return mapHotspotLabelsEn[label] || label;
+  if (locale !== 'zh' && index >= 0 && index < architectureVisualText[locale].layers.length) {
+    return architectureVisualText[locale].layers[index][0];
+  }
+  if (locale !== 'zh' && label === '专利能力来源') {
+    return architectureVisualText[locale].source.split(':')[0];
+  }
+  return label;
+}
+
 const apiRules = [
   ['元数据接口', 'GET https://power-patent-agent.sherrikiwuckertizn78.chatgpt.site/api/patent-agent'],
   ['PDF 原文规则', '第二界面每个专利均有下载/申请按钮；管理员通过后，按钮会变为下载原文并保存 PDF 到下载者硬盘。'],
@@ -1137,6 +1287,13 @@ function PatentCard({
 }
 
 export default function Home() {
+  const [portalLang, setPortalLang] = useState<PortalLang>(() => {
+    if (typeof window === 'undefined') return 'zh';
+    const saved = window.localStorage.getItem('chdoi-locale');
+    return ['zh', 'en', 'ro', 'id', 'ru'].includes(saved || '')
+      ? (saved as PortalLang)
+      : 'zh';
+  });
   const [lang, setLang] = useState<Lang>(() => {
     if (typeof window === 'undefined') return 'zh';
     return window.localStorage.getItem('chdoi-locale') === 'en' ? 'en' : 'zh';
@@ -1188,6 +1345,11 @@ export default function Home() {
   useEffect(() => {
     const syncLanguage = (event: Event) => {
       const next = (event as CustomEvent<string>).detail;
+      setPortalLang(
+        ['zh', 'en', 'ro', 'id', 'ru'].includes(next || '')
+          ? (next as PortalLang)
+          : 'zh',
+      );
       setLang(next === 'en' ? 'en' : 'zh');
     };
     window.addEventListener('chdoi-locale-change', syncLanguage);
@@ -1747,39 +1909,7 @@ Please review: approve / reject`
           </p>
         </div>
         <div className="relative overflow-hidden rounded-lg border border-border bg-white shadow-sm">
-          {isEn ? (
-            <div className="grid gap-3 p-5 md:grid-cols-2">
-              {[
-                ['L1 Data Foundation', 'Multi-source data from wind, PV, thermal power, grids and market trading.'],
-                ['L2 Operator Library', 'Reusable operators for forecasting, dispatch, clearing, thermal optimization and multi-factor coordination.'],
-                ['L3 Scenario Agents', 'Scenario packaging, operator composition, validation and multi-agent collaboration.'],
-                ['L4 Ecosystem Layer', 'API governance, international filings, standard outputs and ecosystem integration.'],
-              ].map(([title, text]) => (
-                <div className="rounded-md border border-border bg-slate-50 p-4" key={title}>
-                  <p className="font-semibold text-slate-950">{title}</p>
-                  <p className="mt-2 text-sm leading-6 text-slate-700">{text}</p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <>
-              <img
-                alt="基于多要素数字化与 AI 算子驱动的电力系统智能体技术架构图"
-                className="block w-full"
-                src="/architecture-map.png"
-              />
-              {mapHotspots.map((spot) => (
-                <a
-                  aria-label={spot.label}
-                  className={`absolute rounded-md border border-transparent transition-colors hover:border-emerald-400 hover:bg-emerald-400/10 ${spot.className}`}
-                  href={spot.href}
-                  key={spot.label}
-                >
-                  <span className="sr-only">{spot.label}</span>
-                </a>
-              ))}
-            </>
-          )}
+          <ArchitectureVisual locale={portalLang} />
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {mapHotspots.map((spot) => (
@@ -1788,7 +1918,7 @@ Please review: approve / reject`
               href={spot.href}
               key={spot.label}
             >
-              {isEn ? mapHotspotLabelsEn[spot.label] : spot.label}
+              {mapHotspotLabel(spot.label, portalLang)}
             </a>
           ))}
         </div>
