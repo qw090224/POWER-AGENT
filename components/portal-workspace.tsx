@@ -1389,6 +1389,9 @@ export default function Workspace() {
         }}
       >
         <DialogContent className="p-modal sm:max-w-3xl">
+          <div className="p-modal-locale">
+            <LocaleSwitch compact />
+          </div>
           <DialogTitle>
             {(
               {

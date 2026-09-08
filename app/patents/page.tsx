@@ -36,6 +36,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import LocaleSwitch from '@/components/locale-switch';
 
 type Patent = {
   id: string;
@@ -1136,7 +1137,10 @@ function PatentCard({
 }
 
 export default function Home() {
-  const [lang, setLang] = useState<Lang>('zh');
+  const [lang, setLang] = useState<Lang>(() => {
+    if (typeof window === 'undefined') return 'zh';
+    return window.localStorage.getItem('chdoi-locale') === 'en' ? 'en' : 'zh';
+  });
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('全部');
   const [selectedPatent, setSelectedPatent] = useState<Patent | null>(null);
@@ -1180,6 +1184,15 @@ export default function Home() {
       JSON.stringify(requests),
     );
   }, [requests]);
+
+  useEffect(() => {
+    const syncLanguage = (event: Event) => {
+      const next = (event as CustomEvent<string>).detail;
+      setLang(next === 'en' ? 'en' : 'zh');
+    };
+    window.addEventListener('chdoi-locale-change', syncLanguage);
+    return () => window.removeEventListener('chdoi-locale-change', syncLanguage);
+  }, []);
 
   useEffect(() => {
     setForecastOutput(
@@ -1381,7 +1394,7 @@ Please review: approve / reject`
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground"><div className="bg-emerald-950 px-6 py-3 text-sm text-white"><a href="/">← 返回华电国际业务协同主页面</a></div>
+    <main className="min-h-screen bg-background text-foreground"><div className="flex flex-wrap items-center justify-between gap-3 bg-emerald-950 px-6 py-3 text-sm text-white"><a href="/">← 返回华电国际业务协同主页面</a><LocaleSwitch compact /></div>
       <section className="border-b border-border bg-[radial-gradient(circle_at_22%_18%,rgba(10,132,120,0.18),transparent_28%),linear-gradient(135deg,#f8fbfa_0%,#edf5f0_48%,#fbfaf4_100%)]">
         <div className="mx-auto grid min-h-[88vh] w-full max-w-7xl gap-8 px-5 py-6 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">
           <nav className="col-span-full flex items-center justify-between gap-4">
@@ -1397,28 +1410,7 @@ Please review: approve / reject`
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <button
-                className={`h-9 rounded-lg px-3 text-sm font-medium transition-colors ${
-                  lang === 'zh'
-                    ? 'bg-slate-950 text-white'
-                    : 'border border-border bg-background text-slate-900 hover:bg-muted'
-                }`}
-                onClick={() => setLang('zh')}
-                type="button"
-              >
-                {isEn ? 'Chinese' : '中文'}
-              </button>
-              <button
-                className={`h-9 rounded-lg px-3 text-sm font-medium transition-colors ${
-                  lang === 'en'
-                    ? 'bg-slate-950 text-white'
-                    : 'border border-border bg-background text-slate-900 hover:bg-muted'
-                }`}
-                onClick={() => setLang('en')}
-                type="button"
-              >
-                English
-              </button>
+              <LocaleSwitch />
               <a
                 className="hidden h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-colors hover:bg-muted sm:inline-flex"
                 href="#agent-modules"
@@ -2329,4 +2321,3 @@ Please review: approve / reject`
     </main>
   );
 }
-

@@ -1,4 +1,62 @@
 'use client';
-import {useEffect,useState} from 'react';
-const languages=[['zh','中文'],['en','English'],['ro','Română'],['id','Bahasa Indonesia'],['ru','Русский']];
-export default function LocaleSwitch(){const [lang,setLang]=useState('zh');useEffect(()=>{const v=localStorage.getItem('chdoi-locale');if(v)setLang(v);},[]);function change(v:string){setLang(v);localStorage.setItem('chdoi-locale',v);document.documentElement.lang=v==='zh'?'zh-CN':v;}return <label className="p-locale"><span>语言</span><select value={lang} onChange={e=>change(e.target.value)} aria-label="语言 / Language">{languages.map(([v,l])=><option value={v} key={v}>{l}</option>)}</select></label>;}
+
+import { useEffect, useRef, useState } from 'react';
+import {
+  applyPortalLocale,
+  localeStoreKey,
+  portalLanguages,
+  watchPortalLocale,
+  type PortalLang,
+} from '@/lib/portal-locale';
+
+function savedLocale(): PortalLang {
+  if (typeof window === 'undefined') return 'zh';
+  const value = window.localStorage.getItem(localeStoreKey);
+  return portalLanguages.some((item) => item.value === value)
+    ? (value as PortalLang)
+    : 'zh';
+}
+
+export default function LocaleSwitch({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
+  const [lang, setLang] = useState<PortalLang>(savedLocale);
+  const current = useRef(lang);
+
+  useEffect(() => {
+    current.current = lang;
+    window.localStorage.setItem(localeStoreKey, lang);
+    applyPortalLocale(lang);
+    window.dispatchEvent(new CustomEvent('chdoi-locale-change', { detail: lang }));
+  }, [lang]);
+
+  useEffect(() => {
+    const stop = watchPortalLocale(() => current.current);
+    const onStorage = () => setLang(savedLocale());
+    window.addEventListener('storage', onStorage);
+    applyPortalLocale(current.current);
+    return () => {
+      stop();
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+
+  return (
+    <label className={compact ? 'p-locale compact' : 'p-locale'}>
+      <span>{lang === 'zh' ? '语言' : 'Language'}</span>
+      <select
+        aria-label="语言 / Language"
+        onChange={(event) => setLang(event.target.value as PortalLang)}
+        value={lang}
+      >
+        {portalLanguages.map((item) => (
+          <option key={item.value} value={item.value}>
+            {item.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
