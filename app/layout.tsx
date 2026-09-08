@@ -13,11 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: '电力发明专利及智能体应用 | Power Patent Agent Portal',
+  title: '华电国际业务协同平台 | CHDOI',
   description:
-    '中英文双语电力智能应用门户，覆盖电力发明专利、光功率预测、储能、电力交易、故障诊断、运维和 OPCOM 市场参考。',
+    '华电海投与华电环球国际业务协同门户，覆盖建设、生产技术、科研研发、电力交易及分级知识库；保留原电力专利与智能体应用。',
   openGraph: {
-    title: '电力发明专利及智能体应用 | Power Patent Agent Portal',
+    title: '华电国际业务协同平台 | CHDOI',
     description:
       'A bilingual power intelligence portal for patents, PV forecasting, storage, trading, fault diagnosis, operations and OPCOM market references.',
     type: 'website',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '电力发明专利及智能体应用 | Power Patent Agent Portal',
+    title: '华电国际业务协同平台 | CHDOI',
     description:
       'A bilingual power intelligence portal for patents, PV forecasting, storage, trading, fault diagnosis, operations and OPCOM market references.',
     images: ['/og.png'],
