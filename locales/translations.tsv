@@ -1,0 +1,861 @@
+0	Huadian Overseas Investment	Huadian Investiții Externe	Huadian Investasi Luar Negeri	Huadian Зарубежные инвестиции
+1	Coordination · Approvals	Coordonare · Aprobări	Koordinasi · Persetujuan	Координация · Согласование
+2	Huadian Global	Huadian Global	Huadian Global	Huadian Global
+3	Monitoring · Operations	Monitorizare · Operare	Pemantauan · Operasi	Мониторинг · Эксплуатация
+4	Overseas project companies	Companii de proiect din străinătate	Perusahaan proyek luar negeri	Зарубежные проектные компании
+5	Construction platform	Platformă de construcții	Platform konstruksi	Платформа строительства
+6	Operating overseas plants	Centrale externe în exploatare	Pembangkit luar negeri beroperasi	Действующие зарубежные электростанции
+7	Production technology platform	Platformă tehnică de producție	Platform teknologi produksi	Платформа производственных технологий
+8	Universities and R&D centres	Universități și centre de cercetare	Universitas dan pusat litbang	Университеты и центры НИОКР
+9	R&D platform	Platformă de cercetare	Platform litbang	Платформа НИОКР
+10	Other partners	Alți parteneri	Mitra lainnya	Другие партнёры
+11	Collaboration · Notifications	Colaborare · Notificări	Kolaborasi · Pemberitahuan	Сотрудничество · Уведомления
+12	Huadian International Business Portal	Portal de afaceri internaționale Huadian	Portal Bisnis Internasional Huadian	Портал международного бизнеса Huadian
+13	Business platforms	Platforme de afaceri	Platform bisnis	Бизнес-платформы
+14	Central knowledge base	Bază centrală de cunoștințe	Basis pengetahuan pusat	Общая база знаний
+15	Patents and intelligent applications	Brevete și aplicații inteligente	Paten dan aplikasi cerdas	Патенты и интеллектуальные приложения
+16	Huadian Overseas Investment · Group coordination	Huadian Investiții Externe · Coordonarea grupului	Huadian Investasi Luar Negeri · Koordinasi grup	Huadian Зарубежные инвестиции · Координация группы
+17	International energy overview	Panorama energiei internaționale	Ikhtisar energi internasional	Обзор международной энергетики
+18	Coordinate construction, production, R&D and trading in one workspace.	Coordonați construcția, producția, cercetarea și tranzacțiile într-un singur spațiu.	Koordinasikan konstruksi, produksi, litbang, dan perdagangan dalam satu ruang kerja.	Координируйте строительство, производство, НИОКР и торговлю в одном рабочем пространстве.
+19	Interface demo · Connectivity awaits deployment in China	Demo de interfață · Conectare după instalarea în China	Demo antarmuka · Koneksi menunggu penerapan di Tiongkok	Демо интерфейса · Связь после развёртывания в Китае
+20	Coal power	Energie pe cărbune	Listrik batu bara	Угольная энергетика
+21	Wind power	Energie eoliană	Tenaga angin	Ветровая энергетика
+22	Solar PV	Fotovoltaic	Fotovoltaik	Фотоэлектрическая энергетика
+23	Hydropower	Hidroenergie	Tenaga air	Гидроэнергетика
+24	Generation · Utilisation · Electricity price	Producție · Utilizare · Prețul energiei	Produksi · Pemanfaatan · Harga listrik	Выработка · Использование · Цена электроэнергии
+25	Unit workspaces	Spații de lucru ale unităților	Ruang kerja unit	Рабочие пространства подразделений
+26	Sign in by unit · Work by responsibility	Autentificare pe unitate · Sarcini după rol	Masuk menurut unit · Tugas sesuai peran	Вход по подразделению · Задачи по роли
+27	Open workspace →	Deschide spațiul de lucru →	Buka ruang kerja →	Открыть рабочее пространство →
+28	Monitoring centre in China	Centru de monitorizare din China	Pusat pemantauan di Tiongkok	Центр мониторинга в Китае
+29	Overseas servers → Monitoring centre in China → Group Huawei computing	Servere externe → Centru din China → Resurse Huawei ale grupului	Server luar negeri → Pusat pemantauan Tiongkok → Komputasi Huawei grup	Зарубежные серверы → Центр в Китае → Вычислительные ресурсы Huawei группы
+30	Overseas projects / plants	Proiecte / centrale externe	Proyek / pembangkit luar negeri	Зарубежные проекты / электростанции
+31	Huawei computing	Resurse de calcul Huawei	Komputasi Huawei	Вычислительные ресурсы Huawei
+32	Open monitoring and operations	Deschide monitorizarea și operarea	Buka pemantauan dan operasi	Открыть мониторинг и эксплуатацию
+33	Huadian Overseas Investment × Huadian Global	Huadian Investiții Externe × Huadian Global	Huadian Investasi Luar Negeri × Huadian Global	Huadian Зарубежные инвестиции × Huadian Global
+34	Electricity trading platform	Platformă de tranzacționare a energiei	Platform perdagangan listrik	Платформа торговли электроэнергией
+35	Submit plans, obtain investment approval, execute via Global and return results.	Depuneți planuri, obțineți aprobarea, executați prin Global și raportați rezultatele.	Ajukan rencana, dapatkan persetujuan investasi, laksanakan melalui Global, dan laporkan hasil.	Подача планов, согласование инвестподразделением, исполнение Global и передача результатов.
+36	Investment · Trading approval	Investiții · Aprobarea tranzacțiilor	Investasi · Persetujuan perdagangan	Инвестиции · Согласование сделок
+37	Global · Trading execution	Global · Executarea tranzacțiilor	Global · Pelaksanaan perdagangan	Global · Исполнение сделок
+38	The demo sends no orders to electricity markets.	Demonstrația nu transmite ordine piețelor de energie.	Demo tidak mengirim perintah ke pasar listrik.	Демонстрация не отправляет заявки на рынок электроэнергии.
+39	Each unit maintains its own library. Shared materials require authorisation; private materials are visible only to their owner.	Fiecare unitate își gestionează biblioteca. Materialele comune necesită autorizare; cele private sunt vizibile doar proprietarului.	Setiap unit mengelola pustakanya. Materi bersama memerlukan izin; materi pribadi hanya terlihat oleh pemilik.	Каждое подразделение ведёт свою библиотеку. Общие материалы доступны по разрешению, личные — только владельцу.
+40	Knowledge base	Bază de cunoștințe	Basis pengetahuan	База знаний
+41	Priority: Huadian Global files, IMA and Baidu Netdisk. This demo saves configuration and catalogues only, not real files or third-party passwords.	Prioritate: fișiere Huadian Global, IMA și Baidu Netdisk. Demo-ul salvează doar configurații și cataloage, fără fișiere reale sau parole externe.	Prioritas: berkas Huadian Global, IMA, dan Baidu Netdisk. Demo hanya menyimpan konfigurasi dan katalog, bukan berkas asli atau kata sandi pihak ketiga.	Приоритет: файлы Huadian Global, IMA и Baidu Netdisk. Демо сохраняет только настройки и каталоги, без реальных файлов и сторонних паролей.
+42	Invention patents and agent capabilities	Brevete de invenție și capabilități ale agenților	Paten penemuan dan kemampuan agen	Патенты на изобретения и возможности агентов
+43	Open original patent page	Deschide pagina originală de brevete	Buka halaman paten asli	Открыть исходную страницу патентов
+44	The earlier patent search, L1–L4 mapping, agents and Ascend 910B downloads are retained and connected to the current R&D workflow.	Căutarea brevetelor, maparea L1–L4, agenții și descărcările Ascend 910B sunt păstrate și conectate la fluxul actual de cercetare.	Pencarian paten, pemetaan L1–L4, agen, dan unduhan Ascend 910B sebelumnya dipertahankan dan terhubung ke alur litbang saat ini.	Прежние поиск патентов, карта L1–L4, агенты и загрузки Ascend 910B сохранены и связаны с текущим процессом НИОКР.
+45	22 documents	22 de documente	22 dokumen	22 документа
+46	Patent / PCT documents	Documente de brevet / PCT	Dokumen paten / PCT	Патентные документы / PCT
+47	5 groups	5 grupuri	5 kelompok	5 групп
+48	L1–L4 capability mapping	Maparea capabilităților L1–L4	Pemetaan kemampuan L1–L4	Карта возможностей L1–L4
+49	6 modules	6 module	6 modul	6 модулей
+50	Scenario agent modules	Module de agenți pentru scenarii	Modul agen skenario	Модули сценарных агентов
+51	Huawei Ascend software package	Pachet software Huawei Ascend	Paket perangkat lunak Huawei Ascend	Пакет программ Huawei Ascend
+52	Patent mining	Explorarea brevetelor	Eksplorasi paten	Поиск патентных решений
+53	Renewable generation forecasting	Prognoza producției regenerabile	Prediksi energi terbarukan	Прогнозирование возобновляемой генерации
+54	Dispatch control	Controlul dispecerizării	Kontrol dispatch	Диспетчерское управление
+55	Coal power parameters	Parametri pentru centrale pe cărbune	Parameter listrik batu bara	Параметры угольной энергетики
+56	Electricity trading	Tranzacționarea energiei	Perdagangan listrik	Торговля электроэнергией
+57	Fault diagnosis	Diagnosticarea defecțiunilor	Diagnosis gangguan	Диагностика неисправностей
+58	Research and software delivery workflow	Flux de cercetare și livrare software	Alur riset dan pengiriman perangkat lunak	Процесс исследований и поставки ПО
+59	Overseas unit submits a request	Unitatea externă depune cererea	Unit luar negeri mengajukan kebutuhan	Зарубежное подразделение подаёт запрос
+60	R&D centre uploads a version	Centrul de cercetare încarcă versiunea	Pusat litbang mengunggah versi	Центр НИОКР загружает версию
+61	Huadian Overseas Investment approves	Huadian Investiții Externe aprobă	Huadian Investasi Luar Negeri menyetujui	Huadian Зарубежные инвестиции согласует
+62	Huadian Global executes	Huadian Global execută	Huadian Global melaksanakan	Huadian Global исполняет
+63	Overseas unit accepts and archives	Unitatea externă acceptă și arhivează	Unit luar negeri menerima dan mengarsipkan	Зарубежное подразделение принимает и архивирует
+64	AII+ Power module	Modul AII+ Energie	Modul AII+ Listrik	Модуль AII+ Энергетика
+65	Compute requests · Awaiting deployment in China	Cereri de calcul · În așteptarea instalării în China	Permintaan komputasi · Menunggu penerapan di Tiongkok	Вычислительные запросы · Ожидается развёртывание в Китае
+66	Adapt, package and debug overseas field data, local policies and power scenarios to produce auditable foundation-model deployment files and agent installers.	Adaptați, împachetați și depanați datele externe, politicile locale și scenariile energetice pentru fișiere de instalare auditabile ale modelelor de bază și agenților.	Adaptasi, kemas, dan debug data lapangan luar negeri, kebijakan lokal, serta skenario listrik untuk menghasilkan berkas penerapan model dasar dan pemasang agen yang dapat diaudit.	Адаптация, упаковка и отладка зарубежных данных, местных правил и энергосценариев для создания проверяемых файлов развёртывания базовых моделей и установщиков агентов.
+67	Data and environment collection	Colectarea datelor și mediului	Pengumpulan data dan lingkungan	Сбор данных и параметров среды
+68	Overseas units provide equipment, weather, network, policy and operational data, recording scope, timing, quality and anonymisation.	Unitățile externe furnizează date despre echipamente, vreme, rețele, politici și operare, consemnând domeniul, perioada, calitatea și anonimizarea.	Unit luar negeri menyediakan data peralatan, cuaca, jaringan, kebijakan, dan operasi dengan cakupan, waktu, kualitas, serta status anonimisasi.	Зарубежные подразделения предоставляют данные об оборудовании, погоде, сетях, правилах и эксплуатации с указанием охвата, времени, качества и обезличивания.
+69	Open collection request →	Deschide cererea de colectare →	Buka permintaan pengumpulan →	Открыть запрос на сбор →
+70	Compute adaptation	Adaptarea resurselor de calcul	Adaptasi komputasi	Адаптация вычислительной среды
+71	Select Huawei computing for local data, policies and site conditions; build Docker packages, deploy foundation models and install agents.	Selectați resurse Huawei pentru datele și condițiile locale; creați pachete Docker, instalați modele de bază și agenți.	Pilih komputasi Huawei sesuai data, kebijakan, dan kondisi lokasi; buat paket Docker, terapkan model dasar, dan pasang agen.	Выберите ресурсы Huawei по данным, правилам и условиям площадки; создайте Docker-пакеты, разверните базовые модели и установите агентов.
+72	Open compute adaptation →	Deschide adaptarea de calcul →	Buka adaptasi komputasi →	Открыть адаптацию вычислений →
+73	Application debugging	Depanarea aplicațiilor	Debug aplikasi	Отладка приложений
+74	Huadian Global, Beijing University of Technology, Huawei, Disheng and Jiutian share trading, core software R&D and field debugging responsibilities.	Huadian Global, Universitatea Tehnologică din Beijing, Huawei, Disheng și Jiutian împart sarcinile de tranzacționare, cercetare software și depanare pe teren.	Huadian Global, Beijing University of Technology, Huawei, Disheng, dan Jiutian berbagi tugas perdagangan, litbang perangkat lunak inti, dan debug lapangan.	Huadian Global, Пекинский технологический университет, Huawei, Disheng и Jiutian отвечают за торговлю, разработку основного ПО и отладку на площадках.
+75	Open debugging and operations →	Deschide depanarea și operarea →	Buka debug dan operasi →	Открыть отладку и эксплуатацию →
+76	Overseas data / environment	Date / mediu din străinătate	Data / lingkungan luar negeri	Зарубежные данные / среда
+77	910B / 950 adaptation	Adaptare 910B / 950	Adaptasi 910B / 950	Адаптация 910B / 950
+78	Docker + foundation model	Docker + model de bază	Docker + model dasar	Docker + базовая модель
+79	Training	Antrenare	Pelatihan	Обучение
+80	Inference / field application	Inferență / utilizare pe teren	Inferensi / aplikasi lapangan	Инференс / применение на площадке
+81	Responsibilities	Responsabilități	Pembagian tugas	Распределение обязанностей
+82	Huadian Global: field deployment and operations	Huadian Global: instalare și operare pe teren	Huadian Global: penerapan dan operasi lapangan	Huadian Global: развёртывание и эксплуатация на площадках
+83	BJUT: core algorithms and joint R&D	BJUT: algoritmi de bază și cercetare comună	BJUT: algoritma inti dan litbang bersama	BJUT: основные алгоритмы и совместные НИОКР
+84	Huawei: 910B / 950 computing and toolchains	Huawei: calcul 910B / 950 și instrumente	Huawei: komputasi dan perangkat pengembangan 910B / 950	Huawei: вычислительная среда и инструменты 910B / 950
+85	Disheng and Jiutian: field debugging and integration	Disheng și Jiutian: depanare pe teren și integrare	Disheng dan Jiutian: debug lapangan dan integrasi	Disheng и Jiutian: отладка на площадках и интеграция
+86	Huadian Overseas Investment: version, data and release approvals	Huadian Investiții Externe: aprobarea versiunilor, datelor și distribuirii	Huadian Investasi Luar Negeri: persetujuan versi, data, dan distribusi	Huadian Зарубежные инвестиции: согласование версий, данных и выпуска
+87	CHDOI · Huadian International Business Portal	CHDOI · Portal internațional Huadian	CHDOI · Portal Bisnis Internasional Huadian	CHDOI · Международный бизнес-портал Huadian
+88	Original patent library and agents →	Biblioteca originală de brevete și agenți →	Pustaka paten asli dan agen →	Исходная библиотека патентов и агентов →
+89	Initial username / password: CHDOI	Utilizator / parolă inițială: CHDOI	Nama pengguna / kata sandi awal: CHDOI	Начальные имя пользователя / пароль: CHDOI
+90	Management overview	Panou de management	Ikhtisar manajemen	Обзор управления
+91	Research and software approvals	Aprobări de cercetare și software	Persetujuan riset dan perangkat lunak	Согласование исследований и ПО
+92	Electricity trading approvals	Aprobarea tranzacțiilor de energie	Persetujuan perdagangan listrik	Согласование торговли электроэнергией
+93	Investment knowledge base	Baza de cunoștințe Investiții	Basis pengetahuan Investasi	База знаний инвестподразделения
+94	Notification distribution	Distribuirea notificărilor	Distribusi pemberitahuan	Рассылка уведомлений
+95	Servers and accounts	Servere și conturi	Server dan akun	Серверы и учётные записи
+96	Monitoring centre	Centru de monitorizare	Pusat pemantauan	Центр мониторинга
+97	Software deployment and operations	Instalare și operare software	Penerapan dan operasi perangkat lunak	Развёртывание и эксплуатация ПО
+98	Electricity trading execution	Executarea tranzacțiilor de energie	Pelaksanaan perdagangan listrik	Исполнение сделок с электроэнергией
+99	Global knowledge base	Baza de cunoștințe Global	Basis pengetahuan Global	База знаний Global
+100	Construction overview	Panorama construcțiilor	Ikhtisar konstruksi	Обзор строительства
+101	Construction profiles and projects	Prezentări și proiecte de construcție	Profil dan proyek konstruksi	Описание строительства и проекты
+102	Construction network chart	Grafic de rețea al construcției	Diagram jaringan konstruksi	Сетевой график строительства
+103	Research projects and software requests	Proiecte de cercetare și cereri software	Proyek riset dan permintaan perangkat lunak	Научные проекты и запросы на ПО
+104	Construction knowledge base	Baza de cunoștințe Construcții	Basis pengetahuan konstruksi	База знаний строительства
+105	Unit notifications	Notificările unității	Pemberitahuan unit	Уведомления подразделения
+106	Production technology overview	Panorama tehnologiei de producție	Ikhtisar teknologi produksi	Обзор производственных технологий
+107	Production reports	Rapoarte de producție	Laporan produksi	Производственные отчёты
+108	Retrofit projects	Proiecte de modernizare	Proyek modernisasi	Проекты модернизации
+109	Production knowledge base	Baza de cunoștințe Producție	Basis pengetahuan produksi	База знаний производства
+110	R&D overview	Panorama cercetării	Ikhtisar litbang	Обзор НИОКР
+111	R&D centres and research areas	Centre și direcții de cercetare	Pusat litbang dan bidang riset	Центры НИОКР и направления исследований
+112	Software versions and R&D tasks	Versiuni software și sarcini de cercetare	Versi perangkat lunak dan tugas litbang	Версии ПО и задачи НИОКР
+113	R&D knowledge base	Baza de cunoștințe Cercetare	Basis pengetahuan litbang	База знаний НИОКР
+114	Collaboration overview	Panorama colaborării	Ikhtisar kolaborasi	Обзор сотрудничества
+115	Notifications and collaboration tasks	Notificări și sarcini de colaborare	Pemberitahuan dan tugas kolaborasi	Уведомления и совместные задачи
+116	Partner knowledge base	Baza de cunoștințe a partenerilor	Basis pengetahuan mitra	База знаний партнёров
+117	Program file (filename only)	Fișier program (doar numele)	Berkas program (nama saja)	Файл программы (только имя файла)
+118	The demo records file names and sizes only; it does not read, upload or save file contents.	Demo-ul înregistrează doar numele și dimensiunile fișierelor; nu citește, încarcă sau salvează conținutul.	Demo hanya mencatat nama dan ukuran berkas; tidak membaca, mengunggah, atau menyimpan isinya.	Демо записывает только имена и размеры файлов; содержимое не читается, не загружается и не сохраняется.
+119	All	Toate	Semua	Все
+120	Browser storage is unavailable or full. Not saved. Export existing records and retry.	Stocarea browserului este indisponibilă sau plină. Nesalvat. Exportați înregistrările și reîncercați.	Penyimpanan peramban tidak tersedia atau penuh. Belum disimpan. Ekspor catatan lalu coba lagi.	Хранилище браузера недоступно или заполнено. Не сохранено. Экспортируйте записи и повторите попытку.
+121	Local demo record saved.	Înregistrare demo locală salvată.	Catatan demo lokal disimpan.	Локальная демонстрационная запись сохранена.
+122	Local demo record updated.	Înregistrare demo locală actualizată.	Catatan demo lokal diperbarui.	Локальная демонстрационная запись обновлена.
+123	Signed in to the local demo workspace.	Autentificat în spațiul demo local.	Berhasil masuk ke ruang kerja demo lokal.	Выполнен вход в локальное демонстрационное пространство.
+124	Incorrect username or password. Both initially equal CHDOI; use your new password if changed.	Utilizator sau parolă incorectă. Inițial ambele sunt CHDOI; folosiți parola nouă dacă a fost schimbată.	Nama pengguna atau kata sandi salah. Awalnya keduanya CHDOI; gunakan kata sandi baru jika sudah diubah.	Неверное имя пользователя или пароль. Изначально оба — CHDOI; после смены используйте новый пароль.
+125	Signed out of the demo account.	Deconectat din contul demo.	Keluar dari akun demo.	Выполнен выход из демонстрационной учётной записи.
+126	-demo-catalogue.json	-catalog-demo.json	-katalog-demo.json	-демо-каталог.json
+127	Task / research area	Sarcină / direcție de cercetare	Tugas / bidang riset	Задача / направление исследований
+128	Requesting unit	Unitatea solicitantă	Unit pemohon	Подразделение-заявитель
+129	Version	Versiune	Versi	Версия
+130	Current stage	Etapa curentă	Tahap saat ini	Текущий этап
+131	Actions	Acțiuni	Tindakan	Действия
+132	Awaiting submission	În așteptarea depunerii	Menunggu pengajuan	Ожидает подачи
+133	Closed	Închis	Selesai	Завершено
+134	View / process →	Vezi / procesează →	Lihat / proses →	Просмотр / обработка →
+135	Add a request or trading plan, then switch units to demonstrate approval and execution.	Adăugați o cerere sau un plan de tranzacționare, apoi schimbați unitatea pentru a demonstra aprobarea și execuția.	Tambahkan permintaan atau rencana perdagangan, lalu ganti unit untuk mendemonstrasikan persetujuan dan pelaksanaan.	Добавьте запрос или торговый план, затем смените подразделение для демонстрации согласования и исполнения.
+136	End date cannot precede start date	Data finală nu poate preceda data inițială	Tanggal akhir tidak boleh sebelum tanggal mulai	Дата окончания не может предшествовать дате начала
+137	In preparation	În pregătire	Dalam persiapan	Подготовка
+138	Awaiting R&D acceptance	În așteptarea preluării de cercetare	Menunggu penerimaan litbang	Ожидает принятия центром НИОКР
+139	Submit software request	Depune cerere software	Ajukan permintaan perangkat lunak	Подать запрос на ПО
+140	Trade awaiting approval	Tranzacție în așteptarea aprobării	Perdagangan menunggu persetujuan	Сделка ожидает согласования
+141	Submit trading plan	Depune plan de tranzacționare	Ajukan rencana perdagangan	Подать торговый план
+142	Enter valid numbers; available hours cannot exceed calendar hours in the month	Introduceți numere valide; orele disponibile nu pot depăși orele calendaristice ale lunii	Masukkan angka valid; jam tersedia tidak boleh melebihi jam kalender bulan tersebut	Введите корректные числа; часы готовности не могут превышать календарные часы месяца
+143	Generation exceeds capacity multiplied by monthly hours. Check the units	Producția depășește capacitatea înmulțită cu orele lunii. Verificați unitățile	Produksi melebihi kapasitas dikali jam bulanan. Periksa satuannya	Выработка превышает мощность, умноженную на часы месяца. Проверьте единицы измерения
+144	A report already exists for this plant and month. Edit it to avoid duplicate totals	Există deja un raport pentru această centrală și lună. Editați-l pentru a evita dublarea	Laporan pembangkit dan bulan ini sudah ada. Edit laporan tersebut agar tidak terhitung ganda	Отчёт по этой станции за этот месяц уже есть. Измените его, чтобы избежать двойного учёта
+145	Shared knowledge base	Bază de cunoștințe comună	Basis pengetahuan bersama	Общая база знаний
+146	Select a document file	Selectați un fișier de document	Pilih berkas dokumen	Выберите файл документа
+147	Select at least one recipient unit	Selectați cel puțin o unitate destinatară	Pilih setidaknya satu unit penerima	Выберите хотя бы одно подразделение-получателя
+148	Create a construction project first	Creați mai întâi un proiect de construcție	Buat proyek konstruksi terlebih dahulu	Сначала создайте строительный проект
+149	Completion date cannot precede start date	Data finalizării nu poate preceda data începerii	Tanggal selesai tidak boleh sebelum tanggal mulai	Дата завершения не может предшествовать дате начала
+150	Awaiting Investment approval	În așteptarea aprobării Investiții	Menunggu persetujuan Investasi	Ожидает согласования инвестподразделением
+151	Select the program file to submit	Selectați fișierul program de depus	Pilih berkas program untuk diajukan	Выберите файл программы для подачи
+152	Enter a complete HTTPS knowledge-base URL	Introduceți un URL HTTPS complet al bazei de cunoștințe	Masukkan URL HTTPS basis pengetahuan lengkap	Введите полный HTTPS-адрес базы знаний
+153	Use the platform's official HTTPS URL	Folosiți URL-ul HTTPS oficial al platformei	Gunakan URL HTTPS resmi platform	Используйте официальный HTTPS-адрес платформы
+154	 Knowledge-base connection	 Conexiune la baza de cunoștințe	 Koneksi basis pengetahuan	 Подключение базы знаний
+155	Awaiting connection in China	În așteptarea conectării în China	Menunggu koneksi di Tiongkok	Ожидает подключения в Китае
+156	Save failed. Check the form.	Salvarea a eșuat. Verificați formularul.	Gagal menyimpan. Periksa formulir.	Не удалось сохранить. Проверьте форму.
+157	Loading workspace…	Se încarcă spațiul de lucru…	Memuat ruang kerja…	Загрузка рабочего пространства…
+158	Back to home	Înapoi la pagina principală	Kembali ke beranda	На главную
+159	Sign out	Deconectare	Keluar	Выйти
+160	Interface demo: accounts and catalogues stay in this browser. Permissions are simulated, not real access protection. Files are not uploaded; trading and computing orders are not executed.	Demo: conturile și cataloagele rămân în acest browser. Permisiunile sunt simulate, fără protecție reală. Fișierele nu se încarcă; ordinele de tranzacționare și calcul nu se execută.	Demo: akun dan katalog disimpan di peramban ini. Izin bersifat simulasi, bukan perlindungan akses nyata. Berkas tidak diunggah; perintah perdagangan dan komputasi tidak dijalankan.	Демо: учётные записи и каталоги хранятся в этом браузере. Права моделируются и не обеспечивают реальную защиту. Файлы не загружаются, торговые и вычислительные команды не исполняются.
+161	Unit workspace entry	Intrare în spațiul unității	Masuk ruang kerja unit	Вход в пространство подразделения
+162	Account sign-in	Autentificare în cont	Masuk akun	Вход в учётную запись
+163	Select server	Selectați serverul	Pilih server	Выберите сервер
+164	Process unit tasks	Procesați sarcinile unității	Proses tugas unit	Обработка задач подразделения
+165	Initial username and password: CHDOI. Change the unit's demo password after login. Production deployment requires personal accounts and permission checks on servers in China.	Utilizator și parolă inițiale: CHDOI. Parola demo a unității se poate schimba după autentificare. Instalarea reală necesită conturi personale și verificarea drepturilor pe serverele din China.	Nama pengguna dan kata sandi awal: CHDOI. Ubah kata sandi demo unit setelah masuk. Penerapan produksi memerlukan akun per orang dan pemeriksaan izin pada server di Tiongkok.	Начальные имя и пароль: CHDOI. После входа можно изменить демопароль подразделения. Рабочая система требует персональных учётных записей и проверки прав на серверах в Китае.
+166	Sign in	Autentificare	Masuk	Войти
+167	Username	Utilizator	Nama pengguna	Имя пользователя
+168	Password	Parolă	Kata sandi	Пароль
+169	Server options	Opțiuni server	Opsi server	Выбор сервера
+170	All servers await connection. Selection demonstrates routing only.	Toate serverele așteaptă conectarea. Selecția doar demonstrează rutarea.	Semua server menunggu koneksi. Pilihan hanya mendemonstrasikan perutean.	Все серверы ожидают подключения. Выбор только демонстрирует маршрутизацию.
+171	Enter platform	Intră în platformă	Masuk platform	Открыть платформу
+172	Switch to another unit	Schimbă unitatea	Ganti ke unit lain	Перейти в другое подразделение
+173	Awaiting registration in China	În așteptarea înregistrării în China	Menunggu pendaftaran di Tiongkok	Ожидает регистрации в Китае
+174	Switch unit →	Schimbă unitatea →	Ganti unit →	Сменить подразделение →
+175	/ Workspace	/ Spațiu de lucru	/ Ruang kerja	/ Рабочее пространство
+176	Export demo catalogue	Exportă catalogul demo	Ekspor katalog demo	Экспорт демокаталога
+177	Pending workflows	Fluxuri în așteptare	Alur tertunda	Незавершённые процессы
+178	Visible knowledge materials	Materiale vizibile	Materi pengetahuan terlihat	Доступные материалы базы знаний
+179	Monitoring centre in China · Network and computing	Centru din China · Rețea și calcul	Pusat pemantauan Tiongkok · Jaringan dan komputasi	Центр в Китае · Сеть и вычисления
+180	Overseas servers	Servere externe	Server luar negeri	Зарубежные серверы
+181	Group Huawei computing	Resurse Huawei ale grupului	Komputasi Huawei grup	Вычислительные ресурсы Huawei группы
+182	Node	Nod	Node	Узел
+183	Purpose	Scop	Tujuan	Назначение
+184	Status	Stare	Status	Статус
+185	Computing	Calcul	Komputasi	Вычисления
+186	Program execution and forecasting inference	Execuție software și inferență predictivă	Eksekusi program dan inferensi prediksi	Запуск программ и прогнозный инференс
+187	Knowledge and program storage	Stocarea cunoștințelor și programelor	Penyimpanan pengetahuan dan program	Хранение материалов и программ
+188	Business data aggregation and monitoring	Agregarea și monitorizarea datelor de afaceri	Agregasi dan pemantauan data bisnis	Сбор и мониторинг бизнес-данных
+189	Awaiting connection	În așteptarea conectării	Menunggu koneksi	Ожидает подключения
+190	View operations tasks	Vezi sarcinile de operare	Lihat tugas operasi	Просмотреть задачи эксплуатации
+191	Configure server	Configurează serverul	Konfigurasi server	Настроить сервер
+192	R&D organisations and tasks	Organizații și sarcini de cercetare	Organisasi dan tugas litbang	Организации и задачи НИОКР
+193	Huadian Global foreign-funded R&D centre	Centru de cercetare Huadian Global cu capital străin	Pusat litbang bermodal asing Huadian Global	Центр НИОКР Huadian Global с иностранным капиталом
+194	Adapt overseas requests, develop algorithms and maintain software versions.	Adaptați cereri externe, dezvoltați algoritmi și întrețineți versiuni software.	Adaptasi kebutuhan luar negeri, kembangkan algoritma, dan kelola versi perangkat lunak.	Адаптация зарубежных запросов, разработка алгоритмов и сопровождение версий ПО.
+195	Industry–university research centre (BJUT)	Centru industrie–universitate (BJUT)	Pusat riset industri–universitas (BJUT)	Научно-производственный университетский центр (BJUT)
+196	Joint research, algorithm validation and intergovernmental cooperation projects.	Cercetare comună, validarea algoritmilor și proiecte interguvernamentale.	Riset bersama, validasi algoritma, dan proyek kerja sama antarpemerintah.	Совместные исследования, проверка алгоритмов и межправительственные проекты.
+197	Open research areas	Deschide direcțiile de cercetare	Buka bidang riset	Открыть направления исследований
+198	Construction projects	Proiecte de construcție	Proyek konstruksi	Строительные проекты
+199	Manage investment, schedules, profiles, network charts and research projects together.	Gestionați împreună investițiile, termenele, prezentările, graficele și proiectele de cercetare.	Kelola investasi, jadwal, profil, diagram jaringan, dan proyek riset bersama.	Совместное ведение инвестиций, сроков, описаний, сетевых графиков и научных проектов.
+200	Coal · Wind · Solar PV · Hydro	Cărbune · Eolian · Fotovoltaic · Hidro	Batu bara · Angin · Surya · Air	Уголь · Ветер · Солнце · Вода
+201	Submit production data by plant and month for consistent automatic totals on the home page.	Depuneți date pe centrală și lună pentru totaluri automate coerente pe pagina principală.	Kirim data produksi per pembangkit dan bulan untuk agregasi otomatis yang konsisten di beranda.	Подавайте производственные данные по станции и месяцу для автоматического единообразного свода на главной.
+202	Fill production report	Completează raportul de producție	Isi laporan produksi	Заполнить производственный отчёт
+203	Manage retrofit projects	Gestionează modernizările	Kelola proyek modernisasi	Управлять проектами модернизации
+204	Collaboration and notifications	Colaborare și notificări	Kolaborasi dan pemberitahuan	Сотрудничество и уведомления
+205	Receive notifications and record collaboration feedback.	Primiți notificări și înregistrați feedbackul colaborării.	Terima pemberitahuan dan catat umpan balik kolaborasi.	Получайте уведомления и регистрируйте результаты сотрудничества.
+206	View unit notifications	Vezi notificările unității	Lihat pemberitahuan unit	Просмотреть уведомления подразделения
+207	Pending research, software and trading tasks	Sarcini restante de cercetare, software și tranzacționare	Tugas riset, perangkat lunak, dan perdagangan tertunda	Незавершённые задачи исследований, ПО и торговли
+208	Construction profile · Investment and schedule	Prezentarea construcției · Investiție și termene	Profil konstruksi · Investasi dan jadwal	Описание строительства · Инвестиции и сроки
+209	Project company / region	Companie de proiect / regiune	Perusahaan proyek / wilayah	Проектная компания / регион
+210	Planned investment	Investiție planificată	Investasi terencana	Плановые инвестиции
+211	Construction period	Perioadă de construcție	Periode konstruksi	Срок строительства
+212	Edit construction profile	Editează prezentarea construcției	Edit profil konstruksi	Изменить описание строительства
+213	Add investment, schedule and profile to manage the project's network chart.	Adăugați investiția, termenele și prezentarea pentru a gestiona graficul proiectului.	Tambahkan investasi, jadwal, dan profil untuk mengelola diagram jaringan proyek.	Добавьте инвестиции, сроки и описание, чтобы вести сетевой график проекта.
+214	New construction project	Proiect nou de construcție	Proyek konstruksi baru	Новый строительный проект
+215	Construction network · Milestones and dependencies	Rețea de construcție · Repere și dependențe	Jaringan konstruksi · Tonggak dan ketergantungan	Сетевой график · Этапы и зависимости
+216	Add a construction project first	Adăugați mai întâi un proiect de construcție	Tambahkan proyek konstruksi dahulu	Сначала добавьте строительный проект
+217	· Owner:	· Responsabil:	· Penanggung jawab:	· Ответственный:
+218	Predecessors:	Predecesori:	Pendahulu:	Предшествующие узлы:
+219	None (start node)	Niciunul (nod inițial)	Tidak ada (node awal)	Нет (начальный узел)
+220	Node status	Starea nodului	Status node	Статус узла
+221	Not started	Neînceput	Belum dimulai	Не начато
+222	In progress	În curs	Sedang berlangsung	В процессе
+223	Completed	Finalizat	Selesai	Завершено
+224	Delayed	Întârziat	Tertunda	Задержка
+225	Build the network from milestones and dependencies; update each status individually.	Construiți rețeaua din repere și dependențe; actualizați fiecare stare separat.	Bangun jaringan dari tonggak dan ketergantungan; perbarui status masing-masing.	Стройте график по этапам и зависимостям; обновляйте статус каждого узла.
+226	New milestone	Reper nou	Tonggak baru	Новый этап
+227	Submit production report	Depune raport de producție	Kirim laporan produksi	Подать производственный отчёт
+228	Energy type	Tip de energie	Jenis energi	Вид энергии
+229	Plant / month	Centrală / lună	Pembangkit / bulan	Станция / месяц
+230	Type	Tip	Jenis	Тип
+231	Generation MWh	Producție MWh	Produksi MWh	Выработка, МВт·ч
+232	Capacity MW	Capacitate MW	Kapasitas MW	Мощность, МВт
+233	Available hours	Ore disponibile	Jam tersedia	Часы готовности
+234	Total electricity revenue	Venit total din energie	Total pendapatan listrik	Общая выручка за электроэнергию
+235	Edit	Editează	Edit	Изменить
+236	Submitted local demo data is aggregated on the home page.	Datele demo depuse sunt agregate pe pagina principală.	Data demo lokal yang dikirim diagregasi di beranda.	Поданные локальные демоданные сводятся на главной странице.
+237	Fill report	Completează raportul	Isi laporan	Заполнить отчёт
+238	Project	Proiect	Proyek	Проект
+239	Plant / unit	Centrală / unitate	Pembangkit / unit	Станция / подразделение
+240	Budget	Buget	Anggaran	Бюджет
+241	Period	Perioadă	Periode	Период
+242	Record retrofit objectives, budget, schedule and progress.	Înregistrați obiectivele, bugetul, termenele și progresul modernizării.	Catat sasaran, anggaran, jadwal, dan kemajuan modernisasi.	Укажите цели, бюджет, сроки и ход модернизации.
+243	New retrofit project	Proiect nou de modernizare	Proyek modernisasi baru	Новый проект модернизации
+244	R&D centre	Centru de cercetare	Pusat litbang	Центр НИОКР
+245	Meet overseas project needs and maintain region-adapted algorithms.	Răspundeți cerințelor proiectelor externe și întrețineți algoritmi adaptați regional.	Penuhi kebutuhan proyek luar negeri dan kelola algoritma sesuai wilayah.	Обеспечение зарубежных проектов и сопровождение регионально адаптированных алгоритмов.
+246	Organise joint industry–university research and intergovernmental projects.	Organizați cercetare comună industrie–universitate și proiecte interguvernamentale.	Selenggarakan riset bersama industri–universitas dan proyek antarpemerintah.	Организация совместных университетско-промышленных исследований и межправительственных проектов.
+247	Three R&D divisions · Seven research areas	Trei divizii de cercetare · Șapte direcții	Tiga divisi litbang · Tujuh bidang riset	Три блока НИОКР · Семь направлений
+248	Renewable forecasting and storage	Prognoza regenerabilelor și stocare	Prediksi energi terbarukan dan penyimpanan	Прогноз ВИЭ и накопление энергии
+249	Hydropower and multi-energy coordination	Hidroenergie și coordonare multienergetică	Tenaga air dan koordinasi multienergi	Гидроэнергетика и координация видов энергии
+250	View tasks →	Vezi sarcinile →	Lihat tugas →	Просмотреть задачи →
+251	Request → R&D → Investment approval → Global execution → Acceptance	Cerere → Cercetare → Aprobare Investiții → Execuție Global → Recepție	Permintaan → Litbang → Persetujuan Investasi → Pelaksanaan Global → Penerimaan	Запрос → НИОКР → Согласование инвестподразделением → Исполнение Global → Приёмка
+252	In development	În dezvoltare	Dalam pengembangan	В разработке
+253	Awaiting Global execution	În așteptarea execuției Global	Menunggu pelaksanaan Global	Ожидает исполнения Global
+254	Awaiting unit acceptance	În așteptarea recepției unității	Menunggu penerimaan unit	Ожидает приёмки подразделением
+255	items	poziții	item	позиций
+256	Search tasks or research areas	Caută sarcini sau direcții de cercetare	Cari tugas atau bidang riset	Поиск задач или направлений
+257	Enter project, request or research area	Introduceți proiectul, cererea sau direcția de cercetare	Masukkan proyek, permintaan, atau bidang riset	Введите проект, запрос или направление
+258	Submit research / software request	Depune cerere de cercetare / software	Ajukan permintaan riset / perangkat lunak	Подать запрос на исследование / ПО
+259	Electricity trading · Investment approval / Global execution	Tranzacții de energie · Aprobare Investiții / Execuție Global	Perdagangan listrik · Persetujuan Investasi / Pelaksanaan Global	Торговля электроэнергией · Согласование инвестподразделением / Исполнение Global
+260	Manage trading plans, energy, prices and receipts. This internal workflow demo does not connect to markets or execute real orders.	Gestionați planuri, energie, prețuri și confirmări. Demo-ul intern nu se conectează la piețe și nu execută ordine reale.	Kelola rencana perdagangan, energi, harga, dan tanda terima. Demo alur internal tidak terhubung ke pasar atau mengeksekusi perintah nyata.	Ведение торговых планов, объёмов, цен и подтверждений. Демо внутреннего процесса не подключается к рынкам и не исполняет реальные заявки.
+261	New trading plan	Plan nou de tranzacționare	Rencana perdagangan baru	Новый торговый план
+262	Search knowledge materials	Caută materiale	Cari materi pengetahuan	Поиск материалов
+263	Title, category, overseas region	Titlu, categorie, regiune externă	Judul, kategori, wilayah luar negeri	Название, категория, зарубежный регион
+264	Material scope	Domeniul materialelor	Cakupan materi	Область материалов
+265	Private knowledge base	Bază privată de cunoștințe	Basis pengetahuan pribadi	Личная база знаний
+266	Knowledge materials	Materiale de cunoștințe	Materi pengetahuan	Материалы базы знаний
+267	Unit / region	Unitate / regiune	Unit / wilayah	Подразделение / регион
+268	Category / storage target	Categorie / destinație de stocare	Kategori / tujuan penyimpanan	Категория / место хранения
+269	Visibility	Vizibilitate	Visibilitas	Область видимости
+270	· Catalogue only	· Doar catalog	· Katalog saja	· Только каталог
+271	(awaiting connection)	(în așteptarea conectării)	(menunggu koneksi)	(ожидает подключения)
+272	No other units authorised	Nicio altă unitate autorizată	Tidak ada unit lain yang diberi izin	Другим подразделениям доступ не разрешён
+273	This demo account only	Doar acest cont demo	Hanya akun demo ini	Только эта демоучётная запись
+274	Manage / authorise	Gestionează / autorizează	Kelola / beri izin	Управление / разрешения
+275	Remove catalogue entry	Elimină intrarea din catalog	Hapus entri katalog	Удалить запись каталога
+276	Authorised read-only catalogue	Catalog autorizat doar pentru citire	Katalog baca-saja berizin	Каталог с разрешённым доступом для чтения
+277	Add catalogue entries to shared or private libraries; grant unit access to shared materials.	Adăugați intrări în biblioteci comune sau private; autorizați unitățile pentru materialele comune.	Tambahkan entri katalog ke pustaka bersama atau pribadi; beri unit akses ke materi bersama.	Добавляйте записи в общие или личные библиотеки; назначайте подразделениям доступ к общим материалам.
+278	Only names and catalogue metadata are stored locally. Real file storage, retrieval and shared API access will run on servers in China.	Local se păstrează doar numele și metadatele catalogului. Stocarea reală, căutarea și accesul API comun vor rula pe servere din China.	Hanya nama dan metadata katalog disimpan lokal. Penyimpanan berkas asli, pencarian, dan akses API bersama akan dijalankan di server Tiongkok.	Локально хранятся только названия и метаданные каталога. Реальные хранение, поиск и общий API будут работать на серверах в Китае.
+279	Add knowledge material	Adaugă material	Tambah materi pengetahuan	Добавить материал
+280	External knowledge-base connection	Conectare la baze externe	Koneksi basis pengetahuan eksternal	Подключение внешней базы знаний
+281	Baidu Netdisk	Baidu Netdisk	Baidu Netdisk	Baidu Netdisk
+282	Link R&D, operations and regional knowledge spaces.	Asociați spații de cercetare, operare și cunoștințe regionale.	Hubungkan ruang pengetahuan litbang, operasi, dan wilayah.	Свяжите базы знаний НИОКР, эксплуатации и регионов.
+283	Link software packages, documents and shared project materials.	Asociați pachete software, documente și materiale comune de proiect.	Hubungkan paket perangkat lunak, dokumen, dan materi proyek bersama.	Свяжите пакеты ПО, документы и общие материалы проектов.
+284	Configure connection	Configurează conexiunea	Konfigurasi koneksi	Настроить подключение
+285	Open official sign-in ↗	Deschide autentificarea oficială ↗	Buka login resmi ↗	Открыть официальный вход ↗
+286	Account name not provided	Numele contului lipsește	Nama akun belum diisi	Имя учётной записи не указано
+287	· Awaiting connection	· În așteptarea conectării	· Menunggu koneksi	· Ожидает подключения
+288	Open knowledge base ↗	Deschide baza de cunoștințe ↗	Buka basis pengetahuan ↗	Открыть базу знаний ↗
+289	Edit configuration	Editează configurația	Edit konfigurasi	Изменить настройки
+290	Notifications and collaboration feedback	Notificări și feedback de colaborare	Pemberitahuan dan umpan balik kolaborasi	Уведомления и обратная связь по сотрудничеству
+291	Recipient units:	Unități destinatare:	Unit penerima:	Подразделения-получатели:
+292	Acknowledged:	Confirmat:	Dikonfirmasi:	Подтвердили:
+293	None yet	Niciunul încă	Belum ada	Пока нет
+294	Acknowledge receipt	Confirmă primirea	Konfirmasi penerimaan	Подтвердить получение
+295	Record collaboration feedback	Înregistrează feedbackul	Catat umpan balik kolaborasi	Записать обратную связь
+296	Notifications from Investment and Global appear in recipient unit workspaces.	Notificările de la Investiții și Global apar în spațiile unităților destinatare.	Pemberitahuan dari Investasi dan Global muncul di ruang kerja unit penerima.	Уведомления инвестподразделения и Global отображаются в пространствах получателей.
+297	Distribute notification	Distribuie notificarea	Distribusikan pemberitahuan	Разослать уведомление
+298	Server options and deployment in China	Opțiuni server și instalare în China	Opsi server dan penerapan di Tiongkok	Выбор серверов и развёртывание в Китае
+299	Enter an HTTPS service URL without embedded credentials	Introduceți un URL HTTPS fără date de autentificare	Masukkan URL layanan HTTPS tanpa kredensial	Введите HTTPS-адрес сервиса без имени пользователя и пароля
+300	Local connection settings saved. No server connection was attempted.	Setările locale au fost salvate. Nu s-a încercat conectarea la server.	Pengaturan koneksi lokal disimpan. Koneksi server belum dicoba.	Локальные настройки сохранены. Попытка подключения к серверу не выполнялась.
+301	Server	Server	Server	Сервер
+302	Service URL in China (configure later)	URL serviciu în China (configurare ulterioară)	URL layanan di Tiongkok (konfigurasi nanti)	Адрес сервиса в Китае (настраивается позже)
+303	Data: overseas servers → monitoring centre in China → group Huawei computing. Knowledge storage: OBS or server disks in China.	Date: servere externe → centru din China → resurse Huawei ale grupului. Stocare: OBS sau discuri de server din China.	Data: server luar negeri → pusat Tiongkok → komputasi Huawei grup. Penyimpanan pengetahuan: OBS atau disk server di Tiongkok.	Данные: зарубежные серверы → центр в Китае → ресурсы Huawei группы. База знаний: OBS или серверные диски в Китае.
+304	Save connection settings	Salvează setările conexiunii	Simpan pengaturan koneksi	Сохранить настройки подключения
+305	Connectivity pending	Conectivitate în așteptare	Koneksi tertunda	Связь ещё не настроена
+306	The existing host still serves this page. These settings do not change hosting location or automatically transfer data to China.	Pagina rămâne la gazda existentă. Setările nu schimbă locația găzduirii și nu transferă automat date în China.	Halaman tetap di hosting semula. Pengaturan ini tidak mengubah lokasi hosting atau otomatis memindahkan data ke Tiongkok.	Страница остаётся на прежнем хостинге. Настройки не меняют его регион и не передают данные в Китай автоматически.
+307	Change this unit's demo password	Schimbă parola demo a unității	Ubah kata sandi demo unit ini	Изменить демопароль подразделения
+308	Incorrect current password	Parola curentă este incorectă	Kata sandi saat ini salah	Неверный текущий пароль
+309	New passwords do not match	Parolele noi nu coincid	Kata sandi baru tidak cocok	Новые пароли не совпадают
+310	New password must have at least 6 characters	Parola nouă trebuie să aibă cel puțin 6 caractere	Kata sandi baru minimal 6 karakter	Новый пароль должен содержать не менее 6 символов
+311	Unit demo password changed. Its knowledge-base entry uses the same new password.	Parola demo a unității a fost schimbată. Accesul la baza sa de cunoștințe folosește aceeași parolă nouă.	Kata sandi demo unit diubah. Akses basis pengetahuannya menggunakan kata sandi baru yang sama.	Демопароль подразделения изменён. Для входа в его базу знаний используется тот же новый пароль.
+312	Current password	Parolă curentă	Kata sandi saat ini	Текущий пароль
+313	New password (at least 6 characters)	Parolă nouă (minimum 6 caractere)	Kata sandi baru (minimal 6 karakter)	Новый пароль (не менее 6 символов)
+314	Confirm new password	Confirmă parola nouă	Konfirmasi kata sandi baru	Подтвердите новый пароль
+315	Change password	Schimbă parola	Ubah kata sandi	Изменить пароль
+316	This is not a production account system. Clearing browser data resets the local demo password.	Acesta nu este un sistem real de conturi. Ștergerea datelor browserului resetează parola demo locală.	Ini bukan sistem akun produksi. Menghapus data peramban mereset kata sandi demo lokal.	Это не рабочая система учётных записей. Очистка данных браузера сбрасывает локальный демопароль.
+317	Construction project profile	Prezentarea proiectului de construcție	Profil proyek konstruksi	Описание строительного проекта
+318	Research and software request	Cerere de cercetare și software	Permintaan riset dan perangkat lunak	Запрос на исследование и ПО
+319	Electricity trading plan	Plan de tranzacționare a energiei	Rencana perdagangan listrik	План торговли электроэнергией
+320	Monthly production report	Raport lunar de producție	Laporan produksi bulanan	Месячный производственный отчёт
+321	Manage knowledge-base materials	Gestionarea materialelor bazei de cunoștințe	Kelola materi basis pengetahuan	Управление материалами базы знаний
+322	Distribute unit notification	Distribuie notificarea unității	Distribusikan pemberitahuan unit	Разослать уведомление подразделения
+323	Construction milestone	Reper de construcție	Tonggak konstruksi	Этап строительства
+324	Workflow details and version history	Detalii flux și istoric versiuni	Detail alur dan riwayat versi	Детали процесса и история версий
+325	Process workflow	Procesează fluxul	Proses alur kerja	Обработать процесс
+326	 Connection settings	 Setări conexiune	 Pengaturan koneksi	 Настройки подключения
+327	Remove local catalogue entry	Elimină intrarea locală	Hapus entri katalog lokal	Удалить локальную запись каталога
+328	Collaboration feedback	Feedback de colaborare	Umpan balik kolaborasi	Обратная связь по сотрудничеству
+329	Unit workspace	Spațiul unității	Ruang kerja unit	Рабочее пространство подразделения
+330	Interface demo: local catalogues and forms only; no real file uploads or external orders.	Demo: doar cataloage și formulare locale; fără fișiere reale sau comenzi externe.	Demo: hanya katalog dan formulir lokal; tanpa unggahan berkas asli atau perintah eksternal.	Демо: только локальные каталоги и формы; без загрузки реальных файлов и внешних команд.
+331	Research area / market	Direcție de cercetare / piață	Bidang riset / pasar	Направление исследований / рынок
+332	Knowledge foundation	Fundament de cunoștințe	Fondasi pengetahuan	Основа знаний
+333	Runtime / target	Mediu de execuție / țintă	Lingkungan eksekusi / target	Среда выполнения / цель
+334	Latest program	Cel mai recent program	Program terbaru	Последняя программа
+335	Not submitted	Nedepus	Belum diajukan	Не подано
+336	No file entry	Fără intrare de fișier	Tidak ada entri berkas	Нет записи файла
+337	Planned trade	Tranzacție planificată	Perdagangan terencana	Планируемая сделка
+338	Workflow archived.	Flux arhivat.	Alur diarsipkan.	Процесс архивирован.
+339	The responsible unit handles this step. Return home to switch units in the demo.	Unitatea responsabilă gestionează această etapă. Reveniți la pagina principală pentru a schimba unitatea în demo.	Unit yang bertanggung jawab menangani tahap ini. Kembali ke beranda untuk mengganti unit dalam demo.	Этот этап обрабатывает ответственное подразделение. Вернитесь на главную, чтобы сменить подразделение в демо.
+340	Workflow and version history	Istoricul fluxului și versiunilor	Riwayat alur dan versi	История процесса и версий
+341	Remove “	Eliminați „	Hapus “	Удалить «
+342	” from the local demo catalogue? No real files are affected.	” din catalogul demo local? Fișierele reale nu sunt afectate.	” dari katalog demo lokal? Berkas asli tidak terpengaruh.	» из локального демокаталога? Реальные файлы не затрагиваются.
+343	Keep	Păstrează	Pertahankan	Оставить
+344	Local catalogue entry removed.	Intrarea locală a fost eliminată.	Entri katalog lokal dihapus.	Локальная запись каталога удалена.
+345	Confirm removal	Confirmă eliminarea	Konfirmasi penghapusan	Подтвердить удаление
+346	Collaboration progress / feedback	Progresul colaborării / feedback	Kemajuan kolaborasi / umpan balik	Ход сотрудничества / обратная связь
+347	Save feedback	Salvează feedbackul	Simpan umpan balik	Сохранить обратную связь
+348	Project name	Numele proiectului	Nama proyek	Название проекта
+349	Project company / plant	Companie de proiect / centrală	Perusahaan proyek / pembangkit	Проектная компания / станция
+350	Overseas country / region	Țară / regiune externă	Negara / wilayah luar negeri	Зарубежная страна / регион
+351	Investment / budget amount	Valoarea investiției / bugetului	Jumlah investasi / anggaran	Сумма инвестиций / бюджета
+352	Currency	Monedă	Mata uang	Валюта
+353	Project status	Starea proiectului	Status proyek	Статус проекта
+354	Under construction	În construcție	Dalam konstruksi	Строится
+355	Commissioning	În probe	Dalam komisioning	Пусконаладка
+356	In operation	În exploatare	Beroperasi	В эксплуатации
+357	Start date	Data începerii	Tanggal mulai	Дата начала
+358	Planned completion date	Data planificată a finalizării	Tanggal selesai yang direncanakan	Плановая дата завершения
+359	Construction profile / scale / objectives	Prezentare / amploare / obiective	Profil konstruksi / skala / sasaran	Описание строительства / масштаб / цели
+360	Retrofit objectives / plan / expected results	Obiective / plan / rezultate ale modernizării	Sasaran / rencana / hasil modernisasi	Цели / план / ожидаемый эффект модернизации
+361	Research project / software request name	Nume proiect de cercetare / cerere software	Nama proyek riset / permintaan perangkat lunak	Название научного проекта / запроса на ПО
+362	Requesting unit / overseas company	Unitate solicitantă / companie externă	Unit pemohon / perusahaan luar negeri	Подразделение-заявитель / зарубежная компания
+363	Country / overseas region	Țară / regiune externă	Negara / wilayah luar negeri	Страна / зарубежный регион
+364	Research area	Direcție de cercetare	Bidang riset	Направление исследований
+365	Assigned R&D centre	Centru de cercetare responsabil	Pusat litbang pelaksana	Ответственный центр НИОКР
+366	Target runtime	Mediu de execuție țintă	Lingkungan eksekusi target	Целевая среда выполнения
+367	Huawei Ascend computing	Resurse Huawei Ascend	Komputasi Huawei Ascend	Вычислительные ресурсы Huawei Ascend
+368	Monitoring server in China	Server de monitorizare din China	Server pemantauan di Tiongkok	Сервер мониторинга в Китае
+369	Overseas Linux server	Server Linux extern	Server Linux luar negeri	Зарубежный сервер Linux
+370	Overseas Windows server	Server Windows extern	Server Windows luar negeri	Зарубежный сервер Windows
+371	Base knowledge / regional rules / data fields	Cunoștințe de bază / reguli regionale / câmpuri de date	Pengetahuan dasar / aturan wilayah / kolom data	База знаний / региональные правила / поля данных
+372	Software requirements: functions, inputs, outputs, version changes and acceptance criteria	Cerințe software: funcții, intrări, ieșiri, modificări și criterii de acceptare	Kebutuhan perangkat lunak: fungsi, masukan, keluaran, perubahan versi, dan kriteria penerimaan	Требования к ПО: функции, входы, выходы, изменения версий и критерии приёмки
+373	Trading plan name	Numele planului de tranzacționare	Nama rencana perdagangan	Название торгового плана
+374	Trading entity	Entitate de tranzacționare	Entitas perdagangan	Участник торговли
+375	Country / region	Țară / regiune	Negara / wilayah	Страна / регион
+376	Market / trading platform	Piață / platformă de tranzacționare	Pasar / platform perdagangan	Рынок / торговая платформа
+377	Planned energy (MWh)	Energie planificată (MWh)	Energi terencana (MWh)	Плановая энергия (МВт·ч)
+378	Planned unit price (per MWh)	Preț unitar planificat (per MWh)	Harga satuan terencana (per MWh)	Плановая цена (за МВт·ч)
+379	Delivery date	Data livrării	Tanggal penyerahan	Дата поставки
+380	Trading strategy, constraints, risk checks and approval notes	Strategie, constrângeri, verificări de risc și note de aprobare	Strategi perdagangan, batasan, pemeriksaan risiko, dan catatan persetujuan	Торговая стратегия, ограничения, проверка рисков и пояснения для согласования
+381	Plant name (one report per plant per month)	Nume centrală (un raport pe centrală pe lună)	Nama pembangkit (satu laporan per pembangkit per bulan)	Название станции (один отчёт на станцию за месяц)
+382	Reporting month	Luna raportării	Bulan laporan	Отчётный месяц
+383	Installed capacity (MW)	Capacitate instalată (MW)	Kapasitas terpasang (MW)	Установленная мощность (МВт)
+384	Generation (MWh)	Producție (MWh)	Produksi (MWh)	Выработка (МВт·ч)
+385	Equivalent availability hours (h this month)	Ore echivalente de disponibilitate (h în această lună)	Jam ketersediaan ekuivalen (h bulan ini)	Эквивалентные часы готовности (ч за месяц)
+386	Total electricity revenue / settlement amount	Venit total din energie / sumă de decontare	Total pendapatan listrik / jumlah penyelesaian	Выручка за электроэнергию / сумма расчёта
+387	Settlement currency	Moneda de decontare	Mata uang penyelesaian	Валюта расчёта
+388	Production notes / abnormal events	Note de producție / evenimente anormale	Catatan produksi / kejadian abnormal	Производственные пояснения / нештатные события
+389	Availability = available hours ÷ monthly calendar hours; utilisation hours = generation ÷ capacity. Unit price is calculated from revenue and generation.	Disponibilitate = ore disponibile ÷ ore calendaristice lunare; ore de utilizare = producție ÷ capacitate. Prețul unitar rezultă din venit și producție.	Ketersediaan = jam tersedia ÷ jam kalender bulanan; jam pemanfaatan = produksi ÷ kapasitas. Harga satuan dihitung dari pendapatan dan produksi.	Готовность = часы готовности ÷ календарные часы месяца; часы использования = выработка ÷ мощность. Цена рассчитывается по выручке и выработке.
+390	Material title	Titlul materialului	Judul materi	Название материала
+391	Applicable country / region	Țară / regiune aplicabilă	Negara / wilayah berlaku	Страна / регион применения
+392	General	General	Umum	Общее
+393	Knowledge category	Categorie de cunoștințe	Kategori pengetahuan	Категория знаний
+394	Operating procedures	Proceduri de operare	Prosedur operasi	Эксплуатационные регламенты
+395	Equipment manuals	Manuale de echipamente	Manual peralatan	Руководства по оборудованию
+396	Regional electricity market rules	Reguli regionale ale pieței de energie	Aturan pasar listrik wilayah	Правила регионального рынка электроэнергии
+397	Research results	Rezultate de cercetare	Hasil riset	Результаты исследований
+398	Software documentation	Documentație software	Dokumentasi perangkat lunak	Документация ПО
+399	Construction materials	Documente de construcție	Dokumen konstruksi	Строительная документация
+400	Retrofit materials	Documente de modernizare	Dokumen modernisasi	Материалы модернизации
+401	Other	Altele	Lainnya	Другое
+402	Future storage location	Locație viitoare de stocare	Lokasi penyimpanan mendatang	Будущее место хранения
+403	Server disk in China	Disc de server în China	Disk server di Tiongkok	Серверный диск в Китае
+404	OBS object storage in China	Stocare de obiecte OBS în China	Penyimpanan objek OBS di Tiongkok	Объектное хранилище OBS в Китае
+405	Document file (filename only)	Fișier document (doar numele)	Berkas dokumen (nama saja)	Файл документа (только имя)
+406	Material summary / use cases	Rezumat / cazuri de utilizare	Ringkasan materi / skenario penggunaan	Аннотация материала / применение
+407	Shared library: grant access to other units (not applicable to private materials)	Bibliotecă comună: autorizați alte unități (nu se aplică materialelor private)	Pustaka bersama: beri unit lain akses (tidak berlaku untuk materi pribadi)	Общая библиотека: разрешить доступ другим подразделениям (не для личных материалов)
+408	Notification title	Titlul notificării	Judul pemberitahuan	Заголовок уведомления
+409	Collaboration deadline	Termen de colaborare	Tenggat kolaborasi	Срок выполнения совместных работ
+410	Notification content / collaboration requirements	Conținutul notificării / cerințe de colaborare	Isi pemberitahuan / kebutuhan kolaborasi	Текст уведомления / требования к сотрудничеству
+411	Distribute to these units	Distribuie acestor unități	Distribusikan ke unit berikut	Разослать следующим подразделениям
+412	Parent construction project	Proiect de construcție asociat	Proyek konstruksi terkait	Соответствующий строительный проект
+413	Milestone / node name	Numele reperului / nodului	Nama tonggak / node	Название этапа / узла
+414	Responsible person / unit	Persoană / unitate responsabilă	Penanggung jawab / unit	Ответственное лицо / подразделение
+415	Completion date	Data finalizării	Tanggal selesai	Дата завершения
+416	Predecessor dependencies	Dependențe precedente	Ketergantungan pendahulu	Предшествующие зависимости
+417	Status after processing:	Stare după procesare:	Status setelah diproses:	Статус после обработки:
+418	New software version number	Numărul noii versiuni software	Nomor versi perangkat lunak baru	Номер новой версии ПО
+419	Version changes / validation results	Modificări de versiune / rezultate de validare	Perubahan versi / hasil validasi	Изменения версии / результаты проверки
+420	Runtime / deployment results / receipt	Mediu / rezultate instalare / confirmare	Lingkungan eksekusi / hasil penerapan / tanda terima	Среда выполнения / результаты развёртывания / подтверждение
+421	Acceptance or review conclusion	Concluzia recepției sau verificării	Kesimpulan penerimaan atau peninjauan	Заключение приёмки или проверки
+422	Trade awaiting review	Tranzacție în așteptarea verificării	Perdagangan menunggu peninjauan	Сделка ожидает проверки
+423	Trade execution / receipt / settlement notes	Execuția tranzacției / confirmare / note de decontare	Pelaksanaan transaksi / tanda terima / catatan penyelesaian	Исполнение сделки / подтверждение / расчётные пояснения
+424	Comments / requested changes	Observații / modificări solicitate	Komentar / permintaan perubahan	Замечания / требуемые изменения
+425	Official knowledge-base / cloud-drive URL (HTTPS)	URL oficial bază de cunoștințe / disc cloud (HTTPS)	URL resmi basis pengetahuan / penyimpanan awan (HTTPS)	Официальный адрес базы знаний / облачного диска (HTTPS)
+426	Account name (use a demo name)	Numele contului (folosiți un nume demo)	Nama akun (gunakan nama demo)	Имя учётной записи (демонстрационное)
+427	Third-party password	Parolă pentru serviciul extern	Kata sandi pihak ketiga	Пароль стороннего сервиса
+428	Enter it on the official sign-in page	Introduceți-o pe pagina oficială de autentificare	Masukkan di halaman login resmi	Введите его на официальной странице входа
+429	This site neither receives nor stores IMA or Baidu Netdisk passwords.	Acest site nu primește și nu stochează parole IMA sau Baidu Netdisk.	Situs ini tidak menerima atau menyimpan kata sandi IMA atau Baidu Netdisk.	Сайт не получает и не хранит пароли IMA или Baidu Netdisk.
+430	Knowledge space	Spațiu de cunoștințe	Ruang pengetahuan	Пространство знаний
+431	Applicable region	Regiune aplicabilă	Wilayah berlaku	Регион применения
+432	Only connection entries are saved. Use official sign-in on the provider's page. API authorisation, synchronisation and storage in China will be integrated later.	Se salvează doar intrările de conexiune. Autentificați-vă pe pagina oficială a furnizorului. Autorizarea API, sincronizarea și stocarea în China vor fi integrate ulterior.	Hanya entri koneksi disimpan. Login di halaman resmi penyedia. Otorisasi API, sinkronisasi, dan penyimpanan di Tiongkok akan diintegrasikan nanti.	Сохраняются только записи подключений. Вход выполняется на официальной странице провайдера. API-авторизация, синхронизация и хранение в Китае будут подключены позже.
+433	Save demo record	Salvează înregistrarea demo	Simpan catatan demo	Сохранить демозапись
+434	Cancel	Anulează	Batal	Отмена
+435	No records yet	Încă nu există înregistrări	Belum ada catatan	Записей пока нет
+436	Local demo data ·	Date demo locale ·	Data demo lokal ·	Локальные демоданные ·
+437	reports	rapoarte	laporan	отчётов
+438	Generation / MWh	Producție / MWh	Produksi / MWh	Выработка / МВт·ч
+439	Equipment availability / %	Disponibilitatea echipamentelor / %	Ketersediaan peralatan / %	Готовность оборудования / %
+440	Equivalent utilisation / h	Utilizare echivalentă / h	Pemanfaatan ekuivalen / h	Эквивалентное использование / ч
+441	Unit electricity price / 	Preț unitar al energiei / 	Harga satuan listrik / 	Цена единицы электроэнергии / 
+442	Total electricity revenue / 	Venit total din energie / 	Total pendapatan listrik / 	Общая выручка за электроэнергию / 
+443	Aggregated from monthly reports	Agregat din rapoartele lunare	Diagregasi dari laporan bulanan	Сводка по месячным отчётам
+444	Awaiting plant reports	În așteptarea rapoartelor centralelor	Menunggu laporan pembangkit	Ожидаются отчёты станций
+445	Availability is capacity-weighted. Utilisation hours = generation ÷ capacity; unit price = revenue ÷ generation. Only reports for the same month and currency are summed; no currency conversion.	Disponibilitatea este ponderată cu capacitatea. Ore de utilizare = producție ÷ capacitate; preț unitar = venit ÷ producție. Se însumează doar aceeași lună și monedă, fără conversie valutară.	Ketersediaan dibobot kapasitas. Jam pemanfaatan = produksi ÷ kapasitas; harga satuan = pendapatan ÷ produksi. Hanya laporan dengan bulan dan mata uang sama dijumlahkan; tanpa konversi mata uang.	Готовность взвешена по мощности. Часы использования = выработка ÷ мощность; цена = выручка ÷ выработка. Суммируются только отчёты за один месяц в одной валюте; пересчёта валют нет.
+446	Construction network: arrows indicate predecessor dependencies	Rețea de construcție: săgețile indică dependențele precedente	Jaringan konstruksi: panah menunjukkan ketergantungan pendahulu	Сетевой график: стрелки показывают зависимости от предшествующих этапов
+447	; predecessors:	; predecesori:	; pendahulu:	; предшествующие узлы:
+448	None	Niciunul	Tidak ada	Нет
+449	Arrows show predecessor dependencies. Manage owners and statuses below; scroll horizontally for larger networks.	Săgețile indică dependențele precedente. Gestionați responsabilii și stările mai jos; derulați orizontal pentru rețele mari.	Panah menunjukkan ketergantungan pendahulu. Kelola penanggung jawab dan status di bawah; gulir mendatar untuk jaringan besar.	Стрелки показывают зависимости. Ответственные и статусы задаются ниже; большой график прокручивается по горизонтали.
+450	Huadian Power Patent Agent Library	Biblioteca de agenți pentru brevete energetice Huadian	Pustaka Agen Paten Listrik Huadian	Библиотека патентных агентов Huadian
+451	Agent modules	Module de agenți	Modul agen	Модули агентов
+452	22 patent / PCT documents available for linked search	22 de documente de brevet / PCT disponibile pentru căutare	22 dokumen paten / PCT tersedia untuk pencarian bertautan	22 патентных документа / PCT доступны для поиска по ссылкам
+453	Power invention patents and agent applications	Brevete energetice și aplicații de agenți	Paten penemuan listrik dan aplikasi agen	Энергетические изобретения и приложения агентов
+454	Search patent summaries and explore L1 data foundations, L2 operators, L3 scenario agents and L4 ecosystem capabilities. Request access to original PDFs; download agent software for Huawei Ascend 910B servers.	Căutați rezumate de brevete și explorați datele L1, operatorii L2, agenții L3 și ecosistemul L4. Solicitați acces la PDF-uri originale; descărcați agenți pentru servere Huawei Ascend 910B.	Cari ringkasan paten dan jelajahi fondasi data L1, operator L2, agen skenario L3, serta ekosistem L4. Ajukan akses PDF asli; unduh perangkat lunak agen untuk server Huawei Ascend 910B.	Ищите аннотации патентов и изучайте данные L1, операторы L2, сценарных агентов L3 и экосистему L4. Запрашивайте исходные PDF; загружайте агентов для серверов Huawei Ascend 910B.
+455	Search patents	Caută brevete	Cari paten	Поиск патентов
+456	Applications	Aplicații	Aplikasi	Приложения
+457	View architecture	Vezi arhitectura	Lihat arsitektur	Посмотреть архитектуру
+458	OPCOM market reference	Referință piață OPCOM	Referensi pasar OPCOM	Справочник рынка OPCOM
+459	Download 910B software	Descarcă software 910B	Unduh perangkat lunak 910B	Скачать ПО 910B
+460	Key summaries	Sinteze principale	Ringkasan utama	Основные выводы
+461	Documents – capabilities – agents – links	Documente – capabilități – agenți – legături	Dokumen – kemampuan – agen – tautan	Документы – возможности – агенты – ссылки
+462	Searchable	Disponibil pentru căutare	Dapat dicari	Доступно для поиска
+463	WeChat contact for authorisation	Contact WeChat pentru autorizare	Kontak WeChat untuk izin	Контакт WeChat для разрешения
+464	After submitting, copy the WeChat approval message to the administrator. Approved patent entries show download status.	După depunere, copiați mesajul WeChat pentru administrator. Brevetele aprobate afișează starea de descărcare.	Setelah mengajukan, salin pesan persetujuan WeChat untuk administrator. Entri paten yang disetujui menampilkan status unduhan.	После подачи скопируйте сообщение WeChat администратору. У согласованных патентов появится статус загрузки.
+465	Intelligent power applications	Aplicații energetice inteligente	Aplikasi listrik cerdas	Интеллектуальные энергетические приложения
+466	Configure PV forecasting, storage, trading, diagnosis and operations; generate execution plans and result explanations using the patent and agent libraries.	Configurați prognoza PV, stocarea, tranzacționarea, diagnosticul și operarea; generați planuri și explicații folosind bibliotecile de brevete și agenți.	Konfigurasikan prediksi PV, penyimpanan, perdagangan, diagnosis, dan operasi; buat rencana eksekusi dan penjelasan hasil menggunakan pustaka paten dan agen.	Настройка прогнозирования ФЭ, накопления, торговли, диагностики и эксплуатации; формирование планов и пояснений по библиотекам патентов и агентов.
+467	PV forecasting configuration	Configurarea prognozei PV	Konfigurasi prediksi PV	Настройка прогнозирования ФЭ
+468	Select data sources, cleaning, models, computing and algorithms to generate an executable forecast plan.	Selectați sursele, curățarea datelor, modelele, calculul și algoritmii pentru un plan executabil de prognoză.	Pilih sumber data, pembersihan, model, komputasi, dan algoritma untuk menghasilkan rencana prediksi yang dapat dijalankan.	Выберите источники, очистку данных, модели, вычисления и алгоритмы для исполнимого плана прогнозирования.
+469	Data source selection	Selectarea sursei de date	Pemilihan sumber data	Выбор источника данных
+470	Model selection	Selectarea modelului	Pemilihan model	Выбор модели
+471	Compute selection	Selectarea resurselor de calcul	Pemilihan komputasi	Выбор вычислительных ресурсов
+472	Algorithm selection	Selectarea algoritmului	Pemilihan algoritma	Выбор алгоритма
+473	Data cleaning workflow	Flux de curățare a datelor	Alur pembersihan data	Процесс очистки данных
+474	Automatic execution	Execuție automată	Eksekusi otomatis	Автоматическое выполнение
+475	Current configuration	Configurație curentă	Konfigurasi saat ini	Текущая конфигурация
+476	Generate execution plan	Generează planul de execuție	Buat rencana eksekusi	Сформировать план выполнения
+477	Patent capability architecture	Arhitectura capabilităților brevetelor	Arsitektur kemampuan paten	Архитектура патентных возможностей
+478	Click L1–L4 or the patent-source mapping area to navigate to the corresponding section.	Faceți clic pe L1–L4 sau pe maparea surselor de brevete pentru secțiunea corespunzătoare.	Klik L1–L4 atau area pemetaan sumber paten untuk menuju bagian terkait.	Нажмите L1–L4 или область источников патентов для перехода к соответствующему разделу.
+479	Romanian OPCOM electricity market reference	Referință pentru piața de energie OPCOM din România	Referensi pasar listrik OPCOM Rumania	Справочник румынского рынка электроэнергии OPCOM
+480	OPCOM sections provide a reference for comparing day-ahead, intraday, long-term contracts, green certificates, gas links, settlement and supervision with Chinese electricity markets. Original source:	Secțiunile OPCOM permit compararea piețelor pentru ziua următoare, intrazilnice, contractelor pe termen lung, certificatelor verzi, gazelor, decontării și supravegherii cu piețele chineze. Sursa originală:	Bagian OPCOM menjadi referensi perbandingan pasar sehari ke depan, intrahari, kontrak jangka panjang, sertifikat hijau, gas, penyelesaian, dan pengawasan dengan pasar listrik Tiongkok. Sumber asli:	Разделы OPCOM позволяют сравнить рынки на сутки вперёд, внутрисуточные, долгосрочные контракты, зелёные сертификаты, газ, расчёты и надзор с рынками Китая. Первоисточник:
+481	Official OPCOM website	Site-ul oficial OPCOM	Situs resmi OPCOM	Официальный сайт OPCOM
+482	. This site does not replace official real-time data.	. Acest site nu înlocuiește datele oficiale în timp real.	. Situs ini tidak menggantikan data resmi waktu nyata.	. Этот сайт не заменяет официальные данные реального времени.
+483	Mapping to this site's agent capabilities	Maparea la capabilitățile agenților acestui site	Pemetaan ke kemampuan agen situs ini	Связь с возможностями агентов сайта
+484	OPCOM provides examples of trading rules, data fields and cross-market links.	OPCOM oferă exemple de reguli, câmpuri de date și legături între piețe.	OPCOM menyediakan contoh aturan perdagangan, kolom data, dan keterkaitan antarpasar.	OPCOM предоставляет примеры торговых правил, полей данных и межрыночных связей.
+485	Implementable data flow	Flux de date implementabil	Alur data yang dapat diterapkan	Реализуемый поток данных
+486	1. Collect: trading results, rules, notices, participants, clearing and supervision reports.	1. Colectare: rezultate, reguli, anunțuri, participanți, rapoarte de compensare și supraveghere.	1. Kumpulkan: hasil perdagangan, aturan, pengumuman, peserta, kliring, dan laporan pengawasan.	1. Сбор: результаты торгов, правила, объявления, участники, отчёты о клиринге и надзоре.
+487	2. Standardise: markets, products, periods, prices, energy, capacity, status and source fields.	2. Standardizare: piețe, produse, perioade, prețuri, energie, capacitate, stare și surse.	2. Standardisasi: pasar, produk, periode, harga, energi, kapasitas, status, dan sumber.	2. Стандартизация: рынки, продукты, периоды, цены, энергия, мощность, статусы и источники.
+488	3. Store: market data, rules, abnormal events and audit logs.	3. Stocare: date de piață, reguli, evenimente anormale și jurnale de audit.	3. Simpan: data pasar, aturan, kejadian abnormal, dan log audit.	3. Хранение: рыночные данные, правила, нештатные события и журналы аудита.
+489	4. Invoke: clearing, forecasting, compliance and patent-search agents generate scenario-specific advice.	4. Utilizare: agenții de compensare, prognoză, conformitate și brevete generează recomandări pe scenarii.	4. Panggil: agen kliring, prediksi, kepatuhan, dan pencarian paten menghasilkan saran sesuai skenario.	4. Вызов: агенты клиринга, прогноза, комплаенса и поиска патентов формируют рекомендации по сценариям.
+490	View API rules	Vezi regulile API	Lihat aturan API	Просмотреть правила API
+491	Patent-derived agent modules	Module de agenți derivate din brevete	Modul agen turunan paten	Модули агентов на основе патентов
+492	Each agent links patent IDs and provides Ascend 910B Python downloads, source viewing and an on-site demo.	Fiecare agent asociază brevete și oferă descărcări Python Ascend 910B, cod sursă și demonstrație pe site.	Setiap agen menautkan ID paten serta menyediakan unduhan Python Ascend 910B, tampilan kode sumber, dan demo di situs.	Каждый агент связан с номерами патентов и предлагает Python для Ascend 910B, просмотр кода и демо на сайте.
+493	Run agent	Rulează agentul	Jalankan agen	Запустить агента
+494	Download program	Descarcă programul	Unduh program	Скачать программу
+495	Edit source	Editează sursa	Edit kode sumber	Изменить исходный код
+496	Selected patent request	Brevet solicitat	Paten yang diajukan	Запрашиваемый патент
+497	Select Request access in the patent list below first	Selectați mai întâi Solicită acces în lista de brevete	Pilih Minta akses pada daftar paten di bawah dahulu	Сначала выберите «Запросить доступ» в списке патентов
+498	Name	Nume	Nama	Имя
+499	Applicant name	Numele solicitantului	Nama pemohon	Имя заявителя
+500	Organisation	Organizație	Organisasi	Организация
+501	Organisation / department	Organizație / departament	Organisasi / departemen	Организация / отдел
+502	Email	E-mail	Email	Электронная почта
+503	Email for authorisation	E-mail pentru autorizare	Email untuk otorisasi	Почта для разрешения доступа
+504	Administrator WeChat	WeChat administrator	WeChat administrator	WeChat администратора
+505	Purpose of access	Scopul accesului	Tujuan akses	Цель доступа
+506	E.g. project application, technical research, patent families or agent demo	Ex.: cerere de proiect, cercetare tehnică, familii de brevete sau demo de agent	Misalnya pengajuan proyek, riset teknis, keluarga paten, atau demo agen	Например: заявка проекта, техническое исследование, патентные семейства или демо агента
+507	WeChat approval message	Mesaj WeChat de aprobare	Pesan persetujuan WeChat	Сообщение для согласования в WeChat
+508	Generated after selecting a patent and completing the form.	Generat după selectarea brevetului și completarea formularului.	Dibuat setelah memilih paten dan mengisi formulir.	Формируется после выбора патента и заполнения формы.
+509	Submit request	Depune cererea	Ajukan permintaan	Подать заявку
+510	Copy WeChat message	Copiază mesajul WeChat	Salin pesan WeChat	Скопировать сообщение WeChat
+511	Copied	Copiat	Disalin	Скопировано
+512	This page generates a copyable WeChat message. Approval buttons in WeChat and automatic status updates require a WeCom, official-account or mini-program API.	Pagina generează un mesaj WeChat de copiat. Butoanele de aprobare în WeChat și actualizările automate necesită API WeCom, cont oficial sau mini-program.	Halaman membuat pesan WeChat yang dapat disalin. Tombol persetujuan di WeChat dan pembaruan otomatis memerlukan API WeCom, akun resmi, atau program mini.	Страница создаёт сообщение для копирования в WeChat. Кнопки согласования и автоматическое обновление требуют API WeCom, официального аккаунта или мини-программы.
+513	Administrator approval panel	Panou de aprobare al administratorului	Panel persetujuan administrator	Панель согласования администратора
+514	After receiving the WeChat message, the administrator can approve or reject requests here. Approval enables the displayed download state.	După primirea mesajului WeChat, administratorul poate aproba sau respinge cereri aici. Aprobarea activează starea de descărcare afișată.	Setelah menerima pesan WeChat, administrator dapat menyetujui atau menolak permintaan di sini. Persetujuan mengaktifkan status unduhan.	Получив сообщение WeChat, администратор может одобрить или отклонить заявку здесь. После одобрения отображается доступ к загрузке.
+515	No requests yet. Select a patent and submit a request first.	Nicio cerere încă. Selectați un brevet și depuneți o cerere.	Belum ada permintaan. Pilih paten dan ajukan permintaan dahulu.	Заявок пока нет. Сначала выберите патент и подайте заявку.
+516	Approved	Aprobat	Disetujui	Одобрено
+517	Rejected	Respins	Ditolak	Отклонено
+518	Pending review	În așteptarea verificării	Menunggu peninjauan	Ожидает рассмотрения
+519	Approve	Aprobă	Setujui	Одобрить
+520	Reject	Respinge	Tolak	Отклонить
+521	Approved: return to the patent list and download the original PDF.	Aprobat: reveniți la lista de brevete și descărcați PDF-ul original.	Disetujui: kembali ke daftar paten dan unduh PDF asli.	Одобрено: вернитесь к списку патентов и скачайте исходный PDF.
+522	Ascend 910B execution panel	Panou de execuție Ascend 910B	Panel eksekusi Ascend 910B	Панель запуска Ascend 910B
+523	Buttons generate commands and summaries. Run the downloaded Python program on a server with CANN, MindSpore Ascend and 910B drivers installed.	Butoanele generează comenzi și rezumate. Rulați programul Python descărcat pe un server cu CANN, MindSpore Ascend și drivere 910B.	Tombol menghasilkan perintah dan ringkasan. Jalankan program Python yang diunduh pada server dengan CANN, MindSpore Ascend, dan driver 910B.	Кнопки создают команды и сводки. Загруженную Python-программу запускайте на сервере с CANN, MindSpore Ascend и драйверами 910B.
+524	Run an agent above to display its 910B command, input patents and output summary here.	Rulați un agent de mai sus pentru a afișa aici comanda 910B, brevetele de intrare și rezumatul rezultatelor.	Jalankan agen di atas untuk menampilkan perintah 910B, paten masukan, dan ringkasan keluaran di sini.	Запустите агента выше, чтобы увидеть здесь команду 910B, входные патенты и сводку результатов.
+525	Request original patents and agent access	Solicită acces la brevete originale și agenți	Minta akses paten asli dan agen	Запрос доступа к оригиналам патентов и агентам
+526	Visitors can browse summaries. Request administrator approval for the 22 patent/PCT originals or full agent capabilities.	Vizitatorii pot consulta rezumate. Solicitați aprobarea administratorului pentru cele 22 de originale de brevet/PCT sau capabilitățile complete ale agenților.	Pengunjung dapat membaca ringkasan. Minta persetujuan administrator untuk 22 dokumen paten/PCT asli atau kemampuan agen lengkap.	Посетители могут читать аннотации. Для 22 оригиналов патентов/PCT или полных возможностей агентов требуется заявка администратору.
+527	Patent search and key ideas	Căutare brevete și idei principale	Pencarian paten dan gagasan utama	Поиск патентов и основные идеи
+528	E.g. agents, solar PV, clearing, coal consumption, PCT, dispatch	Ex.: agenți, fotovoltaic, compensare, consum de cărbune, PCT, dispecerizare	Misalnya agen, PV, kliring, konsumsi batu bara, PCT, dispatch	Например: агенты, ФЭ, клиринг, расход угля, PCT, диспетчеризация
+529	Currently showing	Se afișează	Ditampilkan saat ini	Сейчас показано
+530	documents	documente	dokumen	документов
+531	Method and apparatus for constructing a digital power system using multifunctional agents	Metodă și aparat pentru construirea unui sistem energetic digital cu agenți multifuncționali	Metode dan perangkat pembangunan sistem tenaga digital menggunakan agen multifungsi	Способ и устройство построения цифровой энергосистемы на основе многофункциональных агентов
+532	Digital power systems and agents	Sisteme energetice digitale și agenți	Sistem tenaga digital dan agen	Цифровые энергосистемы и агенты
+533	Connect data collection, feature extraction, operator packaging, scenario-agent generation and collaborative validation in a multifunctional-agent power system.	Conectați colectarea datelor, extragerea caracteristicilor, împachetarea operatorilor, generarea agenților și validarea colaborativă într-un sistem energetic digital.	Hubungkan pengumpulan data, ekstraksi fitur, pengemasan operator, pembuatan agen skenario, dan validasi kolaboratif dalam sistem tenaga berbasis agen multifungsi.	Объединение сбора данных, выделения признаков, упаковки операторов, создания сценарных агентов и совместной проверки в энергосистеме многофункциональных агентов.
+534	Multifunctional agent orchestration	Orchestrarea agenților multifuncționali	Orkestrasi agen multifungsi	Оркестрация многофункциональных агентов
+535	Agent	Agent	Agen	Агент
+536	Digital power system	Sistem energetic digital	Sistem tenaga digital	Цифровая энергосистема
+537	Operator library	Bibliotecă de operatori	Pustaka operator	Библиотека операторов
+538	Scenario construction	Construirea scenariilor	Pembangunan skenario	Построение сценариев
+539	Method and related apparatus for constructing a digital power system	Metodă și aparat asociat pentru construirea unui sistem energetic digital	Metode dan perangkat terkait untuk membangun sistem tenaga digital	Способ построения цифровой энергосистемы и соответствующее устройство
+540	Map power-system objects, workflows and operating data into a common foundation for forecasting, dispatch, control and agents.	Mapați obiectele, fluxurile și datele de operare într-o bază comună pentru prognoză, dispecerizare, control și agenți.	Petakan objek, alur kerja, dan data operasi sistem tenaga ke fondasi bersama untuk prediksi, dispatch, kontrol, dan agen.	Цифровое отображение объектов, процессов и рабочих данных энергосистемы в общей основе для прогнозов, диспетчеризации, управления и агентов.
+541	Digital power-system modelling agent	Agent de modelare a sistemului energetic digital	Agen pemodelan sistem tenaga digital	Агент моделирования цифровой энергосистемы
+542	Data foundation	Fundament de date	Fondasi data	Основа данных
+543	System modelling	Modelarea sistemelor	Pemodelan sistem	Моделирование системы
+544	Object relationships	Relații între obiecte	Relasi objek	Связи объектов
+545	Coordinating multiple production factors	Coordonarea factorilor de producție	Koordinasi berbagai faktor produksi	Координация нескольких производственных факторов
+546	Collaborative optimisation and integrated modelling	Optimizare colaborativă și modelare integrată	Optimasi kolaboratif dan pemodelan terpadu	Совместная оптимизация и комплексное моделирование
+547	Coordinate large units in small grids, generation–grid–load–storage, units, coal consumption and markets for cross-entity optimisation.	Coordonați grupuri mari în rețele mici, producție–rețea–consum–stocare, grupuri, consum de cărbune și piețe pentru optimizare comună.	Koordinasikan unit besar di jaringan kecil, pembangkitan–jaringan–beban–penyimpanan, unit, konsumsi batu bara, dan pasar untuk optimasi lintas entitas.	Координация крупных блоков в малых сетях, генерации–сети–нагрузки–накопления, блоков, расхода угля и рынков для межсубъектной оптимизации.
+548	Multi-factor coordination agent	Agent de coordonare multifactorială	Agen koordinasi multifaktor	Агент координации нескольких факторов
+549	Collaborative optimisation	Optimizare colaborativă	Optimasi kolaboratif	Совместная оптимизация
+550	Generation–grid–load–storage	Producție–rețea–consum–stocare	Pembangkitan–jaringan–beban–penyimpanan	Генерация–сеть–нагрузка–накопление
+551	Multiple factors	Factori multipli	Multifaktor	Несколько факторов
+552	Wind turbine siting	Amplasarea turbinelor eoliene	Penempatan turbin angin	Размещение ветротурбин
+553	Renewable forecasting and control	Prognoza și controlul regenerabilelor	Prediksi dan kontrol energi terbarukan	Прогнозирование и управление ВИЭ
+554	Use turbine locations, wind speed and direction, output and historical data to assess sites and improve generation efficiency.	Folosiți amplasamentele, viteza și direcția vântului, producția și istoricul pentru evaluarea siturilor și eficiență.	Gunakan lokasi turbin, kecepatan dan arah angin, keluaran, serta data historis untuk menilai lokasi dan meningkatkan efisiensi.	Оценка площадок и повышение эффективности по расположению турбин, скорости и направлению ветра, мощности и историческим данным.
+555	Wind siting assessment agent	Agent de evaluare a amplasamentelor eoliene	Agen penilaian lokasi angin	Агент оценки размещения ветротурбин
+556	Location	Amplasament	Lokasi	Расположение
+557	Resource assessment	Evaluarea resurselor	Penilaian sumber daya	Оценка ресурсов
+558	PV active and reactive power	Putere activă și reactivă PV	Daya aktif dan reaktif PV	Активная и реактивная мощность ФЭ
+559	Use irradiance, weather, active/reactive power and temperature for PV control and evaluation, improving grid integration and voltage support.	Folosiți iradierea, vremea, puterea activă/reactivă și temperatura pentru control PV, integrare în rețea și susținerea tensiunii.	Gunakan radiasi, cuaca, daya aktif/reaktif, dan suhu untuk kontrol serta evaluasi PV, meningkatkan integrasi jaringan dan dukungan tegangan.	Управление и оценка ФЭ по облучённости, погоде, активной/реактивной мощности и температуре для интеграции в сеть и поддержки напряжения.
+560	PV active/reactive power control agent	Agent de control al puterii active/reactive PV	Agen kontrol daya aktif/reaktif PV	Агент управления активной/реактивной мощностью ФЭ
+561	Active power	Putere activă	Daya aktif	Активная мощность
+562	Reactive power	Putere reactivă	Daya reaktif	Реактивная мощность
+563	Grid integration control	Controlul integrării în rețea	Kontrol integrasi jaringan	Управление подключением к сети
+564	Frequent thermal-power peak regulation	Reglaj frecvent al vârfurilor în termocentrale	Pengaturan puncak sering pada pembangkit termal	Частое регулирование пиков тепловой генерации
+565	Coal power, coal quality and energy modelling	Modelarea energiei pe cărbune, calității și consumului	Pemodelan listrik batu bara, mutu batu bara, dan energi	Моделирование угольной генерации, качества угля и энергопотребления
+566	Model operating states, life consumption, safety and economics of frequent thermal peak regulation for flexible dispatch.	Modelați starea, uzura, siguranța și economia reglajului termic frecvent pentru dispecerizare flexibilă.	Modelkan kondisi operasi, konsumsi umur, keselamatan, dan keekonomian pengaturan puncak termal untuk dispatch fleksibel.	Моделирование состояния, износа ресурса, безопасности и экономики частого регулирования тепловых блоков для гибкой диспетчеризации.
+567	Thermal peak-regulation assessment agent	Agent de evaluare a reglajului termic	Agen penilaian pengaturan puncak termal	Агент оценки пикового регулирования ТЭС
+568	Thermal power	Energie termoelectrică	Tenaga termal	Тепловая энергетика
+569	Peak regulation	Reglarea vârfurilor	Pengaturan puncak	Регулирование пиков
+570	Service life	Durată de viață	Umur layanan	Срок службы
+571	Safety	Siguranță	Keselamatan	Безопасность
+572	Power grid structure	Structura rețelei electrice	Struktur jaringan listrik	Структура электросети
+573	Grid dispatch, clearing and coordinated control	Dispecerizare, compensare și control coordonat	Dispatch jaringan, kliring, dan kontrol terkoordinasi	Диспетчеризация сети, клиринг и согласованное управление
+574	Build grid structures and partitions from topology, line parameters, loads and operating states for spatial dispatch control.	Construiți structuri și zone din topologie, parametrii liniilor, sarcini și stări pentru control spațial.	Bangun struktur dan partisi jaringan dari topologi, parameter saluran, beban, dan kondisi operasi untuk kontrol dispatch spasial.	Построение структуры и районов сети по топологии, параметрам линий, нагрузкам и состояниям для пространственного диспетчерского управления.
+575	Grid-structure modelling agent	Agent de modelare a rețelei	Agen pemodelan struktur jaringan	Агент моделирования структуры сети
+576	Grid topology	Topologia rețelei	Topologi jaringan	Топология сети
+577	Grid structure	Structura rețelei	Struktur jaringan	Структура сети
+578	Operating state	Stare de funcționare	Kondisi operasi	Рабочее состояние
+579	Electricity market clearing	Închiderea pieței de energie	Kliring pasar listrik	Клиринг рынка электроэнергии
+580	Use prices, trades, clearing results and rules to generate clearing plans, constraint checks and risk alerts.	Folosiți prețuri, tranzacții, rezultate și reguli pentru planuri de închidere, verificarea constrângerilor și alerte de risc.	Gunakan harga, transaksi, hasil kliring, dan aturan untuk membuat rencana kliring, pemeriksaan batasan, dan peringatan risiko.	Формирование планов клиринга, проверок ограничений и предупреждений по ценам, сделкам, результатам и правилам рынка.
+581	Trading clearing agent	Agent de închidere a tranzacțiilor	Agen kliring perdagangan	Агент торгового клиринга
+582	Market trading	Tranzacționare pe piață	Perdagangan pasar	Рыночная торговля
+583	Clearing	Închiderea pieței	Kliring	Клиринг
+584	Constraint validation	Validarea constrângerilor	Validasi batasan	Проверка ограничений
+585	Large units in small grids	Grupuri mari în rețele mici	Unit besar di jaringan kecil	Крупные блоки в малых сетях
+586	Identify stability, frequency, power-flow and coordination risks for large units in weak or small grids; recommend multidimensional optimisation.	Identificați riscurile de stabilitate, frecvență, flux și coordonare pentru grupuri mari în rețele slabe sau mici; recomandați optimizări.	Identifikasi risiko stabilitas, frekuensi, aliran daya, dan koordinasi unit besar pada jaringan lemah atau kecil; sarankan optimasi multidimensi.	Выявление рисков устойчивости, частоты, потокораспределения и координации крупных блоков в слабых или малых сетях с рекомендациями по оптимизации.
+587	Large-unit/small-grid coordination agent	Agent de coordonare grup mare/rețea mică	Agen koordinasi unit besar/jaringan kecil	Агент координации крупных блоков и малых сетей
+588	Stability	Stabilitate	Stabilitas	Устойчивость
+589	Coordinated control	Control coordonat	Kontrol terkoordinasi	Согласованное управление
+590	Technical parameter design method for coal–power linkage	Metodă de proiectare a parametrilor tehnici pentru legătura cărbune–energie	Metode desain parameter teknis keterkaitan batu bara–listrik	Способ проектирования технических параметров связи угля и электроэнергии
+591	Jointly model coal quality, boilers, units, environmental and economic parameters for coupled coal–power operation.	Modelați împreună calitatea cărbunelui, cazanele, grupurile și parametrii ecologici și economici pentru operare cuplată.	Modelkan mutu batu bara, boiler, unit, parameter lingkungan, dan ekonomi secara bersama untuk operasi terpadu batu bara–listrik.	Совместное моделирование качества угля, котлов, блоков, экологических и экономических параметров для связанной работы угольной генерации.
+592	Coal–power parameter agent	Agent de parametri cărbune–energie	Agen parameter batu bara–listrik	Агент параметров связи угля и электроэнергии
+593	Coal–power linkage	Legătură cărbune–energie	Keterkaitan batu bara–listrik	Связь угля и электроэнергии
+594	Technical parameters	Parametri tehnici	Parameter teknis	Технические параметры
+595	Unit optimisation	Optimizarea grupurilor	Optimasi unit	Оптимизация энергоблоков
+596	Grid and plant dispatch control method for energy saving, emission reduction, stability and safety	Metodă de control al rețelei și centralelor pentru economisire, reducerea emisiilor, stabilitate și siguranță	Metode kontrol dispatch jaringan dan pembangkit untuk hemat energi, pengurangan emisi, stabilitas, dan keselamatan	Способ диспетчерского управления сетью и станциями с учётом энергосбережения, снижения выбросов, устойчивости и безопасности
+597	Generate dispatch strategies balancing energy efficiency, emissions, safety and plant response; validate safety and low-carbon objectives.	Generați strategii echilibrând eficiența, emisiile, siguranța și răspunsul centralelor; validați obiectivele de siguranță și carbon redus.	Buat strategi dispatch yang menyeimbangkan efisiensi, emisi, keselamatan, dan respons pembangkit; validasi sasaran keselamatan dan rendah karbon.	Формирование диспетчерских стратегий с балансом эффективности, выбросов, безопасности и отклика станций; проверка безопасности и низкоуглеродных целей.
+598	Energy-efficient safe dispatch agent	Agent de dispecerizare sigură și eficientă	Agen dispatch aman dan hemat energi	Агент безопасной энергосберегающей диспетчеризации
+599	Energy saving and emission reduction	Economisire de energie și reducerea emisiilor	Penghematan energi dan pengurangan emisi	Энергосбережение и снижение выбросов
+600	Stability and safety	Stabilitate și siguranță	Stabilitas dan keselamatan	Устойчивость и безопасность
+601	Power plant heat-rate and coal-consumption modelling method	Metodă de modelare a consumului termic și de cărbune al centralelor	Metode pemodelan konsumsi panas dan batu bara pembangkit	Способ моделирования и оценки расхода тепла и угля электростанции
+602	Model heat and coal consumption against operating conditions to diagnose efficiency, detect anomalies and recommend improvements.	Modelați consumul termic și de cărbune în funcție de regim pentru diagnosticarea eficienței, anomaliilor și îmbunătățiri.	Modelkan konsumsi panas dan batu bara berdasarkan kondisi operasi untuk diagnosis efisiensi, deteksi anomali, dan saran perbaikan.	Моделирование расхода тепла и угля по режимам для диагностики эффективности, выявления аномалий и рекомендаций по улучшению.
+603	Heat and coal consumption assessment agent	Agent de evaluare a consumului termic și de cărbune	Agen penilaian konsumsi panas dan batu bara	Агент оценки расхода тепла и угля
+604	Heat consumption	Consum termic	Konsumsi panas	Расход тепла
+605	Coal consumption	Consum de cărbune	Konsumsi batu bara	Расход угля
+606	Energy efficiency assessment	Evaluarea eficienței energetice	Penilaian efisiensi energi	Оценка энергоэффективности
+607	Coordinated control method and apparatus for a grid and associated plants	Metodă și aparat de control coordonat al rețelei și centralelor asociate	Metode dan perangkat kontrol terkoordinasi jaringan dan pembangkit terkait	Способ и устройство согласованного управления сетью и связанными электростанциями
+608	Combine grid constraints and plant response for coordinated control, plan correction and safety validation.	Combinați constrângerile rețelei și răspunsul centralelor pentru control coordonat, corectarea planurilor și validarea siguranței.	Gabungkan batasan jaringan dan respons pembangkit untuk kontrol terkoordinasi, koreksi rencana, dan validasi keselamatan.	Объединение ограничений сети и отклика станций для согласованного управления, корректировки планов и проверки безопасности.
+609	Grid–plant coordination agent	Agent de coordonare rețea–centrală	Agen koordinasi jaringan–pembangkit	Агент координации сети и станций
+610	Grid–plant coordination	Coordonare rețea–centrală	Koordinasi jaringan–pembangkit	Координация сети и станций
+611	Control strategy	Strategie de control	Strategi kontrol	Стратегия управления
+612	Safety validation	Validarea siguranței	Validasi keselamatan	Проверка безопасности
+613	Generation dispatch method and related apparatus	Metodă de dispecerizare a producției și aparat asociat	Metode dispatch pembangkitan dan perangkat terkait	Способ диспетчеризации генерации и соответствующее устройство
+614	Generate dispatch plans from loads, units, constraints and forecasts, supporting plan correction, control validation and execution advice.	Generați planuri din sarcini, grupuri, constrângeri și prognoze, cu corectare, validare și recomandări de execuție.	Buat rencana dispatch dari beban, unit, batasan, dan prediksi, dengan koreksi rencana, validasi kontrol, dan saran pelaksanaan.	Формирование планов диспетчеризации по нагрузкам, блокам, ограничениям и прогнозам с корректировкой, проверкой управления и рекомендациями по исполнению.
+615	Generation dispatch agent	Agent de dispecerizare a producției	Agen dispatch pembangkitan	Агент диспетчеризации генерации
+616	Generation dispatch	Dispecerizarea producției	Dispatch pembangkitan	Диспетчеризация генерации
+617	Plan correction	Corectarea planului	Koreksi rencana	Корректировка плана
+618	Load forecasting	Prognoza sarcinii	Prediksi beban	Прогноз нагрузки
+619	Power generation forecasting method and apparatus	Metodă și aparat de prognoză a puterii generate	Metode dan perangkat prediksi daya pembangkitan	Способ и устройство прогнозирования мощности генерации
+620	Forecast power from historical output, weather and equipment states for dispatch plans, output assessment and risk alerts.	Prognozați puterea din istoric, vreme și starea echipamentelor pentru planificare, evaluare și alerte de risc.	Prediksi daya dari keluaran historis, cuaca, dan kondisi peralatan untuk rencana dispatch, penilaian keluaran, dan peringatan risiko.	Прогноз мощности по истории выработки, погоде и состоянию оборудования для диспетчерских планов, оценки мощности и предупреждения рисков.
+621	Power forecasting agent	Agent de prognoză a puterii	Agen prediksi daya	Агент прогнозирования мощности
+622	Power forecasting	Prognoza puterii	Prediksi daya	Прогнозирование мощности
+623	Weather data	Date meteorologice	Data cuaca	Метеоданные
+624	Dispatch inputs	Intrări pentru dispecerizare	Masukan dispatch	Входные данные диспетчеризации
+625	Short-term PV power forecasting method and apparatus	Metodă și aparat de prognoză PV pe termen scurt	Metode dan perangkat prediksi daya PV jangka pendek	Способ и устройство краткосрочного прогнозирования мощности ФЭ
+626	Combine weather, irradiance, panel state and historical output for short-term PV forecasts supporting day-ahead, intraday and real-time dispatch.	Combinați vremea, iradierea, starea panourilor și istoricul pentru prognoze PV pe termen scurt și dispecerizare zilnică, intrazilnică și în timp real.	Gabungkan cuaca, radiasi, kondisi panel, dan keluaran historis untuk prediksi PV jangka pendek yang mendukung dispatch sehari ke depan, intrahari, dan waktu nyata.	Объединение погоды, облучённости, состояния панелей и истории мощности для краткосрочного прогноза ФЭ и диспетчеризации на сутки вперёд, внутри суток и в реальном времени.
+627	Short-term PV forecasting agent	Agent de prognoză PV pe termen scurt	Agen prediksi PV jangka pendek	Агент краткосрочного прогнозирования ФЭ
+628	PV forecasting	Prognoză PV	Prediksi PV	Прогнозирование ФЭ
+629	Short-term forecasting	Prognoză pe termen scurt	Prediksi jangka pendek	Краткосрочное прогнозирование
+630	Irradiance	Iradiere	Iradiasi	Облучённость
+631	Method and apparatus for determining coal quality from coal parameters	Metodă și aparat pentru determinarea calității cărbunelui din parametri	Metode dan perangkat penentuan mutu batu bara dari parameternya	Способ и устройство определения качества угля по его параметрам
+632	Identify coal grades and combustion suitability from quality parameters for incoming acceptance, blending and combustion optimisation.	Identificați clasele și adecvarea cărbunelui din parametri pentru recepție, amestecare și optimizarea arderii.	Identifikasi kelas batu bara dan kesesuaian pembakaran dari parameter mutu untuk penerimaan, pencampuran, dan optimasi pembakaran.	Определение класса угля и пригодности к сжиганию по качественным параметрам для входной приёмки, смешения и оптимизации горения.
+633	Coal-quality identification agent	Agent de identificare a calității cărbunelui	Agen identifikasi mutu batu bara	Агент определения качества угля
+634	Coal-quality parameters	Parametri de calitate a cărbunelui	Parameter mutu batu bara	Параметры качества угля
+635	Coal quality	Calitatea cărbunelui	Mutu batu bara	Качество угля
+636	Blending optimisation	Optimizarea amestecului	Optimasi pencampuran	Оптимизация смешения
+637	Add data cleaning, feature engineering, model correction and forecast evaluation for power generation.	Adăugați curățarea datelor, construirea caracteristicilor, corectarea modelului și evaluarea prognozei de putere.	Tambahkan pembersihan data, rekayasa fitur, koreksi model, dan evaluasi prediksi daya.	Дополнение прогноза мощности очисткой данных, формированием признаков, коррекцией модели и оценкой результатов.
+638	Power forecast correction agent	Agent de corectare a prognozei de putere	Agen koreksi prediksi daya	Агент коррекции прогноза мощности
+639	Model correction	Corectarea modelului	Koreksi model	Коррекция модели
+640	Data cleaning	Curățarea datelor	Pembersihan data	Очистка данных
+641	Method, apparatus and equipment for determining boiler coal parameters	Metodă, aparat și echipament pentru determinarea parametrilor cărbunelui din cazane	Metode, perangkat, dan peralatan penentuan parameter batu bara boiler	Способ, устройство и оборудование для определения параметров угля котла
+642	Determine boiler coal parameters using boiler state, coal quality, combustion efficiency and emissions to optimise operation.	Determinați parametrii cărbunelui folosind starea cazanului, calitatea, eficiența arderii și emisiile pentru optimizarea operării.	Tentukan parameter batu bara boiler menggunakan kondisi boiler, mutu batu bara, efisiensi pembakaran, dan emisi untuk optimasi operasi.	Определение параметров угля по состоянию котла, качеству угля, эффективности горения и выбросам для оптимизации эксплуатации.
+643	Boiler coal-parameter optimisation agent	Agent de optimizare a parametrilor cărbunelui din cazane	Agen optimasi parameter batu bara boiler	Агент оптимизации параметров угля котла
+644	Boiler	Cazan	Boiler	Котёл
+645	Coal parameters	Parametri ai cărbunelui	Parameter batu bara	Параметры угля
+646	Combustion optimisation	Optimizarea arderii	Optimasi pembakaran	Оптимизация горения
+647	PCT and international applications	PCT și cereri internaționale	PCT dan permohonan internasional	PCT и международные заявки
+648	PCT/European-stage specifications covering digital power systems, agent construction and international patent families.	Descrieri PCT/etapa europeană pentru sisteme energetice digitale, agenți și familii internaționale de brevete.	Spesifikasi PCT/tahap Eropa untuk sistem tenaga digital, pembangunan agen, dan keluarga paten internasional.	Описания PCT/европейской стадии по цифровым энергосистемам, созданию агентов и международным патентным семействам.
+649	International patent-family mapping agent	Agent de mapare a familiilor internaționale de brevete	Agen pemetaan keluarga paten internasional	Агент картирования международных патентных семейств
+650	International application	Cerere internațională	Permohonan internasional	Международная заявка
+651	International publications showing overseas versions, patent-family relationships and protection routes.	Publicații internaționale cu versiuni externe, relații între familii de brevete și căi de protecție.	Publikasi internasional yang menunjukkan versi luar negeri, hubungan keluarga paten, dan jalur perlindungan.	Международные публикации, показывающие зарубежные версии, связи патентных семейств и пути защиты.
+652	International publication analysis agent	Agent de analiză a publicațiilor internaționale	Agen analisis publikasi internasional	Агент анализа международных публикаций
+653	International publication	Publicare internațională	Publikasi internasional	Международная публикация
+654	Patent family	Familie de brevete	Keluarga paten	Патентное семейство
+655	EPO-filed specifications supporting overseas application status, technical mapping and claim comparison.	Descrieri depuse la EPO pentru starea cererilor externe, maparea tehnică și compararea revendicărilor.	Spesifikasi pengajuan EPO untuk status permohonan luar negeri, pemetaan teknis, dan perbandingan klaim.	Описания, поданные в EPO, для статуса зарубежных заявок, технического сопоставления и сравнения формул изобретений.
+656	EPO text comparison agent	Agent de comparare a textelor EPO	Agen perbandingan teks EPO	Агент сравнения текстов EPO
+657	Specification	Descriere	Spesifikasi	Описание изобретения
+658	Claim comparison	Compararea revendicărilor	Perbandingan klaim	Сравнение формул изобретений
+659	Patent mining agent	Agent de explorare a brevetelor	Agen eksplorasi paten	Агент поиска патентных решений
+660	Search and summarise 22 PDFs, extract claim leads and map protection scope.	Căutați și sintetizați 22 de PDF-uri, extrageți indicii de revendicări și mapați protecția.	Cari dan rangkum 22 PDF, ekstrak petunjuk klaim, dan petakan cakupan perlindungan.	Поиск и обобщение 22 PDF, выделение признаков формулы и картирование объёма охраны.
+661	Run semantic patent search, key-idea clustering, claim extraction and patent-family mapping.	Rulați căutarea semantică, gruparea ideilor, extragerea revendicărilor și maparea familiilor de brevete.	Jalankan pencarian semantik paten, pengelompokan gagasan, ekstraksi klaim, dan pemetaan keluarga paten.	Семантический поиск патентов, группировка основных идей, выделение формул и картирование семейств.
+662	Operator packaging agent	Agent de împachetare a operatorilor	Agen pengemasan operator	Агент упаковки операторов
+663	Package forecasting, dispatch, clearing, heat/coal consumption and coordinated control as callable operators.	Împachetați prognoza, dispecerizarea, compensarea, consumul termic/de cărbune și controlul coordonat în operatori apelabili.	Kemas prediksi, dispatch, kliring, konsumsi panas/batu bara, dan kontrol terkoordinasi sebagai operator yang dapat dipanggil.	Упаковка прогнозов, диспетчеризации, клиринга, расхода тепла/угля и согласованного управления в вызываемые операторы.
+664	Identify data objects, register operators, validate inputs/outputs and orchestrate combinations.	Identificați obiectele de date, înregistrați operatorii, validați intrările/ieșirile și orchestrați combinațiile.	Identifikasi objek data, daftarkan operator, validasi masukan/keluaran, dan orkestrasikan kombinasi.	Выявление объектов данных, регистрация операторов, проверка входов/выходов и оркестрация сочетаний.
+665	Renewable forecasting agent	Agent de prognoză a regenerabilelor	Agen prediksi energi terbarukan	Агент прогнозирования ВИЭ
+666	Connect wind siting, PV active/reactive control, short-term forecasts and power corrections.	Conectați amplasarea eoliană, controlul PV activ/reactiv, prognozele scurte și corecțiile de putere.	Hubungkan lokasi angin, kontrol aktif/reaktif PV, prediksi jangka pendek, dan koreksi daya.	Связь размещения ветротурбин, управления мощностью ФЭ, краткосрочных прогнозов и коррекции мощности.
+667	Assess wind sites, control PV active/reactive power, forecast short-term power and correct deviations.	Evaluați amplasamente eoliene, controlați puterea PV, prognozați pe termen scurt și corectați abaterile.	Nilai lokasi angin, kontrol daya aktif/reaktif PV, prediksi daya jangka pendek, dan koreksi penyimpangan.	Оценка ветроплощадок, управление активной/реактивной мощностью ФЭ, краткосрочный прогноз и коррекция отклонений.
+668	Dispatch and clearing agent	Agent de dispecerizare și închidere a pieței	Agen dispatch dan kliring	Агент диспетчеризации и клиринга
+669	Support clearing, generation dispatch, grid–plant coordination, large units in small grids, stability and safety checks.	Sprijiniți închiderea pieței, dispecerizarea, coordonarea rețea–centrală, grupurile mari în rețele mici și verificările de siguranță.	Dukung kliring, dispatch pembangkitan, koordinasi jaringan–pembangkit, unit besar di jaringan kecil, serta pemeriksaan stabilitas dan keselamatan.	Поддержка клиринга, диспетчеризации, координации сети и станций, крупных блоков в малых сетях, проверок устойчивости и безопасности.
+670	Identify grid constraints, review market clearing, dispatch generation and validate grid–plant coordination.	Identificați constrângerile, verificați închiderea pieței, dispecerizați producția și validați coordonarea rețea–centrală.	Identifikasi batasan jaringan, tinjau kliring pasar, lakukan dispatch pembangkitan, dan validasi koordinasi jaringan–pembangkit.	Выявление сетевых ограничений, проверка клиринга, диспетчеризация генерации и проверка координации сети и станций.
+671	Coal-power parameter agent	Agent de parametri ai energiei pe cărbune	Agen parameter listrik batu bara	Агент параметров угольной генерации
+672	Cover thermal peak regulation, coal quality, boiler parameters, heat/coal consumption and coal–power linkage.	Acoperă reglajul termic, calitatea cărbunelui, parametrii cazanelor, consumul și legătura cărbune–energie.	Mencakup pengaturan puncak termal, mutu batu bara, parameter boiler, konsumsi panas/batu bara, dan keterkaitan batu bara–listrik.	Охват пикового регулирования ТЭС, качества угля, параметров котлов, расхода тепла/угля и связи угля с электроэнергией.
+673	Assess peak-regulation risks, identify coal quality, optimise boiler parameters and evaluate heat/coal consumption.	Evaluați riscurile reglajului, identificați calitatea cărbunelui, optimizați cazanele și evaluați consumul termic/de cărbune.	Nilai risiko pengaturan puncak, identifikasi mutu batu bara, optimalkan parameter boiler, dan evaluasi konsumsi panas/batu bara.	Оценка рисков пикового регулирования, определение качества угля, оптимизация котлов и оценка расхода тепла/угля.
+674	Ecosystem integration agent	Agent de integrare a ecosistemului	Agen integrasi ekosistem	Агент интеграции экосистемы
+675	Manage API rules, agent registration, capability sharing, audit logs and international standard outputs.	Gestionați regulile API, înregistrarea agenților, partajarea capabilităților, auditurile și standardele internaționale.	Kelola aturan API, pendaftaran agen, berbagi kemampuan, log audit, dan keluaran standar internasional.	Управление правилами API, регистрацией агентов, обменом возможностями, аудитом и международными стандартами.
+676	Register agents, align patent families, export standards, audit logs and validate ecosystem sharing rules.	Înregistrați agenți, aliniați familii de brevete, exportați standarde, auditați și validați regulile de partajare.	Daftarkan agen, selaraskan keluarga paten, ekspor standar, audit log, dan validasi aturan berbagi ekosistem.	Регистрация агентов, согласование патентных семейств, выпуск стандартов, аудит и проверка правил обмена экосистемы.
+677	L1 Data foundation	L1 Fundament de date	L1 Fondasi data	L1 Основа данных
+678	L2 Operator library	L2 Bibliotecă de operatori	L2 Pustaka operator	L2 Библиотека операторов
+679	L3 Scenario agents	L3 Agenți de scenarii	L3 Agen skenario	L3 Сценарные агенты
+680	L4 Ecosystem expansion	L4 Extinderea ecosistemului	L4 Perluasan ekosistem	L4 Расширение экосистемы
+681	Patent capability sources	Surse ale capabilităților brevetelor	Sumber kemampuan paten	Источники патентных возможностей
+682	Metadata API	API de metadate	API metadata	API метаданных
+683	Original PDF access rules	Reguli de acces la PDF-uri originale	Aturan akses PDF asli	Правила доступа к исходным PDF
+684	Each patent has a download/request button. After administrator approval, download the original PDF to your disk.	Fiecare brevet are un buton de descărcare/cerere. După aprobarea administratorului, descărcați PDF-ul original pe disc.	Setiap paten memiliki tombol unduh/ajukan. Setelah persetujuan administrator, unduh PDF asli ke disk Anda.	У каждого патента есть кнопка загрузки/заявки. После одобрения администратора скачайте исходный PDF на диск.
+685	910B software download	Descărcare software 910B	Unduhan perangkat lunak 910B	Загрузка ПО 910B
+686	GET /agent-programs/ascend_910b_power_patent_agents.py; on Ascend 910B run: python ascend_910b_power_patent_agents.py --agent renewable --patents 04,05,15,16,18.	GET /agent-programs/ascend_910b_power_patent_agents.py; pe Ascend 910B rulați: python ascend_910b_power_patent_agents.py --agent renewable --patents 04,05,15,16,18.	GET /agent-programs/ascend_910b_power_patent_agents.py; pada Ascend 910B jalankan: python ascend_910b_power_patent_agents.py --agent renewable --patents 04,05,15,16,18.	GET /agent-programs/ascend_910b_power_patent_agents.py; на Ascend 910B выполните: python ascend_910b_power_patent_agents.py --agent renewable --patents 04,05,15,16,18.
+687	Application entry points	Intrări în aplicații	Titik masuk aplikasi	Входы в приложения
+688	#application-workbench provides PV forecasting, storage, trading, fault diagnosis and operations modules.	#application-workbench oferă prognoză PV, stocare, tranzacționare, diagnostic și operare.	#application-workbench menyediakan modul prediksi PV, penyimpanan, perdagangan, diagnosis gangguan, dan operasi.	#application-workbench содержит модули прогноза ФЭ, накопления, торговли, диагностики и эксплуатации.
+689	The OPCOM reference compares day-ahead, intraday, bilateral contracts, green certificates, gas, clearing and market-supervision data structures.	Referința OPCOM compară structurile de date zilnice, intrazilnice, contracte bilaterale, certificate verzi, gaze, compensare și supraveghere.	Referensi OPCOM membandingkan struktur data sehari ke depan, intrahari, kontrak bilateral, sertifikat hijau, gas, kliring, dan pengawasan pasar.	Справочник OPCOM сравнивает структуры данных рынков на сутки вперёд, внутрисуточных, двусторонних контрактов, сертификатов, газа, клиринга и надзора.
+690	Search parameters	Parametri de căutare	Parameter pencarian	Параметры поиска
+691	Search by title, key idea, tag or agent name.	Căutați după titlu, idee principală, etichetă sau numele agentului.	Cari berdasarkan judul, gagasan utama, tag, atau nama agen.	Ищите по названию, основной идее, тегу или имени агента.
+692	WeChat approval rules	Reguli de aprobare WeChat	Aturan persetujuan WeChat	Правила согласования в WeChat
+693	Copy the generated approval message to administrator WeChat 18813191846. Automatic callbacks require a WeCom/official-account API.	Copiați mesajul generat către administratorul WeChat 18813191846. Actualizările automate necesită API WeCom/cont oficial.	Salin pesan persetujuan ke WeChat administrator 18813191846. Callback otomatis memerlukan API WeCom/akun resmi.	Скопируйте сообщение администратору WeChat 18813191846. Автоматический обратный вызов требует API WeCom/официального аккаунта.
+694	Access from China	Acces din China	Akses dari Tiongkok	Доступ из Китая
+695	The current Sites URL is a restricted demo. Stable mainland-China access requires deploying this source to Huawei, Alibaba or Tencent Cloud, with ICP filing, HTTPS and private object-storage downloads.	URL-ul Sites actual este un demo restricționat. Accesul stabil în China continentală necesită instalarea pe Huawei, Alibaba sau Tencent Cloud, înregistrare ICP, HTTPS și descărcări private.	URL Sites saat ini adalah demo terbatas. Akses stabil di Tiongkok daratan memerlukan penerapan kode ini di Huawei, Alibaba, atau Tencent Cloud, pendaftaran ICP, HTTPS, dan unduhan penyimpanan objek privat.	Текущий URL Sites — ограниченное демо. Стабильный доступ в материковом Китае требует развёртывания в Huawei, Alibaba или Tencent Cloud с ICP-регистрацией, HTTPS и закрытыми загрузками из объектного хранилища.
+696	Day-ahead market PZU	Piața pentru ziua următoare PZU	Pasar sehari ke depan PZU	Рынок на сутки вперёд PZU
+697	Track next-day hourly energy, prices, coupling results, available cross-border capacity ATC, aggregate curves and block-order prices.	Urmăriți energia și prețurile orare, cuplarea, capacitatea transfrontalieră ATC, curbele agregate și prețurile ordinelor bloc.	Pantau energi dan harga per jam besok, hasil kopling, kapasitas lintas batas ATC, kurva agregat, dan harga pesanan blok.	Отслеживание почасовой энергии и цен следующих суток, результатов объединения рынков, трансграничной мощности ATC, агрегированных кривых и блочных заявок.
+698	Day market	Piață zilnică	Pasar harian	Суточный рынок
+699	Price coupling	Cuplarea prețurilor	Kopling harga	Сопряжение цен
+700	Aggregate curves	Curbe agregate	Kurva agregat	Агрегированные кривые
+701	Intraday market PI	Piața intrazilnică PI	Pasar intrahari PI	Внутрисуточный рынок PI
+702	Continuous trading IDCT and intraday auctions IDA support renewable forecast correction, rolling clearing and near-real-time trading.	Tranzacționarea continuă IDCT și licitațiile IDA sprijină corectarea prognozei, închiderea rulantă și tranzacțiile aproape de timp real.	Perdagangan kontinu IDCT dan lelang intrahari IDA mendukung koreksi prediksi energi terbarukan, kliring bergulir, dan perdagangan mendekati waktu nyata.	Непрерывные торги IDCT и внутрисуточные аукционы IDA поддерживают коррекцию прогнозов ВИЭ, скользящий клиринг и торговлю вблизи реального времени.
+703	Rolling correction	Corecție rulantă	Koreksi bergulir	Скользящая коррекция
+704	Trading blocks	Blocuri de tranzacționare	Blok perdagangan	Торговые блоки
+705	Bilateral contract markets	Piețe de contracte bilaterale	Pasar kontrak bilateral	Рынки двусторонних контрактов
+706	PC-OTC, PCCB-LE-flex, PCCB-NC and long-term delivery contracts provide examples of products, quotes, trades and abnormal-contract rules.	PC-OTC, PCCB-LE-flex, PCCB-NC și contractele pe termen lung oferă exemple de produse, oferte, tranzacții și reguli pentru contracte anormale.	PC-OTC, PCCB-LE-flex, PCCB-NC, dan kontrak penyerahan jangka panjang memberi contoh produk, penawaran, transaksi, dan aturan kontrak abnormal.	PC-OTC, PCCB-LE-flex, PCCB-NC и долгосрочные контракты дают примеры продуктов, котировок, сделок и правил нештатных контрактов.
+707	Long-term contracts	Contracte pe termen lung	Kontrak jangka panjang	Долгосрочные контракты
+708	Abnormal contracts	Contracte anormale	Kontrak abnormal	Нештатные контракты
+709	Green certificates and renewables	Certificate verzi și regenerabile	Sertifikat hijau dan energi terbarukan	Зелёные сертификаты и ВИЭ
+710	Renewable support trading and spot/forward green certificates provide examples of renewable integration, green rights and certificate compliance.	Tranzacțiile de sprijin și certificatele verzi spot/la termen oferă exemple de integrare a regenerabilelor, drepturi verzi și conformitate.	Perdagangan dukungan energi terbarukan dan sertifikat hijau spot/forward memberi contoh integrasi energi terbarukan, hak hijau, dan kepatuhan sertifikat.	Торговля поддержкой ВИЭ и спотовыми/форвардными зелёными сертификатами даёт примеры интеграции ВИЭ, экологических прав и исполнения обязательств.
+711	Green certificates	Certificate verzi	Sertifikat hijau	Зелёные сертификаты
+712	Renewable energy	Energie regenerabilă	Energi terbarukan	Возобновляемая энергия
+713	Compliance	Conformitate	Kepatuhan	Исполнение обязательств
+714	Renewable integration	Integrarea regenerabilelor	Integrasi energi terbarukan	Интеграция ВИЭ
+715	Natural gas markets	Piețe de gaze naturale	Pasar gas alam	Рынки природного газа
+716	Day-ahead, intraday and centralised gas markets support power–gas coupling, turbine costs, energy links and cross-market risk modelling.	Piețele de gaze zilnice, intrazilnice și centralizate sprijină cuplarea energie–gaz, costurile turbinelor și riscurile între piețe.	Pasar gas sehari ke depan, intrahari, dan terpusat mendukung kopling listrik–gas, biaya turbin, keterkaitan energi, dan pemodelan risiko antarpasar.	Рынки газа на сутки вперёд, внутрисуточные и централизованные поддерживают связь электричества и газа, оценку затрат турбин и межрыночных рисков.
+717	Natural gas	Gaze naturale	Gas alam	Природный газ
+718	Power–gas coupling	Cuplare energie–gaz	Kopling listrik–gas	Связь электричества и газа
+719	Gas turbine costs	Costurile turbinelor cu gaz	Biaya turbin gas	Затраты газовых турбин
+720	Cross-market	Între piețe	Antarpasar	Межрыночный
+721	Clearing and market supervision	Compensare și supravegherea pieței	Kliring dan pengawasan pasar	Клиринг и надзор за рынком
+722	Settlement, imbalances, balancing costs, supervision reports and concentration indicators support clearing checks, compliance audits and anomaly detection.	Decontarea, dezechilibrele, costurile de echilibrare, rapoartele și concentrarea sprijină verificările, auditul și detectarea anomaliilor.	Penyelesaian, ketidakseimbangan, biaya penyeimbangan, laporan pengawasan, dan indikator konsentrasi mendukung pemeriksaan kliring, audit, dan deteksi anomali.	Расчёты, небалансы, затраты на балансирование, отчёты надзора и концентрация поддерживают проверку клиринга, аудит и выявление аномалий.
+723	Settlement	Decontare	Penyelesaian	Расчёты
+724	Deviation	Abatere	Penyimpangan	Отклонение
+725	Concentration	Concentrare	Konsentrasi	Концентрация
+726	Data foundation	Fundament de date	Fondasi data	Основа данных
+727	Turn OPCOM results, notices, rules, participants, settlement and supervision reports into a market data dictionary.	Transformați rezultatele, anunțurile, regulile, participanții, decontarea și rapoartele OPCOM într-un dicționar de date de piață.	Ubah hasil, pengumuman, aturan, peserta, penyelesaian, dan laporan pengawasan OPCOM menjadi kamus data pasar.	Преобразование результатов OPCOM, объявлений, правил, участников, расчётов и отчётов надзора в словарь рыночных данных.
+728	Clearing agent	Agent de închidere a pieței	Agen kliring	Агент клиринга
+729	Validate clearing logic with day-ahead, intraday, ATC, aggregate curves and traded-block data.	Validați logica închiderii cu date zilnice, intrazilnice, ATC, curbe agregate și blocuri tranzacționate.	Validasi logika kliring dengan data sehari ke depan, intrahari, ATC, kurva agregat, dan blok transaksi.	Проверка логики клиринга по данным рынков на сутки вперёд, внутрисуточных, ATC, агрегированных кривых и торговых блоков.
+730	Link short-term PV and wind forecast errors to intraday rolling trading.	Conectați erorile prognozelor PV și eoliene la tranzacționarea intrazilnică rulantă.	Hubungkan kesalahan prediksi PV dan angin jangka pendek ke perdagangan intrahari bergulir.	Связь ошибок краткосрочного прогноза ФЭ и ветра со скользящей внутрисуточной торговлей.
+731	Compliance audit agent	Agent de audit al conformității	Agen audit kepatuhan	Агент аудита соответствия
+732	Build regulatory checklists from green certificates, contract anomalies, imbalance settlement and market concentration.	Construiți liste de verificare din certificate verzi, anomalii contractuale, decontarea dezechilibrelor și concentrarea pieței.	Buat daftar pemeriksaan regulasi dari sertifikat hijau, anomali kontrak, penyelesaian ketidakseimbangan, dan konsentrasi pasar.	Формирование контрольных перечней по зелёным сертификатам, аномалиям контрактов, расчётам небалансов и концентрации рынка.
+733	PV power forecasting	Prognoza puterii PV	Prediksi daya PV	Прогноз мощности ФЭ
+734	Interactive configuration	Configurare interactivă	Konfigurasi interaktif	Интерактивная настройка
+735	Combine weather sources, models, computing and algorithms for short-term, ultra-short-term and day-ahead PV forecasts.	Combinați surse meteo, modele, calcul și algoritmi pentru prognoze PV scurte, foarte scurte și pentru ziua următoare.	Gabungkan sumber cuaca, model, komputasi, dan algoritma untuk prediksi PV jangka pendek, sangat pendek, dan sehari ke depan.	Сочетание метеоисточников, моделей, вычислений и алгоритмов для краткосрочного, сверхкраткосрочного и суточного прогноза ФЭ.
+736	Forecast curve	Curbă de prognoză	Kurva prediksi	Кривая прогноза
+737	Confidence interval	Interval de încredere	Interval kepercayaan	Доверительный интервал
+738	Error assessment	Evaluarea erorilor	Penilaian kesalahan	Оценка ошибок
+739	Dispatch recommendations	Recomandări de dispecerizare	Rekomendasi dispatch	Рекомендации по диспетчеризации
+740	Energy storage	Stocarea energiei	Penyimpanan energi	Накопление энергии
+741	PV-storage / multi-energy integration	PV-stocare / integrare multienergetică	PV-penyimpanan / integrasi multienergi	ФЭ-накопление / интеграция видов энергии
+742	Cover PV storage, solar–wind–hydro storage, peak shaving, charge/discharge strategies, SOC constraints and revenue estimates.	Acoperă stocarea PV, solar–eolian–hidro, reducerea vârfurilor, încărcarea/descărcarea, constrângerile SOC și veniturile.	Mencakup penyimpanan PV, surya–angin–air, pemangkasan puncak, strategi pengisian/pengosongan, batasan SOC, dan estimasi pendapatan.	Охват накопления ФЭ и солнце–ветер–вода, сглаживания пиков, зарядки/разрядки, ограничений SOC и расчёта дохода.
+743	SOC plan	Plan SOC	Rencana SOC	План SOC
+744	Charge/discharge strategy	Strategie de încărcare/descărcare	Strategi pengisian/pengosongan	Стратегия зарядки/разрядки
+745	Revenue estimate	Estimarea veniturilor	Estimasi pendapatan	Оценка дохода
+746	Safety boundaries	Limite de siguranță	Batas keselamatan	Границы безопасности
+747	Trading rules	Reguli de tranzacționare	Aturan perdagangan	Правила торговли
+748	Support day-ahead, intraday, long-term, green-certificate and ancillary-service trading, linked to OPCOM and clearing patents.	Sprijină tranzacții zilnice, intrazilnice, pe termen lung, certificate verzi și servicii auxiliare, legate de OPCOM și brevetele de compensare.	Dukung perdagangan sehari ke depan, intrahari, jangka panjang, sertifikat hijau, dan layanan penunjang, terhubung ke OPCOM dan paten kliring.	Поддержка суточных, внутрисуточных, долгосрочных торгов, зелёных сертификатов и вспомогательных услуг со связью с OPCOM и патентами клиринга.
+749	Bid recommendations	Recomandări de ofertare	Rekomendasi penawaran	Рекомендации по заявкам
+750	Clearing review	Verificarea închiderii pieței	Peninjauan kliring	Проверка клиринга
+751	Trading risks	Riscuri de tranzacționare	Risiko perdagangan	Торговые риски
+752	Contract highlights	Aspecte contractuale principale	Pokok kontrak	Основные условия контракта
+753	Power fault diagnosis	Diagnosticarea defecțiunilor electrice	Diagnosis gangguan listrik	Диагностика электрических неисправностей
+754	Diagnostic reasoning	Raționament diagnostic	Penalaran diagnostik	Диагностическое рассуждение
+755	Use alarms, protection actions, topology, waveforms and work orders to locate faults, trace causes and prioritise responses.	Folosiți alarme, protecții, topologie, oscilograme și ordine de lucru pentru localizare, cauze și priorități.	Gunakan alarm, aksi proteksi, topologi, rekaman gelombang, dan perintah kerja untuk lokasi gangguan, rantai sebab, dan prioritas penanganan.	Использование аварийных сигналов, защит, топологии, осциллограмм и нарядов для локализации повреждений, анализа причин и приоритизации мер.
+756	Fault location	Localizarea defecțiunii	Lokasi gangguan	Локализация неисправности
+757	Cause analysis	Analiza cauzelor	Analisis penyebab	Анализ причин
+758	Response steps	Pași de intervenție	Langkah penanganan	Шаги устранения
+759	Review checklist	Listă de verificare	Daftar pemeriksaan	Контрольный перечень
+760	Power operations and maintenance	Operare și mentenanță energetică	Operasi dan pemeliharaan listrik	Эксплуатация и обслуживание энергооборудования
+761	Closed-loop work orders	Ordine de lucru în circuit închis	Perintah kerja siklus tertutup	Полный цикл нарядов
+762	Plan, assign, accept and review inspections, defects, repairs, equipment condition and spare parts.	Planificați, atribuiți, recepționați și analizați inspecții, defecte, reparații, starea echipamentelor și piese de schimb.	Rencanakan, tugaskan, terima, dan tinjau inspeksi, cacat, perbaikan, kondisi peralatan, serta suku cadang.	Планирование, назначение, приёмка и разбор осмотров, дефектов, ремонта, состояния оборудования и запчастей.
+763	Inspection plan	Plan de inspecție	Rencana inspeksi	План осмотров
+764	Risk level	Nivel de risc	Tingkat risiko	Уровень риска
+765	Work-order recommendations	Recomandări de ordine de lucru	Rekomendasi perintah kerja	Рекомендации по нарядам
+766	Review report	Raport de analiză	Laporan evaluasi	Отчёт по итогам разбора
+767	European weather data	Date meteorologice europene	Data cuaca Eropa	Европейские метеоданные
+768	Pangu	Pangu	Pangu	Pangu
+769	Other data sources	Alte surse de date	Sumber data lainnya	Другие источники данных
+770	Huawei	Huawei	Huawei	Huawei
+771	NVIDIA	NVIDIA	NVIDIA	NVIDIA
+772	Remove nighttime zero-output samples or label them separately according to business rules	Eliminați eșantioanele nocturne cu putere zero sau marcați-le separat conform regulilor	Hapus sampel daya nol malam hari atau tandai terpisah sesuai aturan bisnis	Удаляйте ночные отсчёты нулевой мощности или маркируйте их отдельно по правилам
+773	Handle missing data, spikes, curtailment and inverter outages	Tratați datele lipsă, vârfurile, limitările și opririle invertoarelor	Tangani data hilang, lonjakan, pembatasan, dan penghentian inverter	Обрабатывайте пропуски, выбросы, ограничения мощности и простои инверторов
+774	Standardise to 15/5-minute intervals and align weather forecast horizons	Uniformizați intervalele la 15/5 minute și aliniați orizonturile prognozelor meteo	Seragamkan interval 15/5 menit dan selaraskan horizon prakiraan cuaca	Приведите к интервалам 15/5 минут и согласуйте сроки метеопрогнозов
+775	Generate irradiance, temperature, cloud, historical-power and holiday features	Generați caracteristici de iradiere, temperatură, nori, putere istorică și sărbători	Buat fitur radiasi, suhu, awan, daya historis, dan hari libur	Формируйте признаки облучённости, температуры, облачности, исторической мощности и праздников
+776	Download original	Descarcă originalul	Unduh asli	Скачать оригинал
+777	Apply again	Solicită din nou	Ajukan lagi	Подать повторно
+778	Download / request	Descarcă / solicită	Unduh / ajukan	Скачать / запросить
+779	Under review	În verificare	Sedang ditinjau	На рассмотрении
+780	Program download	Descărcare program	Unduhan program	Загрузка программы
+781	Edit Python	Editează Python	Edit Python	Изменить Python
+782	Select data, model, computing and algorithm settings, then click Generate execution plan.	Selectați datele, modelul, calculul și algoritmul, apoi apăsați Generează planul de execuție.	Pilih data, model, komputasi, dan algoritma, lalu klik Buat rencana eksekusi.	Выберите данные, модель, вычисления и алгоритм, затем нажмите «Сформировать план выполнения».
+783	The system outlines the PV forecasting data flow, execution window and deliverables.	Sistemul prezintă fluxul de date PV, fereastra de execuție și rezultatele livrabile.	Sistem menguraikan alur data prediksi PV, jendela eksekusi, dan hasil yang diserahkan.	Система покажет поток данных прогноза ФЭ, окно выполнения и итоговые результаты.
+784	Patent access request\nName:	Cerere de acces la brevet\nNume:	Permintaan akses paten\nNama:	Заявка на доступ к патенту\nИмя:
+785	Not provided	Necompletat	Belum diisi	Не указано
+786	\nOrganisation:	\nOrganizație:	\nOrganisasi:	\nОрганизация:
+787	\nEmail:	\nE-mail:	\nEmail:	\nЭлектронная почта:
+788	\nPurpose:	\nScop:	\nTujuan:	\nЦель:
+789	\nRequested patent:	\nBrevet solicitat:	\nPaten yang diminta:	\nЗапрашиваемый патент:
+790	\nRelated agent:	\nAgent asociat:	\nAgen terkait:	\nСвязанный агент:
+791	\nAdministrator review: approve / reject	\nVerificare administrator: aprobă / respinge	\nPeninjauan administrator: setujui / tolak	\nРешение администратора: одобрить / отклонить
+792	Linked patents:	Brevete asociate:	Paten terkait:	Связанные патенты:
+793	Task sequence:	Secvența sarcinilor:	Urutan tugas:	Цепочка задач:
+794	Outputs: risk level, confidence, recommended actions, human-review checklist and traceable patent evidence.	Rezultate: risc, încredere, acțiuni recomandate, verificare umană și dovezi de brevet trasabile.	Keluaran: tingkat risiko, keyakinan, tindakan rekomendasi, daftar tinjauan manusia, dan bukti paten terlacak.	Результаты: уровень риска, достоверность, рекомендуемые действия, перечень ручной проверки и прослеживаемое патентное обоснование.
+795	Safety: dispatch control, protection settings, market clearing and equipment actions are recommendations requiring human review.	Siguranță: controlul, setările protecțiilor, închiderea pieței și acțiunile echipamentelor sunt recomandări ce necesită verificare umană.	Keselamatan: kontrol dispatch, setelan proteksi, kliring pasar, dan aksi peralatan hanya berupa saran yang memerlukan tinjauan manusia.	Безопасность: диспетчерское управление, уставки защит, клиринг и действия оборудования — только рекомендации с обязательной проверкой человеком.
+796	Related invention:	Invenție asociată:	Penemuan terkait:	Соответствующее изобретение:
+797	Key idea:	Idee principală:	Gagasan utama:	Основная идея:
+798	Agent action:	Acțiunea agentului:	Tindakan agen:	Действие агента:
+799	Outputs: invention-specific data inputs, algorithm operators, scenario recommendations and a human-review checklist.	Rezultate: date de intrare, operatori algoritmici, recomandări de scenariu și listă de verificare umană specifice invenției.	Keluaran: masukan data, operator algoritma, rekomendasi skenario, dan daftar tinjauan manusia sesuai penemuan.	Результаты: входные данные, алгоритмические операторы, сценарные рекомендации и перечень ручной проверки для изобретения.
+800	Ascend 910B / CANN / MindSpore or torch_npu	Ascend 910B / CANN / MindSpore sau torch_npu	Ascend 910B / CANN / MindSpore atau torch_npu	Ascend 910B / CANN / MindSpore или torch_npu
+801	Task: PV forecasting – 	Sarcină: prognoză PV – 	Tugas: prediksi PV – 	Задача: прогноз ФЭ – 
+802	Clean data: fill gaps, detect anomalies, handle nighttime samples, flag curtailment/outages and align intervals.	Curățare: completați lipsurile, detectați anomaliile, tratați eșantioanele nocturne, marcați limitările/opririle și aliniați intervalele.	Bersihkan data: isi celah, deteksi anomali, tangani sampel malam, tandai pembatasan/penghentian, dan selaraskan interval.	Очистка: заполнение пропусков, поиск аномалий, обработка ночных отсчётов, маркировка ограничений/простоев и согласование интервалов.
+803	Model invocation:	Apelarea modelului:	Pemanggilan model:	Вызов модели:
+804	 via 	 prin 	 melalui 	 через 
+805	 generates forecast explanations, feature suggestions and error attribution.	 generează explicații ale prognozei, sugestii de caracteristici și atribuirea erorilor.	 menghasilkan penjelasan prediksi, saran fitur, dan atribusi kesalahan.	 формирует пояснения прогноза, рекомендации по признакам и анализ причин ошибок.
+806	Compute execution:	Execuție de calcul:	Eksekusi komputasi:	Вычислительное выполнение:
+807	; target runtime: 	; mediu țintă: 	; lingkungan target: 	; целевая среда: 
+808	Algorithm environment:	Mediul algoritmic:	Lingkungan algoritma:	Алгоритмическая среда:
+809	 orchestrates code, experiment settings, training scripts, evaluation metrics and deployment instructions.	 orchestrează codul, experimentele, scripturile de antrenare, metricile și instrucțiunile de instalare.	 mengorkestrasi kode, pengaturan eksperimen, skrip pelatihan, metrik evaluasi, dan petunjuk penerapan.	 организует код, настройки экспериментов, обучающие скрипты, метрики оценки и инструкции развёртывания.
+810	Outputs: 24–72-hour power curves, P50/P90 intervals, MAE/RMSE/pass rate, dispatch and trading advice.	Rezultate: curbe de putere pe 24–72 ore, intervale P50/P90, MAE/RMSE/rata de conformitate, recomandări de dispecerizare și tranzacționare.	Keluaran: kurva daya 24–72 jam, interval P50/P90, MAE/RMSE/tingkat kelulusan, serta saran dispatch dan perdagangan.	Результаты: кривые мощности на 24–72 часа, интервалы P50/P90, MAE/RMSE/доля соответствия, рекомендации по диспетчеризации и торговле.
+811	← Back to Huadian International Business Portal	← Înapoi la portalul internațional Huadian	← Kembali ke Portal Bisnis Internasional Huadian	← Назад в международный бизнес-портал Huadian
+812	Chinese	Chineză	Mandarin	Китайский
+813	Patents and application documents	Brevete și documente de cerere	Paten dan dokumen permohonan	Патенты и документы заявок
+814	Theme summaries	Sinteze tematice	Ringkasan tema	Тематические обзоры
+815	OPCOM market	Piața OPCOM	Pasar OPCOM	Рынок OPCOM
+816	910B software	Software 910B	Perangkat lunak 910B	ПО 910B
+817	Power-system agent architecture based on multi-factor digitalisation and AI operators	Arhitectura agenților energetici bazată pe digitalizare multifactorială și operatori AI	Arsitektur agen sistem tenaga berbasis digitalisasi multifaktor dan operator AI	Архитектура агентов энергосистемы на основе многофакторной цифровизации и операторов ИИ
+818	Patent access request	Cerere de acces la brevet	Permintaan akses paten	Заявка на доступ к патенту
+819	Click Download / request in the patent list, complete the form, then copy the WeChat approval message to the administrator.	Apăsați Descarcă / solicită în lista de brevete, completați formularul și copiați mesajul WeChat pentru administrator.	Klik Unduh / ajukan di daftar paten, isi formulir, lalu salin pesan persetujuan WeChat untuk administrator.	Нажмите «Скачать / запросить» в списке патентов, заполните форму и скопируйте сообщение WeChat администратору.
+820	Organisation not provided	Organizație necompletată	Organisasi belum diisi	Организация не указана
+821	Enter search keywords	Introduceți cuvinte-cheie	Masukkan kata kunci	Введите ключевые слова
+822	Heterogeneous wind, PV, thermal, grid and market datasets.	Seturi eterogene de date eoliene, PV, termice, de rețea și de piață.	Dataset heterogen angin, PV, termal, jaringan, dan pasar.	Разнородные наборы данных ветра, ФЭ, ТЭС, сетей и рынков.
+823	Patent operators for forecasting, dispatch, clearing, thermal optimisation and multi-factor coordination.	Operatori de brevet pentru prognoză, dispecerizare, compensare, optimizare termică și coordonare multifactorială.	Operator paten untuk prediksi, dispatch, kliring, optimasi termal, dan koordinasi multifaktor.	Патентные операторы прогноза, диспетчеризации, клиринга, оптимизации ТЭС и многофакторной координации.
+824	Operator composition, scenario packaging, individual validation and multi-agent collaboration tests.	Combinarea operatorilor, împachetarea scenariilor, validarea individuală și testele multi-agent.	Komposisi operator, pengemasan skenario, validasi individual, dan pengujian kolaborasi multiagen.	Композиция операторов, упаковка сценариев, индивидуальная проверка и тесты взаимодействия агентов.
+825	Management platforms, cross-border integration, international standards and strategic objectives.	Platforme de management, integrare transfrontalieră, standarde internaționale și obiective strategice.	Platform manajemen, integrasi lintas batas, standar internasional, dan sasaran strategis.	Платформы управления, трансграничная интеграция, международные стандарты и стратегические цели.
+826	Key theme summaries	Sinteze ale temelor principale	Ringkasan tema utama	Обзоры ключевых тем
+827	Renewables, dispatch, coal power and international applications form a data–operator–agent–ecosystem patent chain.	Regenerabilele, dispecerizarea, cărbunele și cererile internaționale formează lanțul de brevete date–operator–agent–ecosistem.	Energi terbarukan, dispatch, listrik batu bara, dan permohonan internasional membentuk rantai paten data–operator–agen–ekosistem.	ВИЭ, диспетчеризация, угольная генерация и международные заявки образуют патентную цепочку данные–оператор–агент–экосистема.
+828	Dispatch control essentials	Esența controlului de dispecerizare	Inti kontrol dispatch	Основы диспетчерского управления
+829	Clearing, dispatch, grid–plant coordination and safety checks constrain system-level agent decisions.	Închiderea pieței, dispecerizarea, coordonarea și verificările de siguranță limitează deciziile agenților de sistem.	Kliring, dispatch, koordinasi jaringan–pembangkit, dan pemeriksaan keselamatan membatasi keputusan agen tingkat sistem.	Клиринг, диспетчеризация, координация сети и станций и проверки безопасности задают ограничения решениям системных агентов.
+830	Renewable forecasting essentials	Esența prognozei regenerabilelor	Inti prediksi energi terbarukan	Основы прогнозирования ВИЭ
+831	Wind siting, PV control and power forecasts create reusable operators for intraday and real-time optimisation.	Amplasarea eoliană, controlul PV și prognozele creează operatori reutilizabili pentru optimizare intrazilnică și în timp real.	Lokasi angin, kontrol PV, dan prediksi daya membentuk operator pakai ulang untuk optimasi intrahari dan waktu nyata.	Размещение ветроустановок, управление ФЭ и прогнозы мощности создают повторно используемые операторы внутрисуточной и оперативной оптимизации.
+832	Coal-power energy essentials	Esența consumului energetic pe cărbune	Inti konsumsi energi batu bara	Основы энергопотребления угольных станций
+833	Thermal peak regulation, coal quality, boiler parameters and heat/coal modelling support flexible, efficient operation.	Reglajul termic, calitatea cărbunelui, parametrii cazanelor și modelarea consumului susțin operarea flexibilă și eficientă.	Pengaturan puncak termal, mutu batu bara, parameter boiler, dan pemodelan panas/batu bara mendukung operasi fleksibel dan efisien.	Регулирование ТЭС, качество угля, параметры котлов и моделирование расхода тепла/угля поддерживают гибкую и экономичную эксплуатацию.
+834	Website links and API query rules	Legături web și reguli de interogare API	Tautan situs dan aturan kueri API	Ссылки сайта и правила запросов API
+835	Safety: this site presents patents, document links, summaries and agent plans. Outputs involving dispatch, protection settings, load transfers or equipment actions must be treated as recommendations for human review.	Siguranță: site-ul prezintă brevete, documente, rezumate și planuri de agenți. Rezultatele privind dispecerizarea, protecțiile, transferurile de sarcină sau echipamentele sunt recomandări pentru verificare umană.	Keselamatan: situs menampilkan paten, tautan dokumen, ringkasan, dan rencana agen. Keluaran terkait dispatch, setelan proteksi, transfer beban, atau aksi peralatan harus ditinjau manusia sebagai rekomendasi.	Безопасность: сайт представляет патенты, документы, аннотации и планы агентов. Результаты по диспетчеризации, уставкам защит, переводу нагрузки или действиям оборудования являются рекомендациями для проверки человеком.
+836	PV and storage	PV și stocare	PV dan penyimpanan	ФЭ и накопление
+837	Wind power forecasting	Prognoza energiei eoliene	Prediksi tenaga angin	Прогноз ветровой генерации
+838	Wind turbine fault detection	Detectarea defecțiunilor eoliene	Deteksi gangguan turbin angin	Выявление неисправностей ветроустановок
+839	Hydropower water-resource dispatch	Dispecerizarea resurselor hidroelectrice	Dispatch sumber daya air PLTA	Диспетчеризация водных ресурсов ГЭС
+840	Solar–wind–hydro integration (intergovernmental project)	Integrare solar–eolian–hidro (proiect interguvernamental)	Integrasi surya–angin–air (proyek antarpemerintah)	Интеграция солнце–ветер–вода (межправительственный проект)
+841	Overseas project server	Server de proiect extern	Server proyek luar negeri	Сервер зарубежного проекта
+842	Overseas plant server	Server de centrală externă	Server pembangkit luar negeri	Сервер зарубежной станции
+843	Untitled	Fără titlu	Tanpa judul	Без названия
+844	Accept request	Preia cererea	Terima permintaan	Принять запрос
+845	Submit software version	Depune versiunea software	Ajukan versi perangkat lunak	Подать версию ПО
+846	Approve	Aprobă	Setujui	Одобрить
+847	Return for changes	Returnează pentru modificări	Kembalikan untuk perubahan	Вернуть на доработку
+848	Resubmit version	Redepune versiunea	Ajukan ulang versi	Повторно подать версию
+849	Record execution results	Înregistrează rezultatele execuției	Catat hasil pelaksanaan	Записать результаты исполнения
+850	Accept and archive	Recepționează și arhivează	Terima dan arsipkan	Принять и архивировать
+851	Report issues	Raportează probleme	Laporkan masalah	Сообщить о проблемах
+852	Trade awaiting execution	Tranzacție în așteptarea execuției	Perdagangan menunggu pelaksanaan	Сделка ожидает исполнения
+853	Trade returned	Tranzacție returnată	Perdagangan dikembalikan	Сделка возвращена
+854	Return plan	Returnează planul	Kembalikan rencana	Вернуть план
+855	Revise and resubmit	Revizuiește și redepune	Revisi dan ajukan ulang	Доработать и подать повторно
+856	Record trading execution receipt	Înregistrează confirmarea tranzacției	Catat tanda terima pelaksanaan perdagangan	Записать подтверждение исполнения сделки
+857	Review and archive	Verifică și arhivează	Tinjau dan arsipkan	Проверить и архивировать
+858	This unit cannot process the current step	Această unitate nu poate procesa etapa curentă	Unit ini tidak dapat memproses tahap saat ini	Это подразделение не может обработать текущий этап
+859	Enter processing comments	Introduceți observații de procesare	Masukkan komentar pemrosesan	Введите комментарий по обработке
+860	Enter a version number and select a program file	Introduceți numărul versiunii și selectați fișierul program	Masukkan nomor versi dan pilih berkas program	Введите номер версии и выберите файл программы

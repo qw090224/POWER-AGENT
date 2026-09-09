@@ -6,6 +6,8 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { XIcon } from 'lucide-react';
+import { useLocale } from '@/components/locale-provider';
+import LocaleSwitch from '@/components/locale-switch';
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -47,6 +49,7 @@ function DialogContent({
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean;
 }) {
+  const { t } = useLocale();
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -58,6 +61,9 @@ function DialogContent({
         )}
         {...props}
       >
+        <div className="pr-8">
+          <LocaleSwitch />
+        </div>
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close
@@ -71,7 +77,7 @@ function DialogContent({
             }
           >
             <XIcon />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{t('关闭')}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>
@@ -97,6 +103,7 @@ function DialogFooter({
 }: React.ComponentProps<'div'> & {
   showCloseButton?: boolean;
 }) {
+  const { t } = useLocale();
   return (
     <div
       data-slot="dialog-footer"
@@ -109,7 +116,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close render={<Button variant="outline" />}>
-          Close
+          {t('关闭')}
         </DialogPrimitive.Close>
       )}
     </div>

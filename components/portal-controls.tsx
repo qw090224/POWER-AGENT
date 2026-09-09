@@ -1,4 +1,7 @@
 'use client';
+/* localized-jsx */
+import { useLocale } from '@/components/locale-provider';
+
 import { useState, type ReactNode } from 'react';
 import {
   Select,
@@ -30,15 +33,19 @@ export function Choice({
   onChange?: (v: string) => void;
   initial?: string;
 }) {
+  const { t } = useLocale();
+
   const opts = options.map((o) =>
-    typeof o === 'string' ? { value: o, label: o } : o,
+    typeof o === 'string'
+      ? { value: o, label: t(o) }
+      : { ...o, label: t(o.label) },
   );
   const [own, setOwn] = useState(initial || opts[0]?.value || '');
   const selected = value ?? own;
   return (
     <label className="p-field">
-      <span>{label}</span>
-      {name && <input type="hidden" name={name} value={selected} />}
+      <span>{t(label)}</span>
+      {t(name && <input type="hidden" name={name} value={selected} />)}
       <Select
         value={selected}
         items={opts}
@@ -49,15 +56,20 @@ export function Choice({
           }
         }}
       >
-        <SelectTrigger className="w-full min-h-11 bg-white" aria-label={label}>
+        <SelectTrigger
+          className="w-full min-h-11 bg-white"
+          aria-label={t(label)}
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {opts.map((o) => (
-            <SelectItem key={o.value} value={o.value}>
-              {o.label}
-            </SelectItem>
-          ))}
+          {t(
+            opts.map((o) => (
+              <SelectItem key={o.value} value={o.value}>
+                {t(o.label)}
+              </SelectItem>
+            )),
+          )}
         </SelectContent>
       </Select>
     </label>
@@ -80,9 +92,11 @@ export function Field({
   min?: number;
   step?: string;
 }) {
+  const { t } = useLocale();
+
   return (
     <label className="p-field">
-      <span>{label}</span>
+      <span>{t(label)}</span>
       <input
         name={name}
         type={type}
@@ -107,9 +121,11 @@ export function Area({
   initial?: string;
   required?: boolean;
 }) {
+  const { t } = useLocale();
+
   return (
     <label className="p-field p-wide">
-      <span>{label}</span>
+      <span>{t(label)}</span>
       <textarea
         name={name}
         defaultValue={initial}
@@ -121,10 +137,12 @@ export function Area({
   );
 }
 export function Empty({ children }: { children: ReactNode }) {
+  const { t } = useLocale();
+
   return (
     <div className="p-empty">
-      <strong>暂无记录</strong>
-      <p>{children}</p>
+      <strong>{t('暂无记录')}</strong>
+      <p>{t(children)}</p>
     </div>
   );
 }
@@ -135,24 +153,24 @@ export function DataTable({
   headers: string[];
   rows: ReactNode[][];
 }) {
+  const { t } = useLocale();
+
   return (
     <div className="p-table">
       <Table>
         <TableHeader>
           <TableRow>
-            {headers.map((h) => (
-              <TableHead key={h}>{h}</TableHead>
-            ))}
+            {t(headers.map((h) => <TableHead key={h}>{t(h)}</TableHead>))}
           </TableRow>
         </TableHeader>
         <TableBody>
-          {rows.map((r, i) => (
-            <TableRow key={i}>
-              {r.map((v, j) => (
-                <TableCell key={j}>{v}</TableCell>
-              ))}
-            </TableRow>
-          ))}
+          {t(
+            rows.map((r, i) => (
+              <TableRow key={i}>
+                {t(r.map((v, j) => <TableCell key={j}>{t(v)}</TableCell>))}
+              </TableRow>
+            )),
+          )}
         </TableBody>
       </Table>
     </div>
