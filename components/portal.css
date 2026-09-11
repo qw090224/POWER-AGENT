@@ -130,6 +130,14 @@
   font-size: 12px;
   color: #85988e;
 }
+.p-site-stats {
+  grid-template-columns: repeat(4, 1fr);
+}
+.p-site-stats article span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 .p-energy {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -363,6 +371,9 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
   }
+  .p-site-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .p-energy,
   .p-units {
     grid-template-columns: repeat(2, 1fr);
@@ -397,6 +408,9 @@
   }
   .p-metrics {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .p-site-stats {
+    grid-template-columns: 1fr 1fr;
   }
   .p-metrics article {
     padding: 0 14px;

@@ -18,6 +18,7 @@ import {
 import './portal.css';
 import Metrics from './portal-metrics';
 import LocaleSwitch from './locale-switch';
+import SiteStatsPanel from './site-stats';
 export const units = [
   {
     id: 'haitou',
@@ -91,6 +92,7 @@ export default function Portal() {
           <span className="p-status">{t('界面演示 · 实际通讯待国内部署')}</span>
         </div>
         <div id="overview-metrics">
+          <SiteStatsPanel page="home" />
           <Metrics />
         </div>
         <section className="p-energy">

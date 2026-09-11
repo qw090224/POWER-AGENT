@@ -2,6 +2,7 @@
 /* localized-jsx */
 import { useLocale } from '@/components/locale-provider';
 import LocaleSwitch from '@/components/locale-switch';
+import SiteStatsPanel from '@/components/site-stats';
 
 import {
   ArrowRight,
@@ -40,6 +41,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import type { Locale } from '@/lib/i18n';
+import { readSiteStats, recordPatentDownload } from '@/lib/site-stats';
 
 type Patent = {
   id: string;
@@ -1441,12 +1443,16 @@ function PatentCard({
   request,
   onRequest,
   onRunPatentAgent,
+  onPatentDownload,
+  downloadCount,
   lang,
 }: {
   patent: Patent;
   request?: AccessRequest;
   onRequest: (patent: Patent) => void;
   onRunPatentAgent: (patent: Patent) => void;
+  onPatentDownload: (patentId: string) => void;
+  downloadCount: number;
   lang: Lang;
 }) {
   const { t } = useLocale();
@@ -1479,6 +1485,7 @@ function PatentCard({
               className="inline-flex h-8 items-center gap-1.5 rounded-md bg-emerald-800 px-2.5 text-xs font-medium text-white transition-colors hover:bg-emerald-900"
               download={`patent-${patent.id}.pdf`}
               href={patent.href}
+              onClick={() => onPatentDownload(patent.id)}
             >
               {t(isEn ? 'Download PDF' : '下载原文')}
               <Download className="size-3.5" />
@@ -1508,6 +1515,10 @@ function PatentCard({
         )}
       </div>
       <p className="mt-3 text-sm leading-6 text-slate-700">{t(view.essence)}</p>
+      <p className="mt-2 text-xs font-medium text-emerald-800">
+        {t(isEn ? 'Patent downloads' : '专利下载次数')}:{' '}
+        {downloadCount.toLocaleString()}
+      </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Badge className="bg-emerald-800 text-white">{t(view.agent)}</Badge>
         {t(
@@ -1581,6 +1592,9 @@ export default function Home() {
   const [group, setGroup] = useState('全部');
   const [selectedPatent, setSelectedPatent] = useState<Patent | null>(null);
   const [requests, setRequests] = useState<AccessRequest[]>([]);
+  const [downloadStats, setDownloadStats] = useState<Record<string, number>>(
+    {},
+  );
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState('');
   const [activeAgentRun, setActiveAgentRun] = useState<{
@@ -1616,6 +1630,17 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const update = () => setDownloadStats(readSiteStats().patentDownloads);
+    update();
+    window.addEventListener('power-patent-stats-change', update);
+    window.addEventListener('storage', update);
+    return () => {
+      window.removeEventListener('power-patent-stats-change', update);
+      window.removeEventListener('storage', update);
+    };
+  }, []);
+
+  useEffect(() => {
     window.localStorage.setItem(
       'power-patent-access-requests',
       JSON.stringify(requests),
@@ -1635,6 +1660,11 @@ export default function Home() {
           ],
     );
   }, [isEn]);
+
+  const handlePatentDownload = (patentId: string) => {
+    const stats = recordPatentDownload(patentId);
+    setDownloadStats(stats.patentDownloads);
+  };
 
   const filteredPatents = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -2010,6 +2040,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SiteStatsPanel page="patents" variant="patent" />
 
       <section
         id="application-workbench"
@@ -2818,6 +2850,8 @@ export default function Home() {
               <PatentCard
                 onRequest={openRequest}
                 onRunPatentAgent={runPatentAgent}
+                onPatentDownload={handlePatentDownload}
+                downloadCount={downloadStats[patent.id] ?? 0}
                 patent={patent}
                 request={requestsByPatent.get(patent.id)}
                 lang={lang}
