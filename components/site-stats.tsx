@@ -18,12 +18,20 @@ type SiteStatsPanelProps = {
 const format = (value: number, locale: string) =>
   value.toLocaleString(locale, { maximumFractionDigits: 0 });
 
+const initialStats: SiteStats = {
+  visitors: 0,
+  homeViews: 0,
+  patentPageViews: 0,
+  patentDownloads: {},
+  totalPatentDownloads: 0,
+};
+
 export default function SiteStatsPanel({
   page,
   variant = 'portal',
 }: SiteStatsPanelProps) {
   const { t, intlLocale } = useLocale();
-  const [stats, setStats] = useState<SiteStats>(() => readSiteStats());
+  const [stats, setStats] = useState<SiteStats>(initialStats);
 
   useEffect(() => {
     setStats(recordPageVisit(page));
